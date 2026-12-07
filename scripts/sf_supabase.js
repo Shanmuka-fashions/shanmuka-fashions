@@ -21,11 +21,26 @@
               (typeof process !== 'undefined' && process.env) ||
               {};
 
+  function resolveAnonKey(envObj) {
+    const raw = String(
+      envObj.SUPABASE_ANON_KEY ||
+      envObj.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+      envObj.VITE_SUPABASE_ANON_KEY ||
+      ''
+    ).trim();
+    if (!raw) return 'sb_publishable_d48TInDmZNvKxO1IZdQSVA_CoX2Q46-';
+    // Guard against trailing-hyphen truncation when pasting into hosting UIs
+    if (raw === 'sb_publishable_d48TInDmZNvKxO1IZdQSVA_CoX2Q46') {
+      return 'sb_publishable_d48TInDmZNvKxO1IZdQSVA_CoX2Q46-';
+    }
+    return raw;
+  }
+
   const CONFIG = {
-    url: ENV.SUPABASE_URL || ENV.NEXT_PUBLIC_SUPABASE_URL || ENV.VITE_SUPABASE_URL || 'https://htnwmwzqhqyjwkdcxpez.supabase.co',
-    anonKey: ENV.SUPABASE_ANON_KEY || ENV.NEXT_PUBLIC_SUPABASE_ANON_KEY || ENV.VITE_SUPABASE_ANON_KEY || 'sb_publishable_d48TInDmZNvKxO1IZdQSVA_CoX2Q46-',
-    projectRef: ENV.SUPABASE_PROJECT_REF || 'htnwmwzqhqyjwkdcxpez',
-    storageBucket: ENV.SUPABASE_STORAGE_BUCKET || 'product-images'
+    url: (ENV.SUPABASE_URL || ENV.NEXT_PUBLIC_SUPABASE_URL || ENV.VITE_SUPABASE_URL || 'https://htnwmwzqhqyjwkdcxpez.supabase.co').trim(),
+    anonKey: resolveAnonKey(ENV),
+    projectRef: (ENV.SUPABASE_PROJECT_REF || 'htnwmwzqhqyjwkdcxpez').trim(),
+    storageBucket: (ENV.SUPABASE_STORAGE_BUCKET || 'product-images').trim()
   };
 
   let client = null;
