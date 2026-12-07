@@ -953,7 +953,7 @@
               </div>
             </div>
             <div>
-              <button onclick="SFCustomerViews.handleLogoutClick()" class="btn-outline-gold" style="padding: 9px 18px; font-size: 12.5px; color: #F5EBDD; border-color: #A77950;">
+              <button onclick="SFCustomerViews.handleLogoutClick()" class="sf-portal-signout-btn" style="padding: 10px 20px; font-size: 12.5px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; background: #FFFFFF; color: #3B2B25; border: 1.5px solid #D8C3A5; border-radius: 4px; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.18);">
                 Sign Out
               </button>
             </div>
@@ -1734,7 +1734,7 @@
           <div style="margin-top: 40px; padding-top: 24px; border-top: 1px solid #D8C3A5;">
             <h3 style="font-family: 'Playfair Display', serif; font-size: 17px; color: #3B2B25; margin-bottom: 8px;">Active Session</h3>
             <p style="font-size: 13px; color: #76675D; margin-bottom: 14px;">You are securely authenticated via Supabase Auth on this device.</p>
-            <button onclick="SFCustomerViews.handleLogoutClick()" class="btn-outline-gold" style="padding: 9px 20px; font-size: 12.5px; color: #C25E5E; border-color: #C25E5E;">
+            <button onclick="SFCustomerViews.handleLogoutClick()" class="sf-security-signout-btn" style="padding: 10px 22px; font-size: 13px; font-weight: 700; letter-spacing: 0.4px; background: #B71C1C; color: #FFFFFF; border: 1.5px solid #961616; border-radius: 4px; cursor: pointer;">
               Sign Out from Device
             </button>
           </div>

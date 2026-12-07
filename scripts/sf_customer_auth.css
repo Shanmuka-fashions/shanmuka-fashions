@@ -686,6 +686,23 @@
   padding-top: 6px;
 }
 
+.sf-portal-signout-btn {
+  background: #FFFFFF;
+  color: #3B2B25;
+  border: 1.5px solid #D8C3A5;
+  transition: all 0.2s ease;
+}
+
+.sf-portal-signout-btn:hover {
+  background: #C62828 !important;
+  color: #FFFFFF !important;
+  border-color: #C62828 !important;
+}
+
+.sf-security-signout-btn:hover {
+  background: #8E1313 !important;
+}
+
 /* ── Google OAuth Sign-In Button ── */
 .sf-btn-google {
   width: 100%;

@@ -580,7 +580,8 @@
         const sb = SFSupabase.getClient();
         if (sb && sb.auth) {
           try {
-            const redirectUrl = window.location.origin + window.location.pathname + '#/reset-password';
+            const cleanPath = (window.location.pathname || '/').replace(/\/index\.html$/i, '/');
+            const redirectUrl = window.location.origin + cleanPath + '#/reset-password';
             await sb.auth.resetPasswordForEmail(cleanEmail, { redirectTo: redirectUrl });
           } catch (e) {
             console.warn('resetPasswordForEmail note:', e);

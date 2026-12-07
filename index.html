@@ -19,8 +19,8 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="scripts/sf_admin.css?v=20261207_v1">
-  <link rel="stylesheet" href="scripts/sf_customer_auth.css?v=20261207_v1">
+  <link rel="stylesheet" href="scripts/sf_admin.css?v=20261207_v2">
+  <link rel="stylesheet" href="scripts/sf_customer_auth.css?v=20261207_v2">
 
   <style>
     :root {
@@ -4235,13 +4235,13 @@
       <div style="width: 54px; height: 54px; border-radius: 50%; background: #FAF5F0; border: 2px solid #E6D7C8; display: inline-flex; align-items: center; justify-content: center; font-size: 24px; margin: 0 auto 16px;">
         👋
       </div>
-      <h3 style="font-family: 'Cinzel', serif; font-size: 20px; color: var(--espresso-dark); margin-bottom: 8px;">Sign Out of Shanmuka Fashions?</h3>
+      <h3 style="font-family: 'Cinzel', serif; font-size: 20px; color: #3B2B25; margin-bottom: 8px;">Sign Out of Shanmuka Fashions?</h3>
       <p style="font-size: 13.5px; color: var(--muted); line-height: 1.55; margin-bottom: 24px;">
         You will be signed out of your patron account. You will need to sign in again to access your bespoke orders, curated wishlist, and saved delivery addresses.
       </p>
       <div style="display: flex; gap: 12px; justify-content: center;">
-        <button type="button" class="btn-secondary" onclick="closeCustomerSignoutModal()" style="padding: 10px 22px; font-weight: 600; cursor: pointer; border-radius: 4px;">Stay Signed In</button>
-        <button type="button" class="btn-primary" onclick="handleSignOutClickConfirmed()" style="padding: 10px 24px; font-weight: 600; cursor: pointer; border-radius: 4px; background: var(--espresso-dark); color: var(--ivory);">Yes, Sign Out</button>
+        <button type="button" onclick="closeCustomerSignoutModal()" style="padding: 10px 22px; font-weight: 600; cursor: pointer; border-radius: 4px; background: #FFFFFF; color: #3B2B25; border: 1.5px solid #D8C3A5;">Stay Signed In</button>
+        <button type="button" onclick="handleSignOutClickConfirmed()" style="padding: 10px 24px; font-weight: 700; cursor: pointer; border-radius: 4px; background: #402238; color: #FFFFFF; border: 1.5px solid #B58A45;">Yes, Sign Out</button>
       </div>
     </div>
   </div>
@@ -4262,13 +4262,13 @@
   <!-- Shanmuka Fashions Central Engine & Retail Admin Suite -->
   <script src="scripts/sf_env.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="scripts/sf_barcode.js?v=20261207_v1"></script>
-  <script src="scripts/sf_database.js?v=20261207_v1"></script>
-  <script src="scripts/sf_supabase.js?v=20261207_v1"></script>
-  <script src="scripts/sf_shiprocket.js?v=20261207_v1"></script>
-  <script src="scripts/sf_customer_auth.js?v=20261207_v1"></script>
-  <script src="scripts/sf_customer_views.js?v=20261207_v1"></script>
-  <script src="scripts/sf_admin.js?v=20261207_v1"></script>
+  <script src="scripts/sf_barcode.js?v=20261207_v2"></script>
+  <script src="scripts/sf_database.js?v=20261207_v2"></script>
+  <script src="scripts/sf_supabase.js?v=20261207_v2"></script>
+  <script src="scripts/sf_shiprocket.js?v=20261207_v2"></script>
+  <script src="scripts/sf_customer_auth.js?v=20261207_v2"></script>
+  <script src="scripts/sf_customer_views.js?v=20261207_v2"></script>
+  <script src="scripts/sf_admin.js?v=20261207_v2"></script>
 
   <script>
     // ── PROACTIVE PURGE OF LEGACY MOCK DATA FROM BROWSER STORAGE ──
@@ -6065,7 +6065,7 @@
       <a href="#/account/wishlist" class="sf-dropdown-link" onclick="closeAccountDropdown()">❤️ Saved Drapes</a>
       <a href="#/account/security" class="sf-dropdown-link" onclick="closeAccountDropdown()">🔒 Security</a>
       <div class="sf-dropdown-signout">
-        <a href="javascript:void(0)" onclick="handleSignOutClick()" class="sf-dropdown-link" style="color: #C25E5E;">Sign Out</a>
+        <a href="javascript:void(0)" onclick="handleSignOutClick()" class="sf-dropdown-link" style="color: #B71C1C; font-weight: 700;">🚪 Sign Out</a>
       </div>
     `;
       } else {

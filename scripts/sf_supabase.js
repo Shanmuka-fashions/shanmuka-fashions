@@ -590,8 +590,9 @@
         return { success: false, error: 'Supabase authentication is not initialized' };
       }
       try {
-        // Clean origin + pathname (no hash) ensures Supabase returns #access_token=... at root
-        const redirectUrl = window.location.origin + window.location.pathname;
+        // Clean origin + normalized root pathname ensures Supabase redirects to current domain (never fallback)
+        const cleanPath = (window.location.pathname || '/').replace(/\/index\.html$/i, '/');
+        const redirectUrl = window.location.origin + cleanPath;
         const { data, error } = await sb.auth.signInWithOAuth({
           provider: 'google',
           options: {
