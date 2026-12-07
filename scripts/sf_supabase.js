@@ -410,21 +410,25 @@
 
       try {
         const id = prodData.id ? String(prodData.id) : ('SF-' + Date.now());
+        const isDress = prodData.product_type === 'DRESS' || ['kurtis & sets', 'anarkalis & gowns', 'lehengas & langa voni', 'salwar suits', 'dress materials', 'co-ord sets'].includes(String(prodData.category || '').toLowerCase());
+        const sizesText = (Array.isArray(prodData.sizes) && prodData.sizes.length)
+          ? ('Sizes: ' + prodData.sizes.join(', '))
+          : null;
         const payload = {
           id: id,
           sku: prodData.sku,
           barcode: prodData.barcode,
           name: prodData.name,
           category: prodData.category,
-          collection: prodData.collection || 'Heirloom Heritage',
-          fabric: prodData.fabric || 'Pure Silk',
+          collection: prodData.collection || (isDress ? 'Boutique Couture' : 'Heirloom Heritage'),
+          fabric: prodData.fabric || (isDress ? 'Chanderi Silk' : 'Pure Silk'),
           color: prodData.color || 'Royal Classic',
-          material: prodData.material || 'Pure Mulberry Silk',
-          weave: prodData.weave || 'Traditional Handloom',
-          pattern: prodData.pattern || 'Heritage Border',
+          material: prodData.material || (isDress ? 'Boutique Handcrafted Fabric' : 'Pure Mulberry Silk'),
+          weave: prodData.weave || (isDress ? 'Boutique Tailored Fit' : 'Traditional Handloom'),
+          pattern: prodData.pattern || (isDress ? 'Fine Embroidery' : 'Heritage Border'),
           occasion: prodData.occasion || 'Bridal & Festive',
-          saree_length: prodData.saree_length || '6.3 Meters',
-          blouse_piece: prodData.blouse_piece || 'Included',
+          saree_length: sizesText || prodData.saree_length || (isDress ? 'Sizes: S, M, L, XL' : '6.3 Meters'),
+          blouse_piece: prodData.blouse_piece || (isDress ? 'Top, Bottom & Dupatta' : 'Included'),
           purchase_cost: Number(prodData.purchase_cost) || 0,
           price: Number(prodData.price) || 0,
           old_price: Number(prodData.old || prodData.old_price) || null,

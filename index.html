@@ -8,10 +8,10 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <meta name="theme-color" content="#402238">
-  <meta name="description"
-    content="Shanmuka Fashions - Sarees & More. Premium Indian ethnic fashion boutique. Kanchipuram, Banarasi, Organza, Pure Silk, Handloom Cotton, and Designer Sarees.">
+      <meta name="description"
+    content="Shanmuka Fashions - Sarees & Women's Designer Dresses. Kanchipuram, Banarasi, Organza Sarees & Kurtis, Anarkalis, Lehengas, Langa Voni, Salwar Suits, and Dress Materials.">
   <link rel="icon" type="image/png" href="logo.png">
-  <title>Shanmuka Fashions | Sarees & More | Luxury Indian Ethnic Couture</title>
+  <title>Shanmuka Fashions | Sarees & Women's Boutique Couture | Narasaraopeta</title>
 
   <!-- Google Fonts: Exactly two complementary families: Playfair Display (Luxury Editorial Serif) & Plus Jakarta Sans (Clean Modern Sans) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1862,6 +1862,127 @@
     .pdp-specs-table td:last-child {
       color: var(--charcoal);
       font-weight: 500;
+    }
+
+    /* ── Dress Size Selector & Salesman Styling Tip ── */
+    .pdp-size-box {
+      margin-bottom: 22px;
+      padding: 16px 18px;
+      background: #FCF9F4;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+
+    .pdp-size-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pdp-size-header strong {
+      font-size: 13px;
+      color: var(--royal-plum);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .pdp-size-guide-btn {
+      font-size: 12px;
+      color: var(--deep-wine);
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .pdp-size-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pdp-size-pill {
+      min-width: 46px;
+      padding: 8px 14px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--main-text);
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .pdp-size-pill:hover {
+      border-color: var(--antique-gold);
+      color: var(--royal-plum);
+    }
+
+    .pdp-size-pill.active {
+      background: var(--royal-plum);
+      color: #FFFFFF;
+      border-color: var(--antique-gold);
+      box-shadow: 0 2px 8px rgba(64, 34, 56, 0.25);
+    }
+
+    .pdp-salesman-tip {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: #F4ECE1;
+      border-left: 3px solid var(--antique-gold);
+      font-size: 12.5px;
+      color: #4B3832;
+      line-height: 1.5;
+    }
+
+    /* ── Catalogue Apparel Type Switcher ── */
+    .catalogue-apparel-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .catalogue-tab-pill {
+      padding: 9px 18px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--main-text);
+      border-radius: 24px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .catalogue-tab-pill:hover {
+      border-color: var(--antique-gold);
+    }
+
+    .catalogue-tab-pill.active {
+      background: var(--royal-plum);
+      color: #FFFFFF;
+      border-color: var(--antique-gold);
+    }
+
+    .card-size-chips {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .card-size-chip {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 2px;
+      background: #F5ECE1;
+      color: #402238;
+      border: 1px solid #DFCBB7;
     }
 
     /* Delivery PIN code check */
@@ -3896,36 +4017,89 @@
             </div>
           </li>
 
+          <!-- Women's Dresses Mega Menu -->
+          <li class="nav-item">
+            <a href="#/catalogue?type=DRESS" class="nav-link" id="navDresses">
+              Dresses <span class="caret">▼</span>
+            </a>
+            <div class="mega-menu">
+              <div class="mega-col">
+                <h4>Shop By Dress Style</h4>
+                <ul>
+                  <li><a href="#/catalogue?category=Kurtis%20%26%20Sets">Kurtis & Kurti Sets</a></li>
+                  <li><a href="#/catalogue?category=Anarkalis%20%26%20Gowns">Anarkalis & Gowns</a></li>
+                  <li><a href="#/catalogue?category=Lehengas%20%26%20Langa%20Voni">Lehengas & Langa Voni</a></li>
+                  <li><a href="#/catalogue?category=Salwar%20Suits">Salwar Suits & Dupattas</a></li>
+                  <li><a href="#/catalogue?category=Dress%20Materials">Unstitched Dress Materials</a></li>
+                  <li><a href="#/catalogue?category=Co-ord%20Sets">Indo-Western Co-ord Sets</a></li>
+                  <li><a href="#/catalogue?type=DRESS">View All Dresses →</a></li>
+                </ul>
+              </div>
+              <div class="mega-col">
+                <h4>Shop By Size & Fit</h4>
+                <ul>
+                  <li><a href="#/catalogue?type=DRESS&size=S">Small (S / 36)</a></li>
+                  <li><a href="#/catalogue?type=DRESS&size=M">Medium (M / 38)</a></li>
+                  <li><a href="#/catalogue?type=DRESS&size=L">Large (L / 40)</a></li>
+                  <li><a href="#/catalogue?type=DRESS&size=XL">Extra Large (XL / 42)</a></li>
+                  <li><a href="#/catalogue?type=DRESS&size=XXL">Plus Size (XXL / 44)</a></li>
+                  <li><a href="#/catalogue?type=DRESS&size=Free%20Size">Free Size & Unstitched</a></li>
+                </ul>
+              </div>
+              <div class="mega-col">
+                <h4>Occasion Styling</h4>
+                <ul>
+                  <li><a href="#/catalogue?type=DRESS&occasion=Bridal">Bridal Lehengas & Voni</a></li>
+                  <li><a href="#/catalogue?type=DRESS&occasion=Festive">Festive Anarkalis & Suits</a></li>
+                  <li><a href="#/catalogue?type=DRESS&occasion=Party">Reception Gowns & Co-ords</a></li>
+                  <li><a href="#/catalogue?type=DRESS&occasion=Everyday">Daily & Office Kurtis</a></li>
+                </ul>
+              </div>
+              <div class="mega-card">
+                <img src="assets/collections/anarkali-gowns.jpg" alt="Women's Boutique Dresses" style="object-fit: cover; object-position: center 15%;">
+                <div class="mega-card-body">
+                  <h5>Boutique Dress Edit 2026</h5>
+                  <p>Kurtis, Anarkalis, Lehengas & tailored festive sets.</p>
+                  <a href="#/catalogue?type=DRESS">Explore Dresses →</a>
+                </div>
+              </div>
+            </div>
+          </li>
+
           <!-- Collections Dropdown -->
           <li class="nav-item">
             <a href="#/catalogue" class="nav-link" id="navCollections">
               Collections <span class="caret">▼</span>
             </a>
-            <div class="mega-menu" style="min-width: 600px;">
+            <div class="mega-menu" style="min-width: 640px;">
               <div class="mega-col">
-                <h4>Heritage Line</h4>
+                <h4>Heritage Sarees</h4>
                 <ul>
                   <li><a href="#/collection/kanchipuram">Kanchipuram Sarees</a></li>
                   <li><a href="#/collection/banarasi">Banarasi Heritage</a></li>
+                  <li><a href="#/collection/organza">Organza Sarees</a></li>
                   <li><a href="#/collection/silk">Festive Silk Sarees</a></li>
-                  <li><a href="#/collection/bridal">Royal Bridal Trousseau</a></li>
+                  <li><a href="#/collection/cotton">Handloom Cotton</a></li>
+                  <li><a href="#/collection/bridal">Bridal Sarees</a></li>
                 </ul>
               </div>
               <div class="mega-col">
-                <h4>Modern Grace</h4>
+                <h4>Women's Dresses</h4>
                 <ul>
-                  <li><a href="#/collection/organza">Organza Sarees</a></li>
-                  <li><a href="#/collection/cotton">Handloom Cotton & Linen</a></li>
-                  <li><a href="#/collection/designer">Designer Sarees</a></li>
-                  <li><a href="#/collection/tussar">Tussar & Chanderi</a></li>
+                  <li><a href="#/collection/kurtis">Kurtis & Kurti Sets</a></li>
+                  <li><a href="#/collection/anarkalis">Anarkalis & Gowns</a></li>
+                  <li><a href="#/collection/lehengas">Lehengas & Langa Voni</a></li>
+                  <li><a href="#/collection/salwar">Salwar Suits</a></li>
+                  <li><a href="#/collection/materials">Dress Materials</a></li>
+                  <li><a href="#/collection/coords">Boutique Co-ord Sets</a></li>
                 </ul>
               </div>
               <div class="mega-card">
-                <img src="assets/collections/banarasi-heritage.jpeg" alt="Banarasi Collection" style="object-fit: cover; object-position: center 20%;" onerror="this.src='WhatsApp Image 2026-11-11 at 13.35.23 (1).jpeg'">
+                <img src="assets/collections/lehengas-voni.jpg" alt="Festive Langa Voni & Lehengas" style="object-fit: cover; object-position: center 20%;">
                 <div class="mega-card-body">
-                  <h5>Heritage Banaras</h5>
-                  <p>Pure katan silk with gold meenakari jaal.</p>
-                  <a href="#/collection/banarasi">View Sarees →</a>
+                  <h5>Bridal & Festive Atelier</h5>
+                  <p>Handloom sarees, Langa Voni & embroidered couture.</p>
+                  <a href="#/collection/lehengas">View Collection →</a>
                 </div>
               </div>
             </div>
@@ -3954,8 +4128,8 @@
             <path
               d="M10 2a8 8 0 0 1 6.32 12.9l5.39 5.38a1 1 0 0 1-1.42 1.42l-5.38-5.39A8 8 0 1 1 10 2zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12z" />
           </svg>
-          <input type="text" id="globalSearchInput" class="search-input-field" placeholder="Search sarees, silks..."
-            aria-label="Search sarees">
+          <input type="text" id="globalSearchInput" class="search-input-field" placeholder="Search sarees, kurtis, dresses..."
+            aria-label="Search sarees and dresses">
         </div>
 
         <!-- Account Button & Dropdown Menu -->
@@ -4006,12 +4180,22 @@
     </div>
     <div class="mobile-nav-links">
       <a href="#/" onclick="closeMobileMenu()">Home</a>
-      <a href="#/catalogue" onclick="closeMobileMenu()">All Sarees Catalogue</a>
+      <a href="#/catalogue" onclick="closeMobileMenu()">All Sarees & Dresses</a>
+      <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--champagne-gold); padding: 10px 0 4px; font-weight: 700;">Sarees</div>
       <a href="#/catalogue?category=Kanchipuram" onclick="closeMobileMenu()">Kanchipuram Sarees</a>
       <a href="#/catalogue?category=Banarasi" onclick="closeMobileMenu()">Banarasi Sarees</a>
       <a href="#/catalogue?category=Organza" onclick="closeMobileMenu()">Organza Sarees</a>
       <a href="#/catalogue?category=Silk" onclick="closeMobileMenu()">Pure Silk Sarees</a>
       <a href="#/catalogue?category=Cotton" onclick="closeMobileMenu()">Handloom Cotton</a>
+      <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--champagne-gold); padding: 12px 0 4px; font-weight: 700;">Women's Dresses</div>
+      <a href="#/catalogue?type=DRESS" onclick="closeMobileMenu()">All Women's Dresses</a>
+      <a href="#/catalogue?category=Kurtis%20%26%20Sets" onclick="closeMobileMenu()">Kurtis & Kurti Sets</a>
+      <a href="#/catalogue?category=Anarkalis%20%26%20Gowns" onclick="closeMobileMenu()">Anarkalis & Gowns</a>
+      <a href="#/catalogue?category=Lehengas%20%26%20Langa%20Voni" onclick="closeMobileMenu()">Lehengas & Langa Voni</a>
+      <a href="#/catalogue?category=Salwar%20Suits" onclick="closeMobileMenu()">Salwar Suits</a>
+      <a href="#/catalogue?category=Dress%20Materials" onclick="closeMobileMenu()">Dress Materials</a>
+      <a href="#/catalogue?category=Co-ord%20Sets" onclick="closeMobileMenu()">Co-ord Sets</a>
+      <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--champagne-gold); padding: 12px 0 4px; font-weight: 700;">Explore</div>
       <a href="#/catalogue?filter=new" onclick="closeMobileMenu()">New Arrivals 2026</a>
       <a href="#/catalogue?filter=bestseller" onclick="closeMobileMenu()">Best Sellers</a>
       <a href="#/story" onclick="closeMobileMenu()">Our Brand Story</a>
@@ -4035,10 +4219,9 @@
             style="color: var(--antique-gold); font-family: var(--font-serif); font-size: 16px; letter-spacing: 1px;">SHANMUKA
             FASHIONS</strong>
         </div>
-        <p>A premier luxury destination for traditional Indian handlooms and contemporary celebration drapes. Curating
-          timeless elegance across Kanchipuram, Banarasi, Organza, and pure festive silks.</p>
+        <p>A premier destination in Narasaraopeta for pure Indian handloom sarees and boutique women's dresses — from Kanchipuram silks and Banarasi brocades to tailored Kurtis, Anarkalis, Lehengas, Langa Voni & Salwar Suits.</p>
         <p style="color: var(--antique-gold); font-size: 12px; letter-spacing: 1px; text-transform: uppercase;">Silk
-          Mark Certified &bull; Generational Handloom Heritage</p>
+          Mark Certified &bull; Sarees & Women's Couture</p>
       </div>
 
       <div class="footer-col">
@@ -4053,13 +4236,13 @@
       </div>
 
       <div class="footer-col">
-        <h3>Occasions & Edits</h3>
+        <h3>Women's Dresses</h3>
         <ul>
-          <li><a href="#/catalogue?occasion=Bridal">Bridal & Wedding</a></li>
-          <li><a href="#/catalogue?occasion=Festive">Festive Celebrations</a></li>
-          <li><a href="#/catalogue?occasion=Party">Cocktail & Party</a></li>
-          <li><a href="#/catalogue?filter=bestseller">Most Loved Bestsellers</a></li>
-          <li><a href="#/story">Artisan Craft & Story</a></li>
+          <li><a href="#/catalogue?category=Kurtis%20%26%20Sets">Kurtis & Kurti Sets</a></li>
+          <li><a href="#/catalogue?category=Anarkalis%20%26%20Gowns">Anarkalis & Gowns</a></li>
+          <li><a href="#/catalogue?category=Lehengas%20%26%20Langa%20Voni">Lehengas & Langa Voni</a></li>
+          <li><a href="#/catalogue?category=Salwar%20Suits">Salwar Suits</a></li>
+          <li><a href="#/catalogue?category=Dress%20Materials">Dress Materials & Co-ords</a></li>
         </ul>
       </div>
 
@@ -4246,6 +4429,42 @@
     </div>
   </div>
 
+  <!-- ── Boutique Women's Dress Size Guide Modal ── -->
+  <div class="modal-overlay" id="sfSizeGuideModal">
+    <div class="modal-box" style="max-width: 580px;">
+      <button class="modal-close" onclick="closeBoutiqueSizeGuide()" aria-label="Close Size Guide">✕</button>
+      <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gold-dark); font-weight: 700;">Shanmuka Fitting Concierge</span>
+      <h2 style="font-family: 'Playfair Display', serif; color: var(--royal-plum); margin: 4px 0 10px;">Women's Dress &amp; Kurti Size Chart</h2>
+      <p style="font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 16px;">
+        Body measurements in inches. As experienced tailors, we keep a 1–1.5 inch side seam margin on most stitched Kurtis, Anarkalis &amp; Salwar Suits for effortless custom fit.
+      </p>
+      <div style="overflow-x: auto;">
+        <table class="pdp-specs-table" style="font-size: 12.5px; text-align: center;">
+          <thead>
+            <tr style="background: #F4ECE1; color: var(--royal-plum); font-weight: 700;">
+              <td style="text-align: left;">Size</td>
+              <td>Bust (in)</td>
+              <td>Waist (in)</td>
+              <td>Hip (in)</td>
+              <td>Shoulder (in)</td>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td style="text-align: left; font-weight: 700;">XS (34)</td><td>34"</td><td>28"</td><td>36"</td><td>13.5"</td></tr>
+            <tr><td style="text-align: left; font-weight: 700;">S (36)</td><td>36"</td><td>30"</td><td>38"</td><td>14"</td></tr>
+            <tr><td style="text-align: left; font-weight: 700;">M (38)</td><td>38"</td><td>32"</td><td>40"</td><td>14.5"</td></tr>
+            <tr><td style="text-align: left; font-weight: 700;">L (40)</td><td>40"</td><td>34"</td><td>42"</td><td>15"</td></tr>
+            <tr><td style="text-align: left; font-weight: 700;">XL (42)</td><td>42"</td><td>36"</td><td>44"</td><td>15.5"</td></tr>
+            <tr><td style="text-align: left; font-weight: 700;">XXL (44)</td><td>44"</td><td>38"</td><td>46"</td><td>16"</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pdp-salesman-tip" style="margin-top: 14px;">
+        <b>Stylist Tip:</b> Between two sizes? Choose the larger size for flared Anarkalis or heavy silk blends. Need help choosing? Tap <b>Enquire via WhatsApp</b> for instant bust/length measurements!
+      </div>
+    </div>
+  </div>
+
   <!-- ── Floating WhatsApp Concierge ── -->
   <a href="https://wa.me/919182237204?text=Hello%20Shanmuka%20Fashions!%20I%20would%20like%20to%20know%20more%20about%20your%20saree%20collections."
     target="_blank" rel="noopener noreferrer" class="floating-wa-concierge" aria-label="WhatsApp Concierge">
@@ -4262,13 +4481,13 @@
   <!-- Shanmuka Fashions Central Engine & Retail Admin Suite -->
   <script src="scripts/sf_env.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="scripts/sf_barcode.js?v=20261207_v3"></script>
-  <script src="scripts/sf_database.js?v=20261207_v3"></script>
-  <script src="scripts/sf_supabase.js?v=20261207_v3"></script>
-  <script src="scripts/sf_shiprocket.js?v=20261207_v3"></script>
-  <script src="scripts/sf_customer_auth.js?v=20261207_v3"></script>
-  <script src="scripts/sf_customer_views.js?v=20261207_v3"></script>
-  <script src="scripts/sf_admin.js?v=20261207_v3"></script>
+  <script src="scripts/sf_barcode.js?v=20261207_v4"></script>
+  <script src="scripts/sf_database.js?v=20261207_v4"></script>
+  <script src="scripts/sf_supabase.js?v=20261207_v4"></script>
+  <script src="scripts/sf_shiprocket.js?v=20261207_v4"></script>
+  <script src="scripts/sf_customer_auth.js?v=20261207_v4"></script>
+  <script src="scripts/sf_customer_views.js?v=20261207_v4"></script>
+  <script src="scripts/sf_admin.js?v=20261207_v4"></script>
 
   <script>
     // ── PROACTIVE PURGE OF LEGACY MOCK DATA FROM BROWSER STORAGE ──
@@ -4361,12 +4580,25 @@
         if (sb && typeof sb.fetchProducts === 'function') {
           const rawProds = await sb.fetchProducts({ publishedOnly: true });
           const cloudProds = Array.isArray(rawProds) ? rawProds : (rawProds && Array.isArray(rawProds.data) ? rawProds.data : []);
+          const DRESS_CAT_SET = new Set([
+            'kurtis & sets', 'kurtis', 'anarkalis & gowns', 'anarkalis',
+            'lehengas & langa voni', 'lehengas', 'salwar suits', 'salwar',
+            'dress materials', 'co-ord sets', 'coords'
+          ]);
           products = cloudProds.map(p => {
             const qty = Number(p.stock_qty !== undefined ? p.stock_qty : (p.stock && !isNaN(Number(p.stock)) ? Number(p.stock) : 0));
             const status = (p.stock && isNaN(Number(p.stock))) ? p.stock : (qty <= 0 ? 'Sold Out' : (qty <= 2 ? 'Low Stock' : 'In Stock'));
+            const isDress = p.product_type === 'DRESS' || DRESS_CAT_SET.has(String(p.category || '').toLowerCase().trim());
+            let parsedSizes = Array.isArray(p.sizes) ? p.sizes : [];
+            if (!parsedSizes.length && p.saree_length && /^Sizes:\s*/i.test(p.saree_length)) {
+              parsedSizes = p.saree_length.replace(/^Sizes:\s*/i, '').split(',').map(s => s.trim()).filter(Boolean);
+            }
+            if (isDress && !parsedSizes.length) parsedSizes = ['S', 'M', 'L', 'XL'];
             return {
               ...p,
               id: typeof p.id === 'string' && /^\d+$/.test(p.id) ? parseInt(p.id, 10) : p.id,
+              product_type: p.product_type || (isDress ? 'DRESS' : 'SAREE'),
+              sizes: parsedSizes,
               price: Number(p.price) || 0,
               old: Number(p.old_price || p.old) || 0,
               stock_qty: qty,
@@ -4415,11 +4647,54 @@
         </article>
       `).join('');
     }
+    const DRESS_CATEGORY_LIST = [
+      'Kurtis & Sets',
+      'Anarkalis & Gowns',
+      'Lehengas & Langa Voni',
+      'Salwar Suits',
+      'Dress Materials',
+      'Co-ord Sets'
+    ];
+    const SAREE_CATEGORY_LIST = [
+      'Kanchipuram',
+      'Banarasi',
+      'Organza',
+      'Silk',
+      'Cotton',
+      'Designer',
+      'Bridal',
+      'Tussar'
+    ];
+
+    function isDressProduct(p) {
+      if (!p) return false;
+      if (String(p.product_type || '').toUpperCase() === 'DRESS') return true;
+      const cat = String(p.category || '').toLowerCase();
+      return /kurti|anarkali|gown|lehenga|langa|voni|salwar|dress|co-ord|coord/i.test(cat);
+    }
+
+    function getProductSizes(p) {
+      if (!p) return [];
+      if (Array.isArray(p.sizes) && p.sizes.length) return p.sizes;
+      if (p.saree_length && /^Sizes:\s*/i.test(p.saree_length)) {
+        return p.saree_length.replace(/^Sizes:\s*/i, '').split(',').map(s => s.trim()).filter(Boolean);
+      }
+      if (isDressProduct(p)) {
+        return String(p.category || '').toLowerCase().includes('material')
+          ? ['Free Size (Unstitched)']
+          : ['S', 'M', 'L', 'XL'];
+      }
+      return [];
+    }
+
     let state = {
       cart: {},
+      cartSizes: {},
       wishlist: [],
       activeFilters: {
+        apparelType: 'ALL', // 'ALL' | 'SAREE' | 'DRESS'
         categories: [],
+        sizes: [],
         fabrics: [],
         colors: [],
         occasions: [],
@@ -4429,7 +4704,8 @@
       searchQuery: '',
       quickViewProduct: null,
       pdpProduct: null,
-      pdpQty: 1
+      pdpQty: 1,
+      pdpSize: ''
     };
 
     const money = n => '₹' + n.toLocaleString('en-IN');
@@ -4441,6 +4717,8 @@
       try {
         const c = localStorage.getItem('sf_cart_tw');
         if (c) state.cart = JSON.parse(c);
+        const cs = localStorage.getItem('sf_cart_sizes_tw');
+        if (cs) state.cartSizes = JSON.parse(cs);
         const w = localStorage.getItem('sf_wishlist_tw');
         if (w) state.wishlist = JSON.parse(w);
       } catch (e) { }
@@ -4449,6 +4727,7 @@
     function saveState() {
       try {
         localStorage.setItem('sf_cart_tw', JSON.stringify(state.cart));
+        localStorage.setItem('sf_cart_sizes_tw', JSON.stringify(state.cartSizes || {}));
         localStorage.setItem('sf_wishlist_tw', JSON.stringify(state.wishlist));
       } catch (e) { }
     }
@@ -4650,33 +4929,33 @@
       <div class="commitments-grid">
         <div class="commitment-item">
           <span class="commitment-num">01</span>
-          <h4 class="commitment-title">Silk Mark Certified</h4>
-          <p class="commitment-desc">100% pure natural silk assurance verified by genuine Silk Mark standards.</p>
+          <h4 class="commitment-title">Silk Mark &amp; Quality Assured</h4>
+          <p class="commitment-desc">100% authentic handloom sarees &amp; boutique-grade women's ethnic ensembles.</p>
         </div>
         <div class="commitment-item">
           <span class="commitment-num">02</span>
-          <h4 class="commitment-title">Direct Artisan Weavers</h4>
-          <p class="commitment-desc">Heritage loom provenance sourced ethically from master weaver clusters.</p>
+          <h4 class="commitment-title">Tailored Fit (XS–XXL &amp; Free Size)</h4>
+          <p class="commitment-desc">Perfect boutique silhouettes across Kurtis, Anarkalis, Lehengas &amp; unstitched sets.</p>
         </div>
         <div class="commitment-item">
           <span class="commitment-num">03</span>
-          <h4 class="commitment-title">Insured Worldwide Express</h4>
-          <p class="commitment-desc">Doorstep express courier dispatch; complimentary on orders above ₹15,000.</p>
+          <h4 class="commitment-title">Insured Express Dispatch</h4>
+          <p class="commitment-desc">Same-day Narasaraopeta salon dispatch; complimentary shipping above ₹15,000.</p>
         </div>
         <div class="commitment-item">
           <span class="commitment-num">04</span>
           <h4 class="commitment-title">Live Video Styling Concierge</h4>
-          <p class="commitment-desc">Private WhatsApp video drapery consultation with our senior stylists.</p>
+          <p class="commitment-desc">One-on-one WhatsApp video trial for sarees, bridal Langa Voni &amp; party dresses.</p>
         </div>
       </div>
     </section>
 
-    <!-- 3. Curated Collections (Asymmetric Editorial Layout) -->
+    <!-- 3. Curated Collections (Sarees + Women's Dresses) -->
     <section class="curated-collections-section">
       <div class="editorial-header">
-        <span class="eyebrow">Curated Weaves</span>
-        <h2>Shop By Collection</h2>
-        <p>Explore centuries of Indian handloom heritage through our masterfully curated saree drapes.</p>
+        <span class="eyebrow">Signature Sarees</span>
+        <h2>Shop Saree Collections</h2>
+        <p>Handpicked handloom drapes for weddings, festivals, and timeless family celebrations.</p>
       </div>
 
       <!-- Tier 1: Marquee Feature Duo -->
@@ -4752,16 +5031,74 @@
           </div>
         </div>
       </div>
+
+      <!-- Women's Dresses & Boutique Wear Section -->
+      <div class="editorial-header" style="margin-top: 64px;">
+        <span class="eyebrow">Women's Ethnic &amp; Boutique Couture</span>
+        <h2>Shop Women's Dresses &amp; Ensembles</h2>
+        <p>From breezy everyday Kurtis and tailored Co-ord sets to floor-length Anarkalis, Salwar Suits &amp; bridal Langa Voni.</p>
+      </div>
+
+      <div class="editorial-collections-tier2">
+        <div class="editorial-card-quad" onclick="window.location.hash='#/collection/kurtis'">
+          <img src="assets/collections/kurtis-sets.jpg" alt="Kurtis & Kurti Sets" loading="lazy" style="object-fit: cover; object-position: center 15%;">
+          <div class="editorial-card-overlay">
+            <span class="cat-label">09 / Everyday &amp; Festive</span>
+            <h3>Kurtis &amp; Kurti Sets</h3>
+            <span class="card-link">Explore Dresses &rarr;</span>
+          </div>
+        </div>
+        <div class="editorial-card-quad" onclick="window.location.hash='#/collection/anarkalis'">
+          <img src="assets/collections/anarkali-gowns.jpg" alt="Anarkalis & Gowns" loading="lazy" style="object-fit: cover; object-position: center 15%;">
+          <div class="editorial-card-overlay">
+            <span class="cat-label">10 / Royal Flare</span>
+            <h3>Anarkalis &amp; Gowns</h3>
+            <span class="card-link">Explore Dresses &rarr;</span>
+          </div>
+        </div>
+        <div class="editorial-card-quad" onclick="window.location.hash='#/collection/lehengas'">
+          <img src="assets/collections/lehengas-voni.jpg" alt="Lehengas & Langa Voni" loading="lazy" style="object-fit: cover; object-position: center 15%;">
+          <div class="editorial-card-overlay">
+            <span class="cat-label">11 / Bridal &amp; Half-Saree</span>
+            <h3>Lehengas &amp; Langa Voni</h3>
+            <span class="card-link">Explore Dresses &rarr;</span>
+          </div>
+        </div>
+        <div class="editorial-card-quad" onclick="window.location.hash='#/collection/salwar'">
+          <img src="assets/collections/salwar-suits.jpg" alt="Salwar Suits & Dupattas" loading="lazy" style="object-fit: cover; object-position: center 15%;">
+          <div class="editorial-card-overlay">
+            <span class="cat-label">12 / Graceful Suits</span>
+            <h3>Salwar Suits</h3>
+            <span class="card-link">Explore Dresses &rarr;</span>
+          </div>
+        </div>
+        <div class="editorial-card-quad" onclick="window.location.hash='#/collection/materials'">
+          <img src="assets/collections/dress-materials.jpg" alt="Unstitched Dress Materials" loading="lazy" style="object-fit: cover; object-position: center 35%;">
+          <div class="editorial-card-overlay">
+            <span class="cat-label">13 / Custom Stitch</span>
+            <h3>Dress Materials</h3>
+            <span class="card-link">Explore Sets &rarr;</span>
+          </div>
+        </div>
+        <div class="editorial-card-quad" onclick="window.location.hash='#/collection/coords'">
+          <img src="assets/collections/coord-sets.jpg" alt="Indo-Western Co-ord Sets" loading="lazy" style="object-fit: cover; object-position: center 15%;">
+          <div class="editorial-card-overlay">
+            <span class="cat-label">14 / Modern Boutique</span>
+            <h3>Co-ord Sets</h3>
+            <span class="card-link">Explore Dresses &rarr;</span>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- 4. The Royal Bridal & Trousseau Collection Campaign -->
     <section class="wedding-banner-section">
       <div class="wedding-banner-container">
         <div class="wedding-text-block">
-          <span class="wedding-eyebrow">The Royal Bridal Atelier</span>
-          <h2 class="wedding-heading">The Royal Bridal & Trousseau Collection</h2>
-          <div class="wedding-subheading">Heirloom Silks for Once-in-a-Lifetime Celebrations</div>
-          <p class="wedding-description">From the sacred muhurtham to the grand wedding reception, every Shanmuka bridal drape is handwoven with certified zari and pure mulberry silk, customized in heritage colour dyes to grace your wedding day.</p>
+          <span class="wedding-eyebrow">The Royal Bridal &amp; Family Trousseau</span>
+          <h2 class="wedding-heading">Bridal Sarees, Lehengas &amp; Trousseau Dresses</h2>
+          <div class="wedding-subheading">Complete Wedding Wardrobes for the Bride &amp; Family</div>
+          <p class="wedding-description">From Muhurtham Kanchipuram silks and crimson Bridal Langa Voni to Sangeet Anarkali gowns and Haldi Kurti sets — our senior stylists help you match outfits across every wedding ceremony.</p>
           
           <div class="wedding-occasions-row">
             <a href="#/catalogue?occasion=Bridal" class="wedding-occasion-tag">Muhurtham Silks &rarr;</a>
@@ -4785,8 +5122,8 @@
     <section class="section-wrapper">
       <div class="editorial-header">
         <span class="eyebrow">Autumn / Festive 2026</span>
-        <h2>New Arrivals & Masterpiece Weaves</h2>
-        <p>Fresh off the looms: handpicked pure silk sarees, intricate brocades, and contemporary drapes.</p>
+        <h2>New Arrivals: Sarees &amp; Boutique Dresses</h2>
+        <p>Handpicked Kanchipuram silks, Banarasi brocades, embroidered Anarkalis, festive Kurti sets, and bridal ensembles.</p>
       </div>
       <div class="product-grid" id="homeNewArrivalsGrid">
         ${renderProductCardsHTML(featuredNew)}
@@ -4830,19 +5167,35 @@
       }
     }
 
-    // ── VIEW 2: Saree Catalogue Page (Twamev 4-Col + Multi-Filter Sidebar) ──
+    // ── VIEW 2: Sarees & Women's Dresses Catalogue Page ──
+    function setCatalogueApparelType(typeVal) {
+      state.activeFilters.apparelType = typeVal || 'ALL';
+      renderCatalogueView();
+    }
+
     function renderCatalogueView() {
       const params = new URLSearchParams(window.location.hash.split('?')[1] || '');
 
       // Parse initial filter params if any
+      const typeParam = params.get('type');
       const categoryParam = params.get('category');
+      const sizeParam = params.get('size');
       const occasionParam = params.get('occasion');
       const filterParam = params.get('filter');
       const fabricParam = params.get('fabric');
       const colorParam = params.get('color');
 
+      if (typeParam && ['ALL', 'SAREE', 'DRESS'].includes(typeParam.toUpperCase())) {
+        state.activeFilters.apparelType = typeParam.toUpperCase();
+      }
       if (categoryParam && !state.activeFilters.categories.includes(categoryParam)) {
         state.activeFilters.categories = [categoryParam];
+        if (DRESS_CATEGORY_LIST.some(c => c.toLowerCase() === categoryParam.toLowerCase())) {
+          state.activeFilters.apparelType = 'DRESS';
+        }
+      }
+      if (sizeParam && !state.activeFilters.sizes.includes(sizeParam)) {
+        state.activeFilters.sizes = [sizeParam];
       }
       if (occasionParam && !state.activeFilters.occasions.includes(occasionParam)) {
         state.activeFilters.occasions = [occasionParam];
@@ -4854,6 +5207,14 @@
         state.activeFilters.colors = [colorParam];
       }
 
+      const activeType = state.activeFilters.apparelType || 'ALL';
+      const headingText = activeType === 'DRESS'
+        ? "Women's Dresses & Ethnic Couture"
+        : (activeType === 'SAREE' ? 'Handcrafted Heritage Sarees' : "Sarees & Women's Designer Dresses");
+      const subText = activeType === 'DRESS'
+        ? 'Tailored Kurtis, embroidered Anarkalis, bridal Lehengas & Langa Voni, festive Salwar Suits, Co-ord sets, and unstitched Dress Materials.'
+        : 'Explore pure handloom Kanchipuram & Banarasi sarees alongside boutique Kurtis, Anarkalis, Lehengas, Salwar Suits & unstitched Dress Materials.';
+
       const app = $('appRoot');
       app.innerHTML = `
     <div class="catalogue-page">
@@ -4861,21 +5222,28 @@
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <a href="#/">Home</a>
         <span>/</span>
-        <a href="#/catalogue">Sarees</a>
+        <a href="#/catalogue">Catalogue</a>
         <span>/</span>
-        <span id="breadcrumbCurrent">All Collections</span>
+        <span id="breadcrumbCurrent">${activeType === 'DRESS' ? "Women's Dresses" : (activeType === 'SAREE' ? 'Sarees' : 'All Collections')}</span>
       </nav>
 
       <!-- Top Banner -->
       <div class="catalogue-top-banner">
-        <h1 id="catalogueHeading">Handcrafted Sarees</h1>
-        <p>Explore our master catalogue of authentic Kanchipuram, Banarasi, Organza, Pure Silk, and fine Cotton sarees, thoughtfully woven for weddings, rituals, and unforgettable celebrations.</p>
+        <h1 id="catalogueHeading">${headingText}</h1>
+        <p>${subText}</p>
+      </div>
+
+      <!-- Quick Apparel Switcher Tabs -->
+      <div class="catalogue-apparel-tabs" role="tablist" aria-label="Filter by apparel type">
+        <button type="button" class="catalogue-tab-pill ${activeType === 'ALL' ? 'active' : ''}" onclick="setCatalogueApparelType('ALL')">All Sarees &amp; Dresses (${products.length})</button>
+        <button type="button" class="catalogue-tab-pill ${activeType === 'SAREE' ? 'active' : ''}" onclick="setCatalogueApparelType('SAREE')">Handloom Sarees (${products.filter(p => !isDressProduct(p)).length})</button>
+        <button type="button" class="catalogue-tab-pill ${activeType === 'DRESS' ? 'active' : ''}" onclick="setCatalogueApparelType('DRESS')">Women's Dresses (${products.filter(p => isDressProduct(p)).length})</button>
       </div>
 
       <!-- Toolbar -->
       <div class="catalogue-toolbar">
         <div class="product-count-label">
-          Showing <b id="displayedCount">0</b> of <b id="totalCatalogueCount">${products.length}</b> Sarees
+          Showing <b id="displayedCount">0</b> of <b id="totalCatalogueCount">${products.length}</b> Styles
         </div>
         <div class="catalogue-controls">
           <button class="mobile-filter-btn" onclick="toggleMobileFilterSidebar()">
@@ -4905,11 +5273,11 @@
             <button onclick="clearAllFilters()" class="clear-all-filters" style="margin: 0; padding: 0;">Clear All</button>
           </div>
 
-          <!-- Category Filter -->
+          <!-- Saree Category Filter -->
           <div class="filter-group">
-            <div class="filter-group-title">Category <span>▾</span></div>
+            <div class="filter-group-title">Saree Weaves <span>▾</span></div>
             <div class="filter-options">
-              ${['Kanchipuram', 'Banarasi', 'Organza', 'Silk', 'Cotton'].map(cat => `
+              ${['Kanchipuram', 'Banarasi', 'Organza', 'Silk', 'Cotton', 'Designer'].map(cat => `
                 <label class="filter-checkbox-label">
                   <input type="checkbox" value="${cat}" onchange="toggleFilter('categories', '${cat}')" ${state.activeFilters.categories.includes(cat) ? 'checked' : ''}>
                   <span>${cat} Sarees</span>
@@ -4919,15 +5287,43 @@
             </div>
           </div>
 
+          <!-- Women's Dresses Category Filter -->
+          <div class="filter-group">
+            <div class="filter-group-title">Women's Dresses <span>▾</span></div>
+            <div class="filter-options">
+              ${DRESS_CATEGORY_LIST.map(cat => `
+                <label class="filter-checkbox-label">
+                  <input type="checkbox" value="${cat}" onchange="toggleFilter('categories', '${cat}')" ${state.activeFilters.categories.includes(cat) ? 'checked' : ''}>
+                  <span>${cat}</span>
+                  <span class="filter-count">(${products.filter(p => p.category === cat).length})</span>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Dress Size Filter -->
+          <div class="filter-group">
+            <div class="filter-group-title">Dress Size <span>▾</span></div>
+            <div class="filter-options">
+              ${['XS', 'S', 'M', 'L', 'XL', 'XXL', 'Free Size'].map(sz => `
+                <label class="filter-checkbox-label">
+                  <input type="checkbox" value="${sz}" onchange="toggleFilter('sizes', '${sz}')" ${state.activeFilters.sizes.includes(sz) ? 'checked' : ''}>
+                  <span>${sz}</span>
+                  <span class="filter-count">(${products.filter(p => getProductSizes(p).some(s => s.toLowerCase().includes(sz.toLowerCase()))).length})</span>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+
           <!-- Fabric Filter -->
           <div class="filter-group">
             <div class="filter-group-title">Fabric <span>▾</span></div>
             <div class="filter-options">
-              ${['Pure Silk', 'Katan Silk', 'Organza', 'Handloom Cotton'].map(f => `
+              ${['Pure Silk', 'Katan Silk', 'Chanderi Silk', 'Georgette', 'Organza', 'Handloom Cotton', 'Rayon'].map(f => `
                 <label class="filter-checkbox-label">
                   <input type="checkbox" value="${f}" onchange="toggleFilter('fabrics', '${f}')" ${state.activeFilters.fabrics.includes(f) ? 'checked' : ''}>
                   <span>${f}</span>
-                  <span class="filter-count">(${products.filter(p => p.fabric === f).length})</span>
+                  <span class="filter-count">(${products.filter(p => (p.fabric || '').toLowerCase().includes(f.toLowerCase())).length})</span>
                 </label>
               `).join('')}
             </div>
@@ -4941,7 +5337,7 @@
                 <label class="filter-checkbox-label">
                   <input type="checkbox" value="${occ}" onchange="toggleFilter('occasions', '${occ}')" ${state.activeFilters.occasions.includes(occ) ? 'checked' : ''}>
                   <span>${occ}</span>
-                  <span class="filter-count">(${products.filter(p => p.occasion === occ).length})</span>
+                  <span class="filter-count">(${products.filter(p => (p.occasion || '').includes(occ)).length})</span>
                 </label>
               `).join('')}
             </div>
@@ -4955,7 +5351,7 @@
                 <label class="filter-checkbox-label">
                   <input type="checkbox" value="${col}" onchange="toggleFilter('colors', '${col}')" ${state.activeFilters.colors.includes(col) ? 'checked' : ''}>
                   <span>${col}</span>
-                  <span class="filter-count">(${products.filter(p => p.color === col).length})</span>
+                  <span class="filter-count">(${products.filter(p => (p.color || '').includes(col)).length})</span>
                 </label>
               `).join('')}
             </div>
@@ -5002,21 +5398,37 @@
     function getFilteredProducts() {
       let list = [...products];
 
+      // Apparel Type filter (ALL | SAREE | DRESS)
+      if (state.activeFilters.apparelType === 'DRESS') {
+        list = list.filter(p => isDressProduct(p));
+      } else if (state.activeFilters.apparelType === 'SAREE') {
+        list = list.filter(p => !isDressProduct(p));
+      }
+
       // Category filter
       if (state.activeFilters.categories.length) {
-        list = list.filter(p => state.activeFilters.categories.includes(p.category));
+        list = list.filter(p => state.activeFilters.categories.some(cat =>
+          String(p.category || '').toLowerCase() === String(cat).toLowerCase()
+        ));
+      }
+      // Size filter
+      if (state.activeFilters.sizes && state.activeFilters.sizes.length) {
+        list = list.filter(p => {
+          const szs = getProductSizes(p).map(s => s.toLowerCase());
+          return state.activeFilters.sizes.some(sel => szs.some(s => s === sel.toLowerCase() || s.includes(sel.toLowerCase())));
+        });
       }
       // Fabric filter
       if (state.activeFilters.fabrics.length) {
-        list = list.filter(p => state.activeFilters.fabrics.includes(p.fabric));
+        list = list.filter(p => state.activeFilters.fabrics.some(f => (p.fabric || '').toLowerCase().includes(f.toLowerCase())));
       }
       // Color filter
       if (state.activeFilters.colors.length) {
-        list = list.filter(p => state.activeFilters.colors.includes(p.color));
+        list = list.filter(p => state.activeFilters.colors.some(col => (p.color || '').toLowerCase().includes(col.toLowerCase())));
       }
       // Occasion filter
       if (state.activeFilters.occasions.length) {
-        list = list.filter(p => state.activeFilters.occasions.some(occ => p.occasion.includes(occ)));
+        list = list.filter(p => state.activeFilters.occasions.some(occ => (p.occasion || '').toLowerCase().includes(occ.toLowerCase())));
       }
       // Price Range filter
       if (state.activeFilters.priceRanges.length) {
@@ -5065,8 +5477,8 @@
       if (!filtered.length) {
         grid.innerHTML = `
       <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px; background: white; border: 1px solid var(--border); border-radius: 4px;">
-        <h3 style="font-family: var(--font-serif); font-size: 20px; color: var(--deep-wine); margin-bottom: 8px;">No Matching Sarees Found</h3>
-        <p style="color: var(--muted); font-size: 14px; margin-bottom: 18px;">Try loosening your filters or search keywords to explore more drapes.</p>
+        <h3 style="font-family: var(--font-serif); font-size: 20px; color: var(--deep-wine); margin-bottom: 8px;">No Matching Styles Found</h3>
+        <p style="color: var(--muted); font-size: 14px; margin-bottom: 18px;">Try loosening your filters or connect with our styling concierge for bespoke sarees and women's dresses.</p>
         <button onclick="clearAllFilters()" class="btn-primary">Reset All Filters</button>
       </div>
     `;
@@ -5082,7 +5494,11 @@
       if (!bar) return;
 
       const allActive = [];
-      state.activeFilters.categories.forEach(c => allActive.push({ type: 'categories', val: c, label: c + ' Saree' }));
+      if (state.activeFilters.apparelType && state.activeFilters.apparelType !== 'ALL') {
+        allActive.push({ type: 'apparelType', val: state.activeFilters.apparelType, label: state.activeFilters.apparelType === 'DRESS' ? "Women's Dresses" : 'Handloom Sarees' });
+      }
+      state.activeFilters.categories.forEach(c => allActive.push({ type: 'categories', val: c, label: c }));
+      (state.activeFilters.sizes || []).forEach(s => allActive.push({ type: 'sizes', val: s, label: 'Size: ' + s }));
       state.activeFilters.fabrics.forEach(f => allActive.push({ type: 'fabrics', val: f, label: f }));
       state.activeFilters.colors.forEach(col => allActive.push({ type: 'colors', val: col, label: col }));
       state.activeFilters.occasions.forEach(o => allActive.push({ type: 'occasions', val: o, label: o }));
@@ -5121,6 +5537,10 @@
         state.searchQuery = '';
         const input = $('globalSearchInput');
         if (input) input.value = '';
+      } else if (type === 'apparelType') {
+        state.activeFilters.apparelType = 'ALL';
+        renderCatalogueView();
+        return;
       } else {
         const arr = state.activeFilters[type];
         const idx = arr.indexOf(val);
@@ -5131,7 +5551,9 @@
 
     function clearAllFilters() {
       state.activeFilters = {
+        apparelType: 'ALL',
         categories: [],
+        sizes: [],
         fabrics: [],
         colors: [],
         occasions: [],
@@ -5140,7 +5562,7 @@
       state.searchQuery = '';
       const input = $('globalSearchInput');
       if (input) input.value = '';
-      renderCatalogueProducts();
+      renderCatalogueView();
     }
 
     function handleSortChange(e) {
@@ -5184,6 +5606,8 @@
       return list.map(p => {
         const inWishlist = state.wishlist.includes(p.id);
         const cardImg = p.img || (Array.isArray(p.images) && p.images.length ? p.images[0] : 'assets/kanchipuram-loom.jpg');
+        const isDress = isDressProduct(p);
+        const cardSizes = isDress ? getProductSizes(p) : [];
         const isSoldOut = (p.stock_qty !== undefined && p.stock_qty <= 0) || p.stock === 'Sold Out';
         const isLowStock = !isSoldOut && p.stock_qty !== undefined && p.stock_qty <= 2;
         const stockBadge = isSoldOut 
@@ -5205,11 +5629,14 @@
         <div class="card-details">
           <span class="card-category">${p.category || 'Handloom'} ${p.fabric ? `&bull; ${p.fabric}` : ''}</span>
           <h3 class="card-title" onclick="window.location.hash='#/product/${p.id}'">${p.name}</h3>
+          ${isDress && cardSizes.length ? `
+            <div class="card-size-chips">${cardSizes.slice(0, 5).map(sz => `<span class="card-size-chip">${sz}</span>`).join('')}</div>
+          ` : ''}
           <div class="card-price-row">
             <span class="current-price">${money(p.price)}</span>
             ${p.old && p.old > p.price ? `<del class="original-price">${money(p.old)}</del>` : ''}
           </div>
-          <button class="card-cta-btn" onclick="window.location.hash='#/product/${p.id}'">${isSoldOut ? 'View Details &rarr;' : 'View Saree &rarr;'}</button>
+          <button class="card-cta-btn" onclick="window.location.hash='#/product/${p.id}'">${isSoldOut ? 'View Details &rarr;' : (isDress ? 'View Dress &rarr;' : 'View Saree &rarr;')}</button>
         </div>
       </article>
     `;
@@ -5267,6 +5694,9 @@
 
       state.pdpProduct = p;
       state.pdpQty = 1;
+      const isDress = isDressProduct(p);
+      const pdpSizes = isDress ? getProductSizes(p) : [];
+      state.pdpSize = pdpSizes.length ? pdpSizes[0] : '';
       const inWishlist = state.wishlist.includes(p.id);
       const discount = (p.old && p.old > p.price) ? Math.round(((p.old - p.price) / p.old) * 100) : 0;
       const galleryImages = (p.images && Array.isArray(p.images) && p.images.length > 0) ? p.images : [p.img || 'assets/kanchipuram-loom.jpg'];
@@ -5277,9 +5707,9 @@
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <a href="#/">Home</a>
         <span>/</span>
-        <a href="#/catalogue">Sarees</a>
+        <a href="#/catalogue?type=${isDress ? 'DRESS' : 'SAREE'}">${isDress ? "Women's Dresses" : 'Sarees'}</a>
         <span>/</span>
-        <a href="#/catalogue?category=${p.category || 'Silk'}">${p.category || 'Handloom'}</a>
+        <a href="#/catalogue?category=${encodeURIComponent(p.category || 'Silk')}">${p.category || 'Handloom'}</a>
         <span>/</span>
         <span>${p.name}</span>
       </nav>
@@ -5300,33 +5730,57 @@
           </div>
         </div>
 
-        <!-- Right Saree Information -->
+        <!-- Right Product Information -->
         <div class="pdp-info">
-          <span class="pdp-category-eyebrow">${p.category || 'Handloom'} Collection • Handcrafted In India</span>
+          <span class="pdp-category-eyebrow">${p.category || 'Handloom'} Collection &bull; ${isDress ? 'Boutique Tailored' : 'Handcrafted In India'}</span>
           <h1 class="pdp-title">${p.name}</h1>
           <div class="pdp-price-box">
             <span class="pdp-current-price">${money(p.price)}</span>
             ${p.old && p.old > p.price ? `<del class="pdp-old-price">${money(p.old)}</del>` : ''}
+            ${discount > 0 ? `<span style="background: #E8F5E9; color: #2E7D32; font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 3px;">Save ${discount}%</span>` : ''}
           </div>
-          <div class="pdp-tax-note">Inclusive of all taxes &bull; Free express delivery across India</div>
+          <div class="pdp-tax-note">Inclusive of all taxes &bull; Free express delivery on orders above ₹15,000</div>
 
-          <p class="pdp-desc">${p.desc || 'Authentic pure handloom saree crafted by master weavers.'}</p>
+          <p class="pdp-desc">${p.desc || (isDress ? "Bespoke women's ethnic ensemble curated at Shanmuka Fashions with boutique finishing and breathable luxury." : 'Authentic pure handloom saree crafted by master weavers.')}</p>
 
-          <!-- Saree Specifications Table -->
+          ${isDress && pdpSizes.length ? `
+            <div class="pdp-size-box">
+              <div class="pdp-size-header">
+                <strong>Select Size: <span id="pdpSelectedSizeLabel" style="color: var(--deep-wine);">${state.pdpSize}</span></strong>
+                <button type="button" class="pdp-size-guide-btn" onclick="openBoutiqueSizeGuide()">📏 View Size Chart &amp; Fit Guide</button>
+              </div>
+              <div class="pdp-size-pills">
+                ${pdpSizes.map((sz, idx) => `
+                  <button type="button" class="pdp-size-pill ${idx === 0 ? 'active' : ''}" onclick="selectPdpSize('${sz.replace(/'/g, "\\'")}', this)">${sz}</button>
+                `).join('')}
+              </div>
+              <div class="pdp-salesman-tip">
+                <b>Stylist Fit Advice:</b> Cut with true Indian boutique proportions and inner alteration margin. Unsure about size or length? Tap <b>Enquire / Buy Now via WhatsApp</b> for instant mannequin measurements.
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- Product Specifications Table -->
           <table class="pdp-specs-table">
             <tbody>
-              <tr><td>Fabric & Material</td><td>${p.material || p.fabric || 'Pure Silk'} with Certified Zari</td></tr>
-              <tr><td>Saree Length</td><td>${p.saree_length || '5.5 Meters + 0.8m Blouse Piece Included'}</td></tr>
-              <tr><td>Weave Technique</td><td>${p.weave || p.type || 'Traditional Handloom'}</td></tr>
-              <tr><td>Motif / Pattern</td><td>${p.pattern || 'Heritage Zari Work'}</td></tr>
+              <tr><td>Fabric &amp; Material</td><td>${p.material || p.fabric || 'Pure Silk'}</td></tr>
+              ${isDress ? `
+                <tr><td>Available Sizes</td><td>${pdpSizes.join(', ')}</td></tr>
+                <tr><td>Ensemble Includes</td><td>${p.blouse_piece || 'Top, Bottom & Matching Dupatta'}</td></tr>
+                <tr><td>Fit &amp; Silhouette</td><td>${p.weave || 'Boutique Tailored Fit'}</td></tr>
+              ` : `
+                <tr><td>Saree Length</td><td>${p.saree_length || '5.5 Meters + 0.8m Blouse Piece Included'}</td></tr>
+                <tr><td>Weave Technique</td><td>${p.weave || p.type || 'Traditional Handloom'}</td></tr>
+              `}
+              <tr><td>Embroidery / Motif</td><td>${p.pattern || (isDress ? 'Fine Artisanal Work' : 'Heritage Zari Work')}</td></tr>
               <tr><td>Recommended Occasion</td><td>${p.occasion || 'Bridal & Festive'}</td></tr>
-              <tr><td>Care Instructions</td><td>Dry Clean Only (Wrap in pure cotton/muslin)</td></tr>
+              <tr><td>Care Instructions</td><td>${isDress ? 'Gentle Dry Clean or Mild Hand Wash Inside-Out' : 'Dry Clean Only (Wrap in pure cotton/muslin)'}</td></tr>
               <tr><td>Availability</td><td>${
                 (p.stock_qty !== undefined && p.stock_qty <= 0) || p.stock === 'Sold Out'
-                  ? '<b style="color: #C62828;">Sold Out — Pre-Order from Master Loom</b>'
+                  ? `<b style="color: #C62828;">Sold Out — Request Custom Restock</b>`
                   : (p.stock_qty <= 2
-                    ? `<b style="color: #E65100;">Low Stock — Only ${p.stock_qty} Drape${p.stock_qty > 1 ? 's' : ''} Left!</b>`
-                    : `<b style="color: #1b7a3a;">In Stock (${p.stock_qty} Drapes Available) — Ready to Dispatch</b>`)
+                    ? `<b style="color: #E65100;">Low Stock — Only ${p.stock_qty} Piece${p.stock_qty > 1 ? 's' : ''} Left!</b>`
+                    : `<b style="color: #1b7a3a;">In Stock (${p.stock_qty} Available) — Ready to Dispatch</b>`)
               }</td></tr>
             </tbody>
           </table>
@@ -5350,7 +5804,7 @@
             </div>
             ${(p.stock_qty !== undefined && p.stock_qty <= 0) || p.stock === 'Sold Out'
               ? `<button class="pdp-add-bag-btn disabled" disabled style="background: #888; border-color: #888; cursor: not-allowed; opacity: 0.7;">Sold Out</button>`
-              : `<button class="pdp-add-bag-btn" onclick="addToCart(${p.id}, state.pdpQty)">Add to Shopping Bag →</button>`
+              : `<button class="pdp-add-bag-btn" onclick="addToCart(${p.id}, state.pdpQty, state.pdpSize)">Add to Shopping Bag →</button>`
             }
           </div>
 
@@ -5393,6 +5847,24 @@
       attachProductCardEvents();
     }
 
+    function selectPdpSize(sz, el) {
+      state.pdpSize = sz;
+      const lbl = $('pdpSelectedSizeLabel');
+      if (lbl) lbl.textContent = sz;
+      document.querySelectorAll('.pdp-size-pill').forEach(b => b.classList.remove('active'));
+      if (el) el.classList.add('active');
+    }
+
+    function openBoutiqueSizeGuide() {
+      const m = $('sfSizeGuideModal');
+      if (m) m.classList.add('active');
+    }
+
+    function closeBoutiqueSizeGuide() {
+      const m = $('sfSizeGuideModal');
+      if (m) m.classList.remove('active');
+    }
+
     function changePdpImage(src, el) {
       $('pdpMainImg').src = src;
       document.querySelectorAll('.pdp-thumb').forEach(t => t.classList.remove('active'));
@@ -5421,38 +5893,65 @@
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       el.classList.add('active');
       const box = $('tabContentBox');
+      const hashMatch = (window.location.hash || '').match(/#\/product\/(\d+)/);
+      const currentProd = hashMatch ? products.find(x => x.id === parseInt(hashMatch[1], 10)) : null;
+      const isDress = isDressProduct(currentProd);
+
       if (tab === 'tabStory') {
-        box.innerHTML = `
+        if (isDress) {
+          box.innerHTML = `
+      <p>Every Shanmuka Fashions dress ensemble is selected personally by our boutique stylists for flattering silhouette fall, skin-friendly lining, and enduring ethnic craftsmanship — from handblock Kurtis and kalidar Anarkalis to bridal Langa Voni and tailored Co-ords.</p>
+      <p style="margin-top: 10px;"><b>Boutique Garment Care:</b> Dry-clean heavily embroidered silks, Anarkalis, and Lehengas. Handblock cotton kurtis and dress materials should be washed gently in cold water inside-out and dried in shade.</p>
+    `;
+        } else {
+          box.innerHTML = `
       <p>Every Shanmuka Fashions saree is an investment in Indian textile mastery. Woven slowly by master artisans, this drape exhibits precision selvedges, pure zari embroidery, and breathable luxury that drapes like second skin.</p>
       <p style="margin-top: 10px;"><b>How to preserve your saree:</b> Store wrapped inside a muslin or unbleached cotton bag away from direct moisture. Refold along new creases every 4–6 months to maintain zari luster.</p>
     `;
+        }
       } else if (tab === 'tabShipping') {
         box.innerHTML = `
-      <p><b>Express Delivery:</b> Delivered safely within 3–5 business days across all Indian metro cities. Fully insured shipping in tamper-proof presentation boxes.</p>
-      <p style="margin-top: 10px;"><b>7-Day Return Guarantee:</b> If the saree does not meet your expectations, request a free pickup within 7 days in original folded condition with tags intact.</p>
+      <p><b>Express Delivery:</b> Delivered safely within 3–5 business days across all Indian metro cities. Fully insured shipping in tamper-proof boutique packaging.</p>
+      <p style="margin-top: 10px;"><b>7-Day Return &amp; Size Exchange Guarantee:</b> Need a different dress size or drape? Request an effortless pickup or size exchange within 7 days in unused condition with original tags intact.</p>
     `;
       } else if (tab === 'tabReviews') {
-        box.innerHTML = `
+        if (isDress) {
+          box.innerHTML = `
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+        <span style="font-size: 26px; font-weight: 700; color: var(--deep-wine);">4.9 / 5.0</span>
+        <span style="font-size: 13px; color: var(--muted);">(Verified Boutique Apparel Patrons)</span>
+      </div>
+      <p style="font-style: italic; color: var(--main-text);">"True-to-size tailoring, soft cotton lining, and rich festive flair without feeling heavy. Bought both an Anarkali and two Kurti sets!" — Kavitha R., Vijayawada</p>
+    `;
+        } else {
+          box.innerHTML = `
       <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
         <span style="font-size: 26px; font-weight: 700; color: var(--deep-wine);">4.9 / 5.0</span>
         <span style="font-size: 13px; color: var(--muted);">(Verified Silk Mark Buyer Reviews)</span>
       </div>
       <p style="font-style: italic; color: var(--main-text);">"The zari border has authentic weight and breathtaking sheen. It photographed magnificently during the rituals. Highly recommend Shanmuka Fashions!" — Meera K., Hyderabad</p>
     `;
+        }
       }
     }
 
     // ── VIEW 4: Dedicated Collection Landing View ──
     function renderCollectionLandingView(collectionSlug) {
       const map = {
-        'kanchipuram': { name: 'Kanchipuram Sarees', category: 'Kanchipuram', banner: 'assets/collections/kanchipuram-silk.jpeg', desc: 'Renowned as the queen of silks, each Kanchipuram drape features authentic temple spires, heavy gold zari brocades, and vibrant celebratory palettes.' },
-        'banarasi': { name: 'Banarasi Sarees', category: 'Banarasi', banner: 'assets/collections/banarasi-heritage.jpeg', desc: 'Heirloom gold meenakari and floral kadwa weaves from the historic handlooms of Varanasi, crafted for celebratory majesty.' },
-        'organza': { name: 'Organza Sarees', category: 'Organza', banner: 'assets/collections/floral-organza.jpeg', desc: 'Feather-light translucent silk organza drapes in soft pastels and shimmering metallic tissue, tailored for modern cocktail & day festive elegance.' },
-        'silk': { name: 'Festive Silk Sarees', category: 'Silk', banner: 'assets/collections/festive-silk.jpeg', desc: 'Pure mulberry silk sarees adorned with auspicious peacock and mango butta zari, ideal for celebrations and family traditions.' },
-        'cotton': { name: 'Handloom Cotton Sarees', category: 'Cotton', banner: 'assets/collections/handloom-cotton.jpeg', desc: 'Spun from pure breathable cotton yarns with classic border detailing for effortless, poise-filled everyday grace.' },
-        'designer': { name: 'Designer Sarees', category: 'Designer', banner: 'assets/collections/designer-couture.jpeg', desc: 'Curated royal haute couture edits featuring intricate embroidery, contemporary silhouettes, and bespoke artisan luxury.' },
-        'bridal': { name: 'Royal Bridal & Trousseau', category: 'Bridal', banner: 'assets/collections/bridal-crimson.jpeg', desc: 'Heirloom bridal drapes in regal crimson and vermillion with opulent hand-embroidered scalloped borders and tested gold zari.' },
-        'tussar': { name: 'Tussar & Chanderi Sarees', category: 'Silk', banner: 'assets/collections/tussar-chanderi.jpeg', desc: 'Artisan handloom textures with earthy sophistication, subtle checks, and contrasting temple zari borders.' }
+        'kanchipuram': { name: 'Kanchipuram Sarees', category: 'Kanchipuram', type: 'SAREE', banner: 'assets/collections/kanchipuram-silk.jpeg', desc: 'Renowned as the queen of silks, each Kanchipuram drape features authentic temple spires, heavy gold zari brocades, and vibrant celebratory palettes.' },
+        'banarasi': { name: 'Banarasi Sarees', category: 'Banarasi', type: 'SAREE', banner: 'assets/collections/banarasi-heritage.jpeg', desc: 'Heirloom gold meenakari and floral kadwa weaves from the historic handlooms of Varanasi, crafted for celebratory majesty.' },
+        'organza': { name: 'Organza Sarees', category: 'Organza', type: 'SAREE', banner: 'assets/collections/floral-organza.jpeg', desc: 'Feather-light translucent silk organza drapes in soft pastels and shimmering metallic tissue, tailored for modern cocktail & day festive elegance.' },
+        'silk': { name: 'Festive Silk Sarees', category: 'Silk', type: 'SAREE', banner: 'assets/collections/festive-silk.jpeg', desc: 'Pure mulberry silk sarees adorned with auspicious peacock and mango butta zari, ideal for celebrations and family traditions.' },
+        'cotton': { name: 'Handloom Cotton Sarees', category: 'Cotton', type: 'SAREE', banner: 'assets/collections/handloom-cotton.jpeg', desc: 'Spun from pure breathable cotton yarns with classic border detailing for effortless, poise-filled everyday grace.' },
+        'designer': { name: 'Designer Sarees', category: 'Designer', type: 'SAREE', banner: 'assets/collections/designer-couture.jpeg', desc: 'Curated royal haute couture edits featuring intricate embroidery, contemporary silhouettes, and bespoke artisan luxury.' },
+        'bridal': { name: 'Royal Bridal & Trousseau', category: 'Bridal', type: 'SAREE', banner: 'assets/collections/bridal-crimson.jpeg', desc: 'Heirloom bridal drapes in regal crimson and vermillion with opulent hand-embroidered scalloped borders and tested gold zari.' },
+        'tussar': { name: 'Tussar & Chanderi Sarees', category: 'Silk', type: 'SAREE', banner: 'assets/collections/tussar-chanderi.jpeg', desc: 'Artisan handloom textures with earthy sophistication, subtle checks, and contrasting temple zari borders.' },
+        'kurtis': { name: 'Kurtis & Kurti Sets', category: 'Kurtis', type: 'DRESS', banner: 'assets/collections/kurtis-sets.jpg', desc: 'Breathable Chanderi, cotton, and handblock-printed Kurtis & Palazzo sets tailored for effortless everyday poise and office elegance.' },
+        'anarkalis': { name: 'Anarkalis & Ethnic Gowns', category: 'Anarkalis', type: 'DRESS', banner: 'assets/collections/anarkali-gowns.jpg', desc: 'Regal kalidar silhouettes with delicate gota-patti, zardosi, and flowing sheer dupattas crafted for sangeet nights and grand receptions.' },
+        'lehengas': { name: 'Lehengas & Langa Voni', category: 'Lehengas', type: 'DRESS', banner: 'assets/collections/lehengas-voni.jpg', desc: 'Bridal and festive South Indian Langa Voni half-sarees and richly embroidered boutique Lehengas with classic temple gold borders.' },
+        'salwar': { name: 'Salwar Suits & Dupattas', category: 'Salwar', type: 'DRESS', banner: 'assets/collections/salwar-suits.jpg', desc: 'Three-piece festive silk and cotton salwar suits paired with intricate Banarasi and organza dupattas.' },
+        'materials': { name: 'Unstitched Dress Materials', category: 'Dress Materials', type: 'DRESS', banner: 'assets/collections/dress-materials.jpg', desc: 'Curated unstitched Chanderi, Banarasi & handloom suit sets ready to customize cleanly to your exact measurements.' },
+        'coords': { name: 'Indo-Western Co-ord Sets', category: 'Co-ord Sets', type: 'DRESS', banner: 'assets/collections/coord-sets.jpg', desc: 'Contemporary ethnic-fusion co-ord sets blending artisanal embroidery with crisp tailored separates.' }
       };
 
       const colData = map[collectionSlug] || map['kanchipuram'];
@@ -5478,17 +5977,17 @@
       <!-- Collection Banner -->
       <div class="collection-hero-banner">
         <div style="padding: 32px 24px;">
-          <span class="eyebrow" style="color: var(--champagne-gold);">Handloom Showcase</span>
+          <span class="eyebrow" style="color: var(--champagne-gold);">${colData.type === 'DRESS' ? "Women's Boutique Showcase" : 'Handloom Showcase'}</span>
           <h1 style="font-family: var(--font-serif); font-size: 28px; color: #FFF2D1; margin: 10px 0 14px;">${colData.name}</h1>
           <p style="color: #E6D2C2; font-size: 14px; line-height: 1.7;">${colData.desc}</p>
         </div>
         <div style="height: 240px;">
-          <img src="${colData.banner}" alt="${colData.name}" style="width: 100%; height: 100%; object-fit: cover; object-position: center 25%;">
+          <img src="${colData.banner}" alt="${colData.name}" style="width: 100%; height: 100%; object-fit: cover; object-position: center 20%;">
         </div>
       </div>
 
       <div class="editorial-header" style="text-align: left; margin-bottom: 24px;">
-        <h2 style="font-size: 24px;">Explore ${colData.name} (${filtered.length} Sarees)</h2>
+        <h2 style="font-size: 24px;">Explore ${colData.name} (${filtered.length} ${colData.type === 'DRESS' ? 'Styles' : 'Sarees'})</h2>
       </div>
 
       <div class="product-grid">
@@ -5604,7 +6103,7 @@
     }
 
     // ── Shopping Cart Functionality ──
-    function addToCart(id, qty = 1) {
+    function addToCart(id, qty = 1, selectedSize = '') {
       let p = products.find(x => x.id === id || String(x.id) === String(id));
       if (typeof SFDatabase !== 'undefined') {
         const dbP = SFDatabase.getProduct(String(id));
@@ -5613,18 +6112,26 @@
       const currentStock = p ? (p.stock_qty !== undefined ? p.stock_qty : (p.stock !== undefined ? p.stock : 999)) : 999;
       const inCart = state.cart[id] || 0;
       if (currentStock <= 0) {
-        toast(`Sorry, "${p ? p.name : 'This saree'}" is currently out of stock.`);
+        toast(`Sorry, "${p ? p.name : 'This item'}" is currently out of stock.`);
         return;
       }
       if (inCart + qty > currentStock) {
-        toast(`Only ${currentStock} drape(s) available in central stock.`);
+        toast(`Only ${currentStock} piece(s) available in central stock.`);
         return;
       }
       state.cart[id] = inCart + qty;
+      const isDress = isDressProduct(p);
+      if (selectedSize) {
+        state.cartSizes[id] = selectedSize;
+      } else if (isDress && !state.cartSizes[id]) {
+        const defSizes = getProductSizes(p);
+        if (defSizes.length) state.cartSizes[id] = defSizes[0];
+      }
       saveState();
       updateCartUI();
       openCartDrawer();
-      toast(`Added "${p ? p.name : 'Saree'}" to your shopping bag`);
+      const szNote = state.cartSizes[id] ? ` (Size: ${state.cartSizes[id]})` : '';
+      toast(`Added "${p ? p.name : 'Item'}"${szNote} to your shopping bag`);
     }
 
     function updateCartUI() {
@@ -5656,12 +6163,13 @@
         const lineTotal = p.price * qty;
         total += lineTotal;
 
+        const selSize = (state.cartSizes && state.cartSizes[id]) ? state.cartSizes[id] : '';
         return `
       <div class="drawer-item">
         <img src="${p.img}" alt="${p.name}">
         <div class="drawer-item-info">
           <strong>${p.name}</strong>
-          <small>${p.category} • ${money(p.price)}</small>
+          <small>${p.category}${selSize ? ` • Size: ${selSize}` : ''} • ${money(p.price)}</small>
           <div class="drawer-qty-control">
             <button onclick="changeCartQty(${id}, -1)">−</button>
             <span style="font-size: 12px; font-weight: 700;">${qty}</span>
@@ -5718,7 +6226,7 @@
         return;
       }
 
-      let text = `Hello ${STORE.name}!\nI would like to place an order for the following handcrafted sarees:\n\n`;
+      let text = `Hello ${STORE.name}!\nI would like to place an order for the following curated pieces:\n\n`;
       let total = 0;
       entries.forEach(([idStr, qty]) => {
         const id = parseInt(idStr, 10);
@@ -5726,7 +6234,8 @@
         if (p) {
           const line = p.price * qty;
           total += line;
-          text += `• ${p.name} (${p.category}) x ${qty} — ${money(line)}\n`;
+          const sz = (state.cartSizes && state.cartSizes[id]) ? `, Size: ${state.cartSizes[id]}` : '';
+          text += `• ${p.name} (${p.category}${sz}) x ${qty} — ${money(line)}\n`;
         }
       });
 
@@ -5738,7 +6247,12 @@
     function enquireProductWhatsApp(id) {
       const p = products.find(x => x.id === id);
       if (!p) return;
-      const msg = `Hello ${STORE.name}!\nI am interested in ordering: *${p.name}* (${p.category} Collection) priced at ${money(p.price)}.\nCould you please share pure silk certification details, blouse yardage, and more photos/video? Thank you!`;
+      const isDress = isDressProduct(p);
+      const chosenSize = (state.pdpProduct && String(state.pdpProduct.id) === String(id) && state.pdpSize) ? state.pdpSize : '';
+      const detailAsk = isDress
+        ? `size availability${chosenSize ? ` (Interested in Size ${chosenSize})` : ''}, exact measurements, and more photos/video`
+        : 'pure silk certification details, blouse yardage, and more photos/video';
+      const msg = `Hello ${STORE.name}!\nI am interested in ordering: *${p.name}* (${p.category} Collection) priced at ${money(p.price)}.\nCould you please share ${detailAsk}? Thank you!`;
       window.open(`https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
@@ -5785,12 +6299,13 @@
       listEl.innerHTML = state.wishlist.map(id => {
         const p = products.find(x => x.id === id);
         if (!p) return '';
+        const selSize = (state.cartSizes && state.cartSizes[id]) ? state.cartSizes[id] : '';
         return `
       <div class="drawer-item">
         <img src="${p.img}" alt="${p.name}">
         <div class="drawer-item-info">
           <strong>${p.name}</strong>
-          <small>${p.category} • ${money(p.price)}</small>
+          <small>${p.category}${selSize ? ` • Size: ${selSize}` : ''} • ${money(p.price)}</small>
           <div style="margin-top: 8px;">
             <button onclick="addToCart(${p.id}, 1); toggleWishlist(${p.id});" style="font-size: 11.5px; color: var(--burgundy); font-weight: 700; text-decoration: underline;">Move to Bag →</button>
           </div>
@@ -5814,16 +6329,20 @@
       const p = products.find(x => x.id === id);
       if (!p) return;
       state.quickViewProduct = p;
+      const isDress = isDressProduct(p);
+      const qvSizes = getProductSizes(p);
 
       $('qvImage').src = p.img;
-      $('qvCategory').textContent = `${p.category} Collection • ${p.fabric}`;
+      $('qvCategory').textContent = `${p.category} ${isDress ? 'Boutique' : 'Collection'} • ${p.fabric || 'Premium Weave'}${isDress && qvSizes.length ? ` • Sizes: ${qvSizes.join(', ')}` : ''}`;
       $('qvName').textContent = p.name;
       $('qvPrice').textContent = money(p.price);
       $('qvOldPrice').textContent = money(p.old);
-      $('qvDesc').textContent = p.desc;
+      $('qvDesc').textContent = p.desc || (isDress
+        ? 'Tailored ethnic ensemble curated for breathable comfort, festive silhouette, and all-day grace.'
+        : 'Authentic handloom drape curated at Shanmuka Fashions.');
 
       $('qvAddBag').onclick = () => {
-        addToCart(p.id, 1);
+        addToCart(p.id, 1, isDress ? (qvSizes[0] || 'M') : '');
         closeQuickView();
       };
       $('qvViewFull').onclick = () => {
@@ -5902,7 +6421,8 @@
         const p = products.find(x => x.id === id || String(x.id) === idStr);
         if (p) {
           total += p.price * qty;
-          items.push({ id: p.id, name: p.name, price: p.price, qty: qty, img: p.img });
+          const sz = (state.cartSizes && state.cartSizes[id]) ? state.cartSizes[id] : '';
+          items.push({ id: p.id, name: p.name, price: p.price, qty: qty, size: sz, img: p.img });
         }
       });
 
@@ -5926,6 +6446,7 @@
           items: items.map(it => ({
             product_id: String(it.id),
             qty: it.qty,
+            size: it.size || '',
             unit_price: it.price
           }))
         });

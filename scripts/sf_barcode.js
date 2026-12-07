@@ -31,14 +31,27 @@
   const START_B = 104;
   const STOP = 106;
 
-  // Category prefix mapping for unique SKU generation
+  // Category prefix mapping for unique SKU generation (Sarees + Women's Dresses)
   const CATEGORY_CODES = {
     'kanchipuram': 'KAN',
     'banarasi': 'BNR',
     'organza': 'ORG',
     'silk': 'SLK',
     'cotton': 'COT',
-    'designer': 'DES'
+    'designer': 'DES',
+    'tussar': 'TSR',
+    'bridal': 'BRD',
+    'kurtis & sets': 'KRT',
+    'kurtis': 'KRT',
+    'anarkalis & gowns': 'ANK',
+    'anarkalis': 'ANK',
+    'lehengas & langa voni': 'LHG',
+    'lehengas': 'LHG',
+    'salwar suits': 'SLW',
+    'salwar': 'SLW',
+    'dress materials': 'DRM',
+    'co-ord sets': 'CRD',
+    'coords': 'CRD'
   };
 
   const CATEGORY_NUM_CODES = {
@@ -47,7 +60,20 @@
     'organza': '03',
     'silk': '04',
     'cotton': '05',
-    'designer': '06'
+    'designer': '06',
+    'kurtis & sets': '07',
+    'kurtis': '07',
+    'anarkalis & gowns': '08',
+    'anarkalis': '08',
+    'lehengas & langa voni': '09',
+    'lehengas': '09',
+    'salwar suits': '10',
+    'salwar': '10',
+    'dress materials': '11',
+    'co-ord sets': '12',
+    'coords': '12',
+    'tussar': '13',
+    'bridal': '14'
   };
 
   /**
@@ -260,7 +286,7 @@
         <div style="width: 100%; display: flex; justify-content: space-between; align-items: flex-end; padding-top: 1px; border-top: 0.5px solid #000; margin-top: 1px;">
           <div style="text-align: left; line-height: 1.1;">
             ${includeSKU ? `<div style="font-size: ${metaSize}; font-weight: 600; color: #222;">SKU: ${product.sku || 'SF-SLK-001'}</div>` : ''}
-            ${includeCategory ? `<div style="font-size: ${metaSize}; color: #444;">${product.category || 'Silk'}${product.color ? ' • ' + product.color.split('&')[0].trim() : ''}</div>` : ''}
+            ${includeCategory ? `<div style="font-size: ${metaSize}; color: #444;">${product.category || 'Silk'}${Array.isArray(product.sizes) && product.sizes.length ? ' • ' + product.sizes.join('/') : (product.color ? ' • ' + product.color.split('&')[0].trim() : '')}</div>` : ''}
           </div>
 
           ${includePrice ? `

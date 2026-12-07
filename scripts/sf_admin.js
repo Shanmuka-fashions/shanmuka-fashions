@@ -558,9 +558,32 @@
   // ═══════════════════════════════════════════════════════════════════════════
   // 2. PHYSICAL SHOP POS BILLING TAB & OMNICHANNEL CHECKOUT
   // ═══════════════════════════════════════════════════════════════════════════
+  const ADMIN_DRESS_CATEGORIES = [
+    'Kurtis & Sets',
+    'Anarkalis & Gowns',
+    'Lehengas & Langa Voni',
+    'Salwar Suits',
+    'Dress Materials',
+    'Co-ord Sets'
+  ];
+
+  const ADMIN_ALL_DRESS_SIZES = [
+    'XS', 'S', 'M', 'L', 'XL', 'XXL', 'Free Size', 'Free Size (Unstitched)'
+  ];
+
+  function isAdminDressProduct(p) {
+    if (!p) return false;
+    if ((p.product_type || '').toUpperCase() === 'DRESS') return true;
+    return ADMIN_DRESS_CATEGORIES.some(c => c.toLowerCase() === String(p.category || '').toLowerCase());
+  }
+
   function getFilteredPOSProducts(products) {
     let prods = (products || []).filter(p => p.status !== 'Archived');
-    if (posActiveCategory && posActiveCategory !== 'ALL') {
+    if (posActiveCategory === 'ALL_SAREES') {
+      prods = prods.filter(p => !isAdminDressProduct(p));
+    } else if (posActiveCategory === 'ALL_DRESSES') {
+      prods = prods.filter(p => isAdminDressProduct(p));
+    } else if (posActiveCategory && posActiveCategory !== 'ALL') {
       prods = prods.filter(p => (p.category || '').toLowerCase() === posActiveCategory.toLowerCase());
     }
     if (posCatalogSearch) {
@@ -568,9 +591,11 @@
         (p.name && p.name.toLowerCase().includes(posCatalogSearch)) ||
         (p.sku && p.sku.toLowerCase().includes(posCatalogSearch)) ||
         (p.barcode && p.barcode.toLowerCase().includes(posCatalogSearch)) ||
+        (p.category && p.category.toLowerCase().includes(posCatalogSearch)) ||
         (p.fabric && p.fabric.toLowerCase().includes(posCatalogSearch)) ||
         (p.weave && p.weave.toLowerCase().includes(posCatalogSearch)) ||
-        (p.color && p.color.toLowerCase().includes(posCatalogSearch))
+        (p.color && p.color.toLowerCase().includes(posCatalogSearch)) ||
+        (Array.isArray(p.sizes) && p.sizes.some(s => String(s).toLowerCase().includes(posCatalogSearch)))
       );
     }
     return prods;
@@ -678,7 +703,15 @@
               ${posCatalogSearch ? `<button type="button" onclick="SFAdmin.handlePOSCatalogSearch('')" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; font-size: 14px; color: #888; cursor: pointer;">✕</button>` : ''}
             </div>
             <div class="pos-category-pills" style="display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px;">
-              <button class="pos-cat-pill ${posActiveCategory === 'ALL' ? 'active' : ''}" onclick="SFAdmin.filterPOSCategory('ALL', this)">All Weaves</button>
+              <button class="pos-cat-pill ${posActiveCategory === 'ALL' ? 'active' : ''}" onclick="SFAdmin.filterPOSCategory('ALL', this)">All Boutique</button>
+              <button class="pos-cat-pill ${posActiveCategory === 'ALL_SAREES' ? 'active' : ''}" onclick="SFAdmin.filterPOSCategory('ALL_SAREES', this)">All Sarees</button>
+              <button class="pos-cat-pill ${posActiveCategory === 'ALL_DRESSES' ? 'active' : ''}" onclick="SFAdmin.filterPOSCategory('ALL_DRESSES', this)">Women's Dresses</button>
+              <button class="pos-cat-pill ${posActiveCategory === 'Kurtis & Sets' ? 'active' : ''}" onclick="SFAdmin.filterPOSCategory('Kurtis & Sets', this)">Kurtis & Sets</button>
+              <button class="pos-cat-pill ${posActiveCategory === 'Anarkalis & Gowns' ? 'active' : ''}" onclick="SFAdmin.filterPOSCategory('Anarkalis & Gowns', this)">Anarkalis</button>
+              <button class="pos-cat-pill ${posActiveCategory === 'Lehengas & Langa Voni' ? 'active' : ''}" onclick="SFAdmin.filterPOSCategory('Lehengas & Langa Voni', this)">Lehengas & Voni</button>
+              <button class="pos-cat-pill ${posActiveCategory === 'Salwar Suits' ? 'active' : ''}" onclick="SFAdmin.filterPOSCategory('Salwar Suits', this)">Salwar Suits</button>
+              <button class="pos-cat-pill ${posActiveCategory === 'Dress Materials' ? 'active' : ''}" onclick="SFAdmin.filterPOSCategory('Dress Materials', this)">Dress Materials</button>
+              <button class="pos-cat-pill ${posActiveCategory === 'Co-ord Sets' ? 'active' : ''}" onclick="SFAdmin.filterPOSCategory('Co-ord Sets', this)">Co-ord Sets</button>
               <button class="pos-cat-pill ${posActiveCategory === 'Kanchipuram' ? 'active' : ''}" onclick="SFAdmin.filterPOSCategory('Kanchipuram', this)">Kanchipuram</button>
               <button class="pos-cat-pill ${posActiveCategory === 'Banarasi' ? 'active' : ''}" onclick="SFAdmin.filterPOSCategory('Banarasi', this)">Banarasi</button>
               <button class="pos-cat-pill ${posActiveCategory === 'Organza' ? 'active' : ''}" onclick="SFAdmin.filterPOSCategory('Organza', this)">Organza</button>
@@ -749,7 +782,7 @@
               <div class="pos-cart-empty">
                 <div style="font-size: 32px; margin-bottom: 8px;">🛍️</div>
                 <b>Register Ticket is Empty</b>
-                <p>Click any saree from catalogue or scan barcode to add to current bill.</p>
+                <p>Click any saree or dress from the catalogue, or scan a barcode to add to this bill.</p>
               </div>
             ` : `
               <table class="pos-cart-table">
@@ -768,6 +801,11 @@
                       <td>
                         <strong>${item.name}</strong>
                         <small style="display: block; color: var(--secondary-text);">${item.sku}</small>
+                        ${Array.isArray(item.available_sizes) && item.available_sizes.length > 0 ? `
+                          <select onchange="SFAdmin.updatePOSItemSize(${idx}, this.value)" style="margin-top: 3px; font-size: 11px; padding: 2px 6px; border: 1px solid #D9C3B0; border-radius: 4px; background: #FFFBF7; color: #3B2B25;">
+                            ${item.available_sizes.map(sz => `<option value="${sz}" ${item.size === sz ? 'selected' : ''}>Size: ${sz}</option>`).join('')}
+                          </select>
+                        ` : (item.size ? `<small style="display: block; color: #7C5C48;">${item.size}</small>` : '')}
                       </td>
                       <td>${formatMoney(item.price)}</td>
                       <td>
@@ -1137,15 +1175,26 @@
       }
       existing.qty++;
     } else {
+      const isDress = isAdminDressProduct(prod);
+      const availSizes = Array.isArray(prod.sizes) && prod.sizes.length ? prod.sizes : (isDress ? ['S', 'M', 'L', 'XL'] : []);
       posCart.push({
         product_id: prod.id,
         sku: prod.sku,
         name: prod.name,
         price: prod.price,
-        qty: 1
+        qty: 1,
+        product_type: isDress ? 'DRESS' : 'SAREE',
+        size: isDress ? (availSizes[0] || 'M') : '6.3m + Blouse',
+        available_sizes: availSizes
       });
     }
     render();
+  }
+
+  function updatePOSItemSize(idx, newSize) {
+    if (posCart[idx]) {
+      posCart[idx].size = newSize;
+    }
   }
 
   function changePOSQty(idx, delta) {
@@ -1485,28 +1534,42 @@
       <div class="sf-view-container">
         <div class="sf-view-header">
           <div>
-            <h1>Saree Product Catalogue</h1>
-            <p>Master handloom repository with real-time central inventory, purchase costs, and SKUs.</p>
+            <h1>Sarees & Women's Dresses Catalogue</h1>
+            <p>Master boutique repository for signature sarees, designer kurtis, anarkalis, lehengas, salwar suits & co-ord sets.</p>
           </div>
           <div style="display: flex; gap: 10px; flex-wrap: wrap;">
             <button class="sf-btn-outline" onclick="SFAdmin.openBulkBarcodeModal()">🏷️ Bulk Print Stickers</button>
             <button class="sf-btn-outline" onclick="SFAdmin.openPrintHistoryModal()">📜 Print History</button>
             <button class="sf-btn-outline" onclick="SFAdmin.exportProductsCSV()">Export CSV</button>
-            <button class="sf-btn-primary" onclick="SFAdmin.openAddProductModal()">+ Add New Saree</button>
+            <button class="sf-btn-primary" onclick="SFAdmin.openAddProductModal()">+ Add New Product</button>
           </div>
         </div>
 
         <div class="sf-card" style="margin-bottom: 24px;">
           <div class="sf-filters-bar">
-            <input type="text" id="prodSearchInput" placeholder="Search by name, SKU, barcode, color, fabric..." oninput="SFAdmin.filterProductsTable()" class="sf-search-input">
+            <input type="text" id="prodSearchInput" placeholder="Search by name, SKU, barcode, size, color, fabric..." oninput="SFAdmin.filterProductsTable()" class="sf-search-input">
             <select id="prodCatFilter" onchange="SFAdmin.filterProductsTable()" class="sf-select">
               <option value="ALL">All Categories</option>
-              <option value="Kanchipuram">Kanchipuram</option>
-              <option value="Banarasi">Banarasi</option>
-              <option value="Organza">Organza</option>
-              <option value="Silk">Pure Silk</option>
-              <option value="Cotton">Handloom Cotton</option>
-              <option value="Designer">Designer Couture</option>
+              <option value="ALL_SAREES">All Sarees Only</option>
+              <option value="ALL_DRESSES">All Women's Dresses</option>
+              <optgroup label="Women's Dresses & Boutique Wear">
+                <option value="Kurtis & Sets">Kurtis & Sets</option>
+                <option value="Anarkalis & Gowns">Anarkalis & Gowns</option>
+                <option value="Lehengas & Langa Voni">Lehengas & Langa Voni</option>
+                <option value="Salwar Suits">Salwar Suits</option>
+                <option value="Dress Materials">Dress Materials</option>
+                <option value="Co-ord Sets">Co-ord Sets</option>
+              </optgroup>
+              <optgroup label="Handloom & Signature Sarees">
+                <option value="Kanchipuram">Kanchipuram</option>
+                <option value="Banarasi">Banarasi</option>
+                <option value="Organza">Organza</option>
+                <option value="Silk">Pure Silk</option>
+                <option value="Cotton">Handloom Cotton</option>
+                <option value="Designer">Designer Couture</option>
+                <option value="Tussar">Tussar Silk</option>
+                <option value="Bridal">Bridal Trousseau</option>
+              </optgroup>
             </select>
             <select id="prodStockFilter" onchange="SFAdmin.filterProductsTable()" class="sf-select">
               <option value="ALL">All Stock Levels</option>
@@ -1567,13 +1630,13 @@
           <td colspan="10" style="text-align: center; padding: 48px 16px; color: var(--secondary-text);">
             <div style="font-size: 32px; margin-bottom: 8px;">🥻</div>
             <div style="font-family: 'Playfair Display', Georgia, serif; font-size: 16px; color: #3B2B25; font-weight: 500; margin-bottom: 4px;">
-              No Sarees Found
+              No Pieces Found
             </div>
             <div style="font-size: 12.5px; color: #7A695E; margin-bottom: 12px;">
-              No handcrafted drapes currently in this view. Add a new saree to begin inventory management.
+              No sarees or women's dresses currently match this filter. Add a new piece to begin inventory management.
             </div>
             <button type="button" class="sf-btn-primary" style="font-size: 12px; padding: 6px 14px;" onclick="SFAdmin.openAddProductModal()">
-              + Add New Saree
+              + Add New Product
             </button>
           </td>
         </tr>
@@ -1602,7 +1665,12 @@
             <strong style="color: var(--espresso-brown);">${p.name}</strong>
             <small style="display: block; color: var(--secondary-text);">${p.collection || ''}</small>
           </td>
-          <td>${p.category}</td>
+          <td>
+            <div>${p.category}</div>
+            ${isAdminDressProduct(p)
+              ? `<small style="display: block; color: #7C5C48;">Sizes: ${Array.isArray(p.sizes) && p.sizes.length ? p.sizes.join(', ') : 'S, M, L, XL'}</small>`
+              : `<small style="display: block; color: #8A7A70;">6.3m + Blouse</small>`}
+          </td>
           <td>${p.fabric} • ${p.color}</td>
           <td><span style="color: #666;">${formatMoney(p.purchase_cost)}</span></td>
           <td>
@@ -1643,12 +1711,18 @@
         (p.sku && p.sku.toLowerCase().includes(q)) ||
         (p.barcode && p.barcode.toLowerCase().includes(q)) ||
         (p.fabric && p.fabric.toLowerCase().includes(q)) ||
-        (p.color && p.color.toLowerCase().includes(q))
+        (p.color && p.color.toLowerCase().includes(q)) ||
+        (p.category && p.category.toLowerCase().includes(q)) ||
+        (Array.isArray(p.sizes) && p.sizes.some(s => String(s).toLowerCase().includes(q)))
       );
     }
 
-    if (cat !== 'ALL') {
-      prods = prods.filter(p => p.category.toLowerCase() === cat.toLowerCase());
+    if (cat === 'ALL_SAREES') {
+      prods = prods.filter(p => !isAdminDressProduct(p));
+    } else if (cat === 'ALL_DRESSES') {
+      prods = prods.filter(p => isAdminDressProduct(p));
+    } else if (cat !== 'ALL') {
+      prods = prods.filter(p => (p.category || '').toLowerCase() === cat.toLowerCase());
     }
 
     if (stock === 'INSTOCK') {
@@ -1849,6 +1923,11 @@
     }
 
     const initialCategory = prod ? prod.category : 'Kanchipuram';
+    const initialIsDress = prod ? isAdminDressProduct(prod) : false;
+    const initialType = prod ? (prod.product_type || (initialIsDress ? 'DRESS' : 'SAREE')) : 'SAREE';
+    const initialSizes = prod && Array.isArray(prod.sizes) && prod.sizes.length
+      ? prod.sizes
+      : (initialType === 'DRESS' ? (initialCategory === 'Dress Materials' ? ['Free Size (Unstitched)'] : ['S', 'M', 'L', 'XL']) : []);
     const autoSku = prod ? prod.sku : db.generateNextSku(initialCategory);
     const autoBarcode = prod ? (prod.barcode || '') : db.generateNextBarcode(initialCategory);
 
@@ -1886,9 +1965,16 @@
             </div>
 
             <div class="sf-form-grid-3">
+              <div class="sf-form-group">
+                <label>Apparel Type *</label>
+                <select id="fProdType" onchange="SFAdmin.handleModalProductTypeChange(this.value, ${isEdit})">
+                  <option value="SAREE" ${initialType === 'SAREE' ? 'selected' : ''}>Signature Saree</option>
+                  <option value="DRESS" ${initialType === 'DRESS' ? 'selected' : ''}>Women's Dress / Boutique Wear</option>
+                </select>
+              </div>
               <div class="sf-form-group col-span-2">
-                <label>Saree Title / Product Name *</label>
-                <input type="text" id="fProdName" required value="${prod ? prod.name : ''}" placeholder="e.g. Royal Kanchipuram Pure Silk Saree" oninput="SFAdmin.updateModalBarcodePreview()">
+                <label>Product Title / Ensemble Name *</label>
+                <input type="text" id="fProdName" required value="${prod ? prod.name : ''}" placeholder="e.g. Royal Kanchipuram Pure Silk Saree or Festive Chanderi Anarkali" oninput="SFAdmin.updateModalBarcodePreview()">
               </div>
 
               <div class="sf-form-group">
@@ -1913,12 +1999,30 @@
               </div>
 
               <div class="sf-form-group">
-                <label>Weave Category *</label>
+                <label>Category / Silhouette *</label>
                 <select id="fProdCategory" required onchange="SFAdmin.handleModalCategoryChange(this.value, ${isEdit})">
-                  ${['Kanchipuram', 'Banarasi', 'Organza', 'Silk', 'Cotton', 'Designer'].map(c => `
-                    <option value="${c}" ${prod && prod.category === c ? 'selected' : ''}>${c}</option>
-                  `).join('')}
+                  <optgroup label="Women's Dresses & Boutique Wear">
+                    ${ADMIN_DRESS_CATEGORIES.map(c => `
+                      <option value="${c}" ${prod && prod.category === c ? 'selected' : ''}>${c}</option>
+                    `).join('')}
+                  </optgroup>
+                  <optgroup label="Handloom & Signature Sarees">
+                    ${['Kanchipuram', 'Banarasi', 'Organza', 'Silk', 'Cotton', 'Designer', 'Tussar', 'Bridal'].map(c => `
+                      <option value="${c}" ${prod && prod.category === c ? 'selected' : ''}>${c}</option>
+                    `).join('')}
+                  </optgroup>
                 </select>
+              </div>
+              <div id="fProdSizesGroup" class="sf-form-group col-span-3" style="display: ${initialType === 'DRESS' ? 'block' : 'none'}; background: #FFFBF7; border: 1px solid #EAE0D5; padding: 12px; border-radius: 6px;">
+                <label style="margin-bottom: 8px; display: block;">Available Dress Sizes (Select all sizes currently in showroom stock)</label>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                  ${ADMIN_ALL_DRESS_SIZES.map(sz => `
+                    <label style="display: inline-flex; align-items: center; gap: 5px; font-weight: 500; font-size: 12.5px; background: #FFF; border: 1px solid #D9C3B0; padding: 5px 10px; border-radius: 20px; cursor: pointer;">
+                      <input type="checkbox" class="sf-size-chk" value="${sz}" ${initialSizes.includes(sz) ? 'checked' : ''}>
+                      <span>${sz}</span>
+                    </label>
+                  `).join('')}
+                </div>
               </div>
 
               <div class="sf-form-group">
@@ -2055,7 +2159,27 @@
   function handleSaveProduct(existingId) {
     const db = typeof SFDatabase !== 'undefined' ? SFDatabase : require('./sf_database');
 
-    const primaryImg = modalProductImages.length > 0 ? modalProductImages[0] : 'assets/kanchipuram-loom.jpg';
+    const category = document.getElementById('fProdCategory').value;
+    const typeEl = document.getElementById('fProdType');
+    const isDress = (typeEl && typeEl.value === 'DRESS') || ADMIN_DRESS_CATEGORIES.includes(category);
+    const productType = isDress ? 'DRESS' : 'SAREE';
+
+    const checkedSizes = Array.from(document.querySelectorAll('.sf-size-chk:checked')).map(el => el.value);
+    const defaultDressSizes = category === 'Dress Materials' ? ['Free Size (Unstitched)'] : ['S', 'M', 'L', 'XL'];
+    const resolvedSizes = isDress ? (checkedSizes.length > 0 ? checkedSizes : defaultDressSizes) : [];
+
+    const fallbackDressImg = {
+      'Kurtis & Sets': 'assets/collections/kurtis-sets.jpg',
+      'Anarkalis & Gowns': 'assets/collections/anarkali-gowns.jpg',
+      'Lehengas & Langa Voni': 'assets/collections/lehengas-voni.jpg',
+      'Salwar Suits': 'assets/collections/salwar-suits.jpg',
+      'Dress Materials': 'assets/collections/dress-materials.jpg',
+      'Co-ord Sets': 'assets/collections/coord-sets.jpg'
+    }[category] || 'assets/collections/kurtis-sets.jpg';
+
+    const primaryImg = modalProductImages.length > 0
+      ? modalProductImages[0]
+      : (isDress ? fallbackDressImg : 'assets/kanchipuram-loom.jpg');
     const allImages = modalProductImages.length > 0 ? modalProductImages : [primaryImg];
 
     const data = {
@@ -2063,7 +2187,9 @@
       name: document.getElementById('fProdName').value,
       sku: document.getElementById('fProdSku').value,
       barcode: document.getElementById('fProdBarcode').value,
-      category: document.getElementById('fProdCategory').value,
+      product_type: productType,
+      category: category,
+      sizes: resolvedSizes,
       collection: document.getElementById('fProdCollection').value,
       price: document.getElementById('fProdPrice').value,
       old: document.getElementById('fProdOld').value,
@@ -2074,7 +2200,9 @@
       fabric: document.getElementById('fProdFabric').value,
       color: document.getElementById('fProdColor').value,
       occasion: document.getElementById('fProdOccasion').value,
-      material: document.getElementById('fProdMaterial') ? document.getElementById('fProdMaterial').value : 'Pure Mulberry Silk',
+      material: document.getElementById('fProdMaterial') ? document.getElementById('fProdMaterial').value : (isDress ? 'Fine Boutiqued Weave' : 'Pure Mulberry Silk'),
+      weave: isDress ? `${category} Tailored Craft` : `${category} Heritage Loom`,
+      blouse_piece: isDress ? (category === 'Dress Materials' ? 'Top, Bottom & 2.25m Dupatta Unstitched' : 'Ready-to-Wear Boutique Ensemble') : 'Included (0.9m Contrast Unstitched)',
       img: primaryImg,
       images: allImages,
       badge: document.getElementById('fProdBadge').value,
@@ -5263,13 +5391,54 @@
     }
   }
 
+  function handleModalProductTypeChange(type, isEdit) {
+    const catSelect = document.getElementById('fProdCategory');
+    const sizesGroup = document.getElementById('fProdSizesGroup');
+    const isDress = type === 'DRESS';
+    if (sizesGroup) sizesGroup.style.display = isDress ? 'block' : 'none';
+    if (catSelect) {
+      const currentIsDress = ADMIN_DRESS_CATEGORIES.includes(catSelect.value);
+      if (isDress && !currentIsDress) {
+        catSelect.value = 'Kurtis & Sets';
+      } else if (!isDress && currentIsDress) {
+        catSelect.value = 'Kanchipuram';
+      }
+      if (!isEdit) {
+        handleModalCategoryChange(catSelect.value, isEdit);
+      }
+    }
+    if (isDress) {
+      const checkedCount = document.querySelectorAll('.sf-size-chk:checked').length;
+      if (checkedCount === 0) {
+        document.querySelectorAll('.sf-size-chk').forEach(chk => {
+          chk.checked = ['S', 'M', 'L', 'XL'].includes(chk.value);
+        });
+      }
+    }
+  }
+
   function handleModalCategoryChange(cat, isEdit) {
-    if (isEdit) return; // Keep existing barcode intact on edit
-    const db = typeof SFDatabase !== 'undefined' ? SFDatabase : require('./sf_database');
-    const skuInput = document.getElementById('fProdSku');
-    const bcInput = document.getElementById('fProdBarcode');
-    if (skuInput) skuInput.value = db.generateNextSku(cat);
-    if (bcInput) bcInput.value = db.generateNextBarcode(cat);
+    const isDressCat = ADMIN_DRESS_CATEGORIES.includes(cat);
+    const typeSelect = document.getElementById('fProdType');
+    const sizesGroup = document.getElementById('fProdSizesGroup');
+    if (typeSelect) typeSelect.value = isDressCat ? 'DRESS' : 'SAREE';
+    if (sizesGroup) sizesGroup.style.display = isDressCat ? 'block' : 'none';
+    if (isDressCat && cat === 'Dress Materials') {
+      document.querySelectorAll('.sf-size-chk').forEach(chk => {
+        chk.checked = chk.value === 'Free Size (Unstitched)';
+      });
+    } else if (isDressCat && document.querySelectorAll('.sf-size-chk:checked').length === 0) {
+      document.querySelectorAll('.sf-size-chk').forEach(chk => {
+        chk.checked = ['S', 'M', 'L', 'XL'].includes(chk.value);
+      });
+    }
+    if (!isEdit) {
+      const db = typeof SFDatabase !== 'undefined' ? SFDatabase : require('./sf_database');
+      const skuInput = document.getElementById('fProdSku');
+      const bcInput = document.getElementById('fProdBarcode');
+      if (skuInput) skuInput.value = db.generateNextSku(cat);
+      if (bcInput) bcInput.value = db.generateNextBarcode(cat);
+    }
     updateModalBarcodePreview();
   }
 
@@ -6020,7 +6189,9 @@
     openInvoicePrintModal,
     closeModal,
     updateModalBarcodePreview,
+    handleModalProductTypeChange,
     handleModalCategoryChange,
+    updatePOSItemSize,
     refreshModalSku,
     refreshModalBarcode,
     toggleSelectAllProducts,

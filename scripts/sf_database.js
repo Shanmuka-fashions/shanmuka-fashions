@@ -22,7 +22,7 @@
   const CLEAN_SEED = {
     settings: {
       store_name: ENV.STORE_NAME || 'Shanmuka Fashions',
-      tagline: 'Sarees & More — Elegance Woven Through Generations',
+      tagline: 'Sarees & Women\'s Ethnic Couture — Elegance Woven Through Generations',
       owner_name: ENV.ADMIN_OWNER_NAME || 'Bhanu Prakash Reddy',
       phone: ENV.STORE_PHONE || '+91 91822 37204',
       whatsapp: ENV.STORE_WHATSAPP || '9182237204',
@@ -363,6 +363,16 @@
       const products = this.state.products;
       const isEdit = prodData.id && products.some(p => p.id === parseInt(prodData.id, 10));
 
+      const DRESS_CATEGORIES = new Set([
+        'kurtis & sets', 'kurtis', 'anarkalis & gowns', 'anarkalis',
+        'lehengas & langa voni', 'lehengas', 'salwar suits', 'salwar',
+        'dress materials', 'co-ord sets', 'coords'
+      ]);
+      const inferType = (cat, explicitType) => {
+        if (explicitType) return String(explicitType).toUpperCase();
+        return DRESS_CATEGORIES.has(String(cat || '').toLowerCase().trim()) ? 'DRESS' : 'SAREE';
+      };
+
       if (isEdit) {
         const id = parseInt(prodData.id, 10);
         const idx = products.findIndex(p => p.id === id);
@@ -371,6 +381,13 @@
         const newStock = parseInt(prodData.stock_qty !== undefined ? prodData.stock_qty : existing.stock_qty, 10);
         const newPrice = parseInt(prodData.price, 10);
         const isPriceChanged = existing.price !== newPrice;
+        const resolvedCat = prodData.category || existing.category;
+        const resolvedType = inferType(resolvedCat, prodData.product_type || existing.product_type);
+        const resolvedSizes = Array.isArray(prodData.sizes)
+          ? prodData.sizes
+          : (typeof prodData.sizes === 'string' && prodData.sizes.trim()
+            ? prodData.sizes.split(',').map(s => s.trim()).filter(Boolean)
+            : (existing.sizes || (resolvedType === 'DRESS' ? ['S', 'M', 'L', 'XL'] : [])));
 
         // Barcode permanence: preserve existing barcode unless explicitly edited with uniqueness check
         let barcode = existing.barcode;
@@ -395,6 +412,11 @@
           id,
           sku,
           barcode,
+          product_type: resolvedType,
+          sizes: resolvedSizes,
+          saree_length: resolvedType === 'DRESS' && resolvedSizes.length
+            ? ('Sizes: ' + resolvedSizes.join(', '))
+            : (prodData.saree_length || existing.saree_length),
           barcode_type: existing.barcode_type || 'CODE128',
           tracking_mode: prodData.tracking_mode || existing.tracking_mode || 'PRODUCT',
           barcode_status: 'VERIFIED',
@@ -457,11 +479,28 @@
         const stockQty = parseInt(prodData.stock_qty || 0, 10);
         const price = parseInt(prodData.price, 10);
         const purchaseCost = parseInt(prodData.purchase_cost || Math.round(price * 0.58), 10);
+        const prodType = inferType(category, prodData.product_type);
+        const prodSizes = Array.isArray(prodData.sizes)
+          ? prodData.sizes
+          : (typeof prodData.sizes === 'string' && prodData.sizes.trim()
+            ? prodData.sizes.split(',').map(s => s.trim()).filter(Boolean)
+            : (prodType === 'DRESS' ? (category === 'Dress Materials' ? ['Free Size (Unstitched)'] : ['S', 'M', 'L', 'XL']) : []));
+
+        const defaultImg = prodType === 'DRESS'
+          ? (category.toLowerCase().includes('kurti') ? 'assets/collections/kurtis-sets.jpg'
+            : category.toLowerCase().includes('anarkali') ? 'assets/collections/anarkali-gowns.jpg'
+            : category.toLowerCase().includes('lehenga') ? 'assets/collections/lehengas-voni.jpg'
+            : category.toLowerCase().includes('salwar') ? 'assets/collections/salwar-suits.jpg'
+            : category.toLowerCase().includes('material') ? 'assets/collections/dress-materials.jpg'
+            : 'assets/collections/coord-sets.jpg')
+          : 'assets/kanchipuram-loom.jpg';
 
         const newProd = {
           id: newId,
           sku,
           barcode,
+          product_type: prodType,
+          sizes: prodSizes,
           barcode_type: 'CODE128',
           tracking_mode: prodData.tracking_mode || 'PRODUCT',
           barcode_status: 'VERIFIED',
@@ -470,15 +509,15 @@
           price_outdated: false,
           name: prodData.name.trim(),
           category: prodData.category || 'Silk',
-          collection: prodData.collection || 'Heirloom Edits',
-          fabric: prodData.fabric || 'Pure Silk',
+          collection: prodData.collection || (prodType === 'DRESS' ? 'Boutique Couture' : 'Heirloom Edits'),
+          fabric: prodData.fabric || (prodType === 'DRESS' ? 'Chanderi Silk' : 'Pure Silk'),
           color: prodData.color || 'Royal Classic',
-          material: prodData.material || 'Pure Mulberry Silk (Silk Mark Certified)',
-          weave: prodData.weave || 'Traditional Handloom',
-          pattern: prodData.pattern || 'Heritage Zari Work',
+          material: prodData.material || (prodType === 'DRESS' ? 'Premium Boutique Fabric & Artisanal Embroidery' : 'Pure Mulberry Silk (Silk Mark Certified)'),
+          weave: prodData.weave || (prodType === 'DRESS' ? 'Boutique Tailored Fit' : 'Traditional Handloom'),
+          pattern: prodData.pattern || (prodType === 'DRESS' ? 'Fine Embroidery & Zari Accent' : 'Heritage Zari Work'),
           occasion: prodData.occasion || 'Bridal & Wedding',
-          saree_length: prodData.saree_length || '6.3 Metres (incl. 0.8m Blouse)',
-          blouse_piece: prodData.blouse_piece || 'Included (Unstitched)',
+          saree_length: prodData.saree_length || (prodType === 'DRESS' ? ('Sizes: ' + prodSizes.join(', ')) : '6.3 Metres (incl. 0.8m Blouse)'),
+          blouse_piece: prodData.blouse_piece || (prodType === 'DRESS' ? 'Top, Bottom & Dupatta Set' : 'Included (Unstitched)'),
           purchase_cost: purchaseCost,
           price,
           old: prodData.old ? parseInt(prodData.old, 10) : Math.round(price * 1.25),
@@ -488,12 +527,12 @@
           badge: prodData.badge || 'New Arrival',
           status: prodData.status || 'Published',
           is_featured: !!prodData.is_featured,
-          img: prodData.img || 'assets/kanchipuram-loom.jpg',
-          images: prodData.images && prodData.images.length ? prodData.images : [prodData.img || 'assets/kanchipuram-loom.jpg'],
+          img: prodData.img || defaultImg,
+          images: prodData.images && prodData.images.length ? prodData.images : [prodData.img || defaultImg],
           video: prodData.video || '',
           rating: 5.0,
           reviewsCount: 1,
-          desc: prodData.desc || 'Authentic pure handloom saree crafted by master weavers.'
+          desc: prodData.desc || (prodType === 'DRESS' ? 'Bespoke women\'s ethnic & boutique ensemble curated at Shanmuka Fashions.' : 'Authentic pure handloom saree crafted by master weavers.')
         };
 
         products.unshift(newProd);
@@ -859,6 +898,7 @@
           product_id: prod.id,
           sku: prod.sku,
           name: prod.name,
+          size: item.size || item.selectedSize || '',
           price: linePrice,
           purchase_cost: prod.purchase_cost || Math.round(linePrice * 0.58),
           qty: reqQty,
@@ -2114,16 +2154,31 @@
         const rawProds = await sb.fetchProducts({ publishedOnly: false });
         const cloudProds = Array.isArray(rawProds) ? rawProds : (rawProds && Array.isArray(rawProds.data) ? rawProds.data : []);
         
-        const cloudProdsMapped = cloudProds.map(p => ({
-          ...p,
-          id: typeof p.id === 'string' && /^\d+$/.test(p.id) ? parseInt(p.id, 10) : p.id,
-          price: Number(p.price) || 0,
-          old: Number(p.old_price || p.old) || 0,
-          purchase_cost: Number(p.purchase_cost) || 0,
-          stock_qty: Number(p.stock_qty) || 0,
-          desc: p.description || p.desc || '',
-          images: Array.isArray(p.images) && p.images.length ? p.images : (p.img ? [p.img] : [])
-        }));
+        const DRESS_CATS_SYNC = new Set([
+          'kurtis & sets', 'kurtis', 'anarkalis & gowns', 'anarkalis',
+          'lehengas & langa voni', 'lehengas', 'salwar suits', 'salwar',
+          'dress materials', 'co-ord sets', 'coords'
+        ]);
+        const cloudProdsMapped = cloudProds.map(p => {
+          const isDress = DRESS_CATS_SYNC.has(String(p.category || '').toLowerCase().trim());
+          let parsedSizes = Array.isArray(p.sizes) ? p.sizes : [];
+          if (!parsedSizes.length && p.saree_length && /^Sizes:\s*/i.test(p.saree_length)) {
+            parsedSizes = p.saree_length.replace(/^Sizes:\s*/i, '').split(',').map(s => s.trim()).filter(Boolean);
+          }
+          if (isDress && !parsedSizes.length) parsedSizes = ['S', 'M', 'L', 'XL'];
+          return {
+            ...p,
+            id: typeof p.id === 'string' && /^\d+$/.test(p.id) ? parseInt(p.id, 10) : p.id,
+            product_type: p.product_type || (isDress ? 'DRESS' : 'SAREE'),
+            sizes: parsedSizes,
+            price: Number(p.price) || 0,
+            old: Number(p.old_price || p.old) || 0,
+            purchase_cost: Number(p.purchase_cost) || 0,
+            stock_qty: Number(p.stock_qty) || 0,
+            desc: p.description || p.desc || '',
+            images: Array.isArray(p.images) && p.images.length ? p.images : (p.img ? [p.img] : [])
+          };
+        });
 
         // Preserve any locally created products that aren't yet in the cloud
         const cloudIds = new Set(cloudProdsMapped.map(p => String(p.id)));
