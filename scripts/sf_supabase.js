@@ -16,6 +16,11 @@
   }
 }(typeof self !== 'undefined' ? self : this, function () {
 
+  // Redirect legacy Netlify domain traffic cleanly to primary production domain
+  if (typeof window !== 'undefined' && window.location && window.location.hostname && /\.netlify\.app$/i.test(window.location.hostname)) {
+    window.location.replace('https://www.shanmukafashions.com' + (window.location.pathname || '/') + (window.location.search || '') + (window.location.hash || ''));
+  }
+
   const ENV = (typeof window !== 'undefined' && window.__SF_ENV__) ||
               (typeof globalThis !== 'undefined' && globalThis.__SF_ENV__) ||
               (typeof process !== 'undefined' && process.env) ||
