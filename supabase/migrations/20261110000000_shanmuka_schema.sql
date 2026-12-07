@@ -12,10 +12,10 @@ CREATE TABLE IF NOT EXISTS store_settings (
     store_name TEXT NOT NULL DEFAULT 'Shanmuka Fashions',
     tagline TEXT DEFAULT 'Sarees & More — Elegance Woven Through Generations',
     owner_name TEXT DEFAULT 'Bhanu Prakash Reddy',
-    phone TEXT DEFAULT '+91 95421 56929',
-    whatsapp TEXT DEFAULT '9542156929',
-    email TEXT DEFAULT 'concierge@shanmukafashions.com',
-    showroom_address TEXT DEFAULT 'Road No. 36, Jubilee Hills, Hyderabad, Telangana 500033',
+    phone TEXT DEFAULT '+91 91822 37204',
+    whatsapp TEXT DEFAULT '9182237204',
+    email TEXT DEFAULT 'shanmukafashions@gmail.com',
+    showroom_address TEXT DEFAULT 'Narasaraopeta, Andhra Pradesh 522601',
     showroom_hours TEXT DEFAULT 'Monday – Sunday: 10:00 AM – 9:00 PM (IST)',
     currency TEXT DEFAULT 'INR',
     currency_symbol TEXT DEFAULT '₹',
@@ -45,9 +45,9 @@ CREATE TABLE IF NOT EXISTS cms_content (
     story_heading TEXT DEFAULT 'Elegance Woven Through Generations',
     story_narrative_1 TEXT DEFAULT 'The Indian handloom saree is a living testament to thousands of years of textile artistry. At Shanmuka Fashions, we celebrate the generational wisdom of master artisan communities across Kanchipuram, Varanasi, Dharmavaram, and Chanderi.',
     story_narrative_2 TEXT DEFAULT 'Each drape represents painstaking devotion—from the spinning of pure mulberry silk yarns to the hand-setting of Jacquard punch cards and tested gold zari borders. We honor these timeless weaving traditions by curating authentic heirloom sarees for celebrations that last a lifetime.',
-    whatsapp_number TEXT DEFAULT '9542156929',
-    phone_display TEXT DEFAULT '+91 95421 56929',
-    showroom_address TEXT DEFAULT 'Road No. 36, Jubilee Hills, Hyderabad, Telangana 500033',
+    whatsapp_number TEXT DEFAULT '9182237204',
+    phone_display TEXT DEFAULT '+91 91822 37204',
+    showroom_address TEXT DEFAULT 'Narasaraopeta, Andhra Pradesh 522601',
     created_at TIMESTAMPTZ DEFAULT NOW(),
     updated_at TIMESTAMPTZ DEFAULT NOW()
 );
@@ -321,10 +321,10 @@ VALUES (
     'Shanmuka Fashions',
     'Sarees & More — Elegance Woven Through Generations',
     'Bhanu Prakash Reddy',
-    '+91 95421 56929',
-    '9542156929',
+    '+91 91822 37204',
+    '9182237204',
     'concierge@shanmukafashions.com',
-    'Road No. 36, Jubilee Hills, Hyderabad, Telangana 500033'
+    'Narasaraopeta, Andhra Pradesh 522601'
 )
 ON CONFLICT (id) DO UPDATE SET updated_at = NOW();
 
@@ -334,7 +334,7 @@ VALUES (
     'COMPLIMENTARY EXPRESS SHIPPING ON ORDERS ABOVE ₹15,000 • SHANMUKA FASHIONS • WHATSAPP CONCIERGE',
     'Heritage Weaves for the Modern Woman',
     'Discover the timeless grandeur of certified pure handloom silks, authentic temple borders, and heirloom brocades hand-crafted by multi-generational master weavers.',
-    '9542156929'
+    '9182237204'
 )
 ON CONFLICT (id) DO UPDATE SET updated_at = NOW();
 

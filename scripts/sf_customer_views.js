@@ -718,21 +718,21 @@
                     </div>
                     <div class="sf-auth-group">
                       <label class="sf-auth-label" for="cpCity">Village / Town / City *</label>
-                      <input type="text" id="cpCity" class="sf-auth-input" value="${customer.city || 'Hyderabad'}" placeholder="e.g. Hyderabad" required>
+                      <input type="text" id="cpCity" class="sf-auth-input" value="${customer.city || 'Narasaraopeta'}" placeholder="e.g. Narasaraopeta" required>
                     </div>
                   </div>
 
                   <div class="sf-form-grid-2">
                     <div class="sf-auth-group">
                       <label class="sf-auth-label" for="cpDistrict">District *</label>
-                      <input type="text" id="cpDistrict" class="sf-auth-input" value="${customer.district || 'Hyderabad'}" placeholder="e.g. Hyderabad" required>
+                      <input type="text" id="cpDistrict" class="sf-auth-input" value="${customer.district || 'Palnadu'}" placeholder="e.g. Palnadu" required>
                     </div>
                     <div class="sf-auth-group">
                       <label class="sf-auth-label" for="cpState">State *</label>
                       <select id="cpState" class="sf-auth-input" required>
                         <option value="">Select State</option>
                         ${indianStates.map(st => `
-                          <option value="${st}" ${st === (customer.state || 'Telangana') ? 'selected' : ''}>${st}</option>
+                          <option value="${st}" ${st === (customer.state || 'Andhra Pradesh') ? 'selected' : ''}>${st}</option>
                         `).join('')}
                       </select>
                     </div>
@@ -741,7 +741,7 @@
                   <div class="sf-form-grid-2">
                     <div class="sf-auth-group">
                       <label class="sf-auth-label" for="cpPincode">Postal PIN Code * (6 digits)</label>
-                      <input type="text" id="cpPincode" class="sf-auth-input" value="${customer.pincode || ''}" placeholder="e.g. 500034" required maxlength="6" pattern="[1-9][0-9]{5}">
+                      <input type="text" id="cpPincode" class="sf-auth-input" value="${customer.pincode || ''}" placeholder="e.g. 522601" required maxlength="6" pattern="[1-9][0-9]{5}">
                     </div>
                     <div class="sf-auth-group">
                       <label class="sf-auth-label" for="cpCountry">Country</label>
@@ -1345,7 +1345,7 @@
                   <a href="https://shiprocket.co//tracking/${encodeURIComponent(order.tracking_number)}" target="_blank" class="sf-btn-sm" style="text-decoration: none; background: #3B2B25; color: #FFF; padding: 6px 12px; font-size: 12px; border-radius: 4px; display: inline-flex; align-items: center; gap: 4px;">
                     🚚 Live Tracking (Shiprocket) &rarr;
                   </a>
-                  <a href="https://wa.me/919542156929?text=Hello%20Shanmuka%20Fashions!%20Please%20provide%20live%20dispatch%20status%20for%20AWB%20${order.tracking_number}" target="_blank" class="sf-btn-sm" style="text-decoration: none; background: #25D366; color: #FFF; padding: 6px 12px; font-size: 12px; border-radius: 4px; display: inline-flex; align-items: center; gap: 4px;">
+                  <a href="https://wa.me/919182237204?text=Hello%20Shanmuka%20Fashions!%20Please%20provide%20live%20dispatch%20status%20for%20AWB%20${order.tracking_number}" target="_blank" class="sf-btn-sm" style="text-decoration: none; background: #25D366; color: #FFF; padding: 6px 12px; font-size: 12px; border-radius: 4px; display: inline-flex; align-items: center; gap: 4px;">
                     💬 WhatsApp Concierge
                   </a>
                 </div>
@@ -1440,7 +1440,7 @@
                   Request Exchange / Return
                 </button>
               ` : ''}
-              <a href="https://wa.me/919542156929?text=Hello%20Shanmuka%20Fashions!%20Need%20assistance%20with%20Order%20${order.order_number}" target="_blank" class="sf-btn-primary" style="text-decoration: none; padding: 8px 18px;">
+              <a href="https://wa.me/919182237204?text=Hello%20Shanmuka%20Fashions!%20Need%20assistance%20with%20Order%20${order.order_number}" target="_blank" class="sf-btn-primary" style="text-decoration: none; padding: 8px 18px;">
                 💬 WhatsApp Stylist Concierge
               </a>
             </div>
@@ -1571,18 +1571,18 @@
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
                 <div class="sf-auth-group">
                   <label class="sf-auth-label">City *</label>
-                  <input type="text" id="addrCity" required class="sf-auth-input" placeholder="Hyderabad">
+                  <input type="text" id="addrCity" required class="sf-auth-input" placeholder="Narasaraopeta">
                 </div>
                 <div class="sf-auth-group">
                   <label class="sf-auth-label">State *</label>
-                  <input type="text" id="addrState" required class="sf-auth-input" placeholder="Telangana">
+                  <input type="text" id="addrState" required class="sf-auth-input" placeholder="Andhra Pradesh">
                 </div>
               </div>
 
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
                 <div class="sf-auth-group">
                   <label class="sf-auth-label">Pincode *</label>
-                  <input type="text" id="addrPin" required class="sf-auth-input" placeholder="500033" maxlength="6">
+                  <input type="text" id="addrPin" required class="sf-auth-input" placeholder="522601" maxlength="6">
                 </div>
                 <div class="sf-auth-group">
                   <label class="sf-auth-label">Address Type</label>

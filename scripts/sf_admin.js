@@ -13,7 +13,7 @@
 
   let activeTab = 'dashboard';
   let posCart = [];
-  let posCustomer = { name: 'Walk-in Patron', phone: '', email: '', city: 'Hyderabad', id: null };
+  let posCustomer = { name: 'Walk-in Patron', phone: '', email: '', city: 'Narasaraopeta', id: null };
   let posDiscount = 0;
   let posPaymentMethod = 'CASH';
   let posCashTendered = 0;
@@ -108,7 +108,7 @@
 
           <div class="sf-topbar-center">
             <span class="sf-register-status">
-              <span class="status-pulse-dot"></span> Flagship Boutique Register: <b>Jubilee Hills, Hyderabad</b>
+              <span class="status-pulse-dot"></span> Flagship Boutique Register: <b>Narasaraopeta, AP 522601</b>
             </span>
           </div>
 
@@ -375,7 +375,7 @@
         <div class="sf-view-header">
           <div>
             <h1>Executive Retail Dashboard</h1>
-            <p>Unified real-time metrics across online store and physical Jubilee Hills showroom.</p>
+            <p>Unified real-time metrics across online store and physical Narasaraopeta showroom.</p>
           </div>
           <div class="sf-filter-group">
             <span class="sf-filter-label">Period:</span>
@@ -738,7 +738,7 @@
                 <input type="email" id="posCustEmail" placeholder="Email (Optional)" value="${posCustomer.email || ''}" oninput="SFAdmin.updatePOSCustomerField('email', this.value)" style="width: 100%; padding: 6px 8px; font-size: 12px; border: 1px solid #E5D7C5; border-radius: 4px;">
               </div>
               <div>
-                <input type="text" id="posCustCity" placeholder="City (e.g. Hyderabad)" value="${posCustomer.city || 'Hyderabad'}" oninput="SFAdmin.updatePOSCustomerField('city', this.value)" style="width: 100%; padding: 6px 8px; font-size: 12px; border: 1px solid #E5D7C5; border-radius: 4px;">
+                <input type="text" id="posCustCity" placeholder="City (e.g. Narasaraopeta)" value="${posCustomer.city || 'Narasaraopeta'}" oninput="SFAdmin.updatePOSCustomerField('city', this.value)" style="width: 100%; padding: 6px 8px; font-size: 12px; border: 1px solid #E5D7C5; border-radius: 4px;">
               </div>
             </div>
           </div>
@@ -1242,7 +1242,7 @@
       name: c.name || 'Walk-in Patron',
       phone: c.phone || '',
       email: c.email || '',
-      city: c.city || 'Hyderabad',
+      city: c.city || 'Narasaraopeta',
       address: c.street || ''
     };
 
@@ -1279,7 +1279,7 @@
       name: 'Walk-in Patron',
       phone: '',
       email: '',
-      city: 'Hyderabad',
+      city: 'Narasaraopeta',
       address: ''
     };
     const nameInput = document.getElementById('posCustName');
@@ -1293,7 +1293,7 @@
     if (nameInput) nameInput.value = 'Walk-in Patron';
     if (phoneInput) phoneInput.value = '';
     if (emailInput) emailInput.value = '';
-    if (cityInput) cityInput.value = 'Hyderabad';
+    if (cityInput) cityInput.value = 'Narasaraopeta';
     if (searchInput) searchInput.value = '';
     if (badgeWrap) badgeWrap.innerHTML = '';
     if (resultsContainer) {
@@ -1430,7 +1430,7 @@
         customer_name: (posCustomer.name || '').trim() || 'Walk-in Patron',
         customer_phone: (posCustomer.phone || '').trim(),
         customer_email: (posCustomer.email || '').trim(),
-        customer_city: (posCustomer.city || '').trim() || 'Hyderabad',
+        customer_city: (posCustomer.city || '').trim() || 'Narasaraopeta',
         customer_id: posCustomer.id || null,
         items: posCart,
         discount: posDiscount,
@@ -1463,7 +1463,7 @@
       posCart = [];
       posDiscount = 0;
       posCashTendered = 0;
-      posCustomer = { name: 'Walk-in Patron', phone: '', email: '', city: 'Hyderabad', id: null };
+      posCustomer = { name: 'Walk-in Patron', phone: '', email: '', city: 'Narasaraopeta', id: null };
 
       // Re-render POS
       render();
@@ -3599,12 +3599,12 @@
             <div class="sf-form-grid-2">
               <div class="sf-form-group">
                 <label>City</label>
-                <input type="text" id="fCustCity" value="Hyderabad" placeholder="City">
+                <input type="text" id="fCustCity" value="Narasaraopeta" placeholder="City">
               </div>
 
               <div class="sf-form-group">
                 <label>State</label>
-                <input type="text" id="fCustState" value="Telangana" placeholder="State">
+                <input type="text" id="fCustState" value="Andhra Pradesh" placeholder="State">
               </div>
             </div>
 
@@ -4525,11 +4525,11 @@
           <div class="sf-form-grid-2" style="margin-top: 12px;">
             <div class="sf-form-group">
               <label>WhatsApp Concierge Number</label>
-              <input type="text" id="cmsWa" value="${cms.whatsapp_number || '9542156929'}">
+              <input type="text" id="cmsWa" value="${cms.whatsapp_number || '9182237204'}">
             </div>
             <div class="sf-form-group">
               <label>Direct Phone Number</label>
-              <input type="text" id="cmsPhone" value="${cms.phone_display || '+91 95421 56929'}">
+              <input type="text" id="cmsPhone" value="${cms.phone_display || '+91 91822 37204'}">
             </div>
           </div>
 
@@ -4966,11 +4966,11 @@
           <div class="sf-form-grid-2">
             <div class="sf-form-group">
               <label>Showroom Pickup PIN Code (Origin)</label>
-              <input type="text" id="sShiprocketPincode" value="${s.shiprocket_pickup_pincode || '500033'}" maxlength="6" class="sf-input">
+              <input type="text" id="sShiprocketPincode" value="${s.shiprocket_pickup_pincode || '522601'}" maxlength="6" class="sf-input">
             </div>
             <div class="sf-form-group">
               <label>Pickup Location Label</label>
-              <input type="text" id="sShiprocketPickupLoc" value="${s.shiprocket_pickup_location || 'Jubilee Hills Atelier'}" class="sf-input">
+              <input type="text" id="sShiprocketPickupLoc" value="${s.shiprocket_pickup_location || 'Narasaraopeta Atelier'}" class="sf-input">
             </div>
           </div>
 
@@ -5047,7 +5047,7 @@
       return;
     }
     const masked = apiKey.slice(0, 4) + '••••••••' + apiKey.slice(-4);
-    alert(`✅ Shiprocket API Credential Verified!\nAPI Key: ${masked}\nCourier Partners: Blue Dart Express, Delhivery, DTDC, Xpressbees\nOrigin: Hyderabad (500033)\nStatus: Ready for Real-Time Dispatch.`);
+    alert(`✅ Shiprocket API Credential Verified!\nAPI Key: ${masked}\nCourier Partners: Blue Dart Express, Delhivery, DTDC, Xpressbees\nOrigin: Narasaraopeta (522601)\nStatus: Ready for Real-Time Dispatch.`);
   }
 
   function exportDatabaseBackup() {
@@ -5119,7 +5119,7 @@
               <div>
                 <h2 style="font-family: 'Playfair Display', Georgia, serif; font-size: 24px; color: #3B2B25; margin-bottom: 2px;">SHANMUKA FASHIONS</h2>
                 <div style="font-size: 11px; letter-spacing: 1px; color: #A77950; text-transform: uppercase;">Sarees & More • Handloom Heritage Atelier</div>
-                <div style="font-size: 11px; color: #666; margin-top: 4px;">Road No. 36, Jubilee Hills, Hyderabad, Telangana 500033</div>
+                <div style="font-size: 11px; color: #666; margin-top: 4px;">${s.showroom_address || 'Narasaraopeta, Andhra Pradesh 522601'}</div>
                 <div style="font-size: 11px; color: #666;">GSTIN: <b>${s.gstin}</b> • WhatsApp: <b>${s.whatsapp}</b></div>
               </div>
               <div style="text-align: right;">

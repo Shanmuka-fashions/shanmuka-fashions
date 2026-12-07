@@ -7,7 +7,7 @@ const assert = require('assert');
 const mockLocalStorage = {};
 global.window = {
   location: {
-    origin: 'https://shanmuka-fashions.netlify.app',
+    origin: 'https://shanmuka-fashions.vercel.app',
     pathname: '/',
     hash: '',
     search: ''

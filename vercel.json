@@ -1,0 +1,24 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "node scripts/build_vercel_env.js",
+  "outputDirectory": ".",
+  "rewrites": [
+    {
+      "source": "/((?!assets/|scripts/|logo\\.png|.*\\.(?:js|css|png|jpg|jpeg|webp|svg|mp4|ico|json|txt|woff2?)).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/scripts/sf_env.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
+        }
+      ]
+    }
+  ]
+}
+

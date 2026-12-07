@@ -37,7 +37,7 @@ async function runShiprocketTests() {
   const cfg = SFShiprocket.getConfig();
   assert.strictEqual(cfg.apiKey, '4Be!Q7$#QPz3%XM5czxHgbpo*ed0MnB4', 'API Key must match the user-provided key');
   assert.strictEqual(SFShiprocket.isConfigured(), true, 'Shiprocket must report as configured');
-  assert.strictEqual(cfg.pickupPincode, '500033', 'Showroom pickup pincode matches Jubilee Hills');
+  assert.strictEqual(cfg.pickupPincode, '522601', 'Showroom pickup pincode matches Narasaraopeta');
   console.log('✅ Test 1 Passed: Shiprocket API Key properly wired and verified.\n');
 
   // Test 2: Pincode Serviceability Engine

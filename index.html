@@ -4065,11 +4065,11 @@
 
       <div class="footer-col">
         <h3>Concierge & Boutique</h3>
-        <p>Direct Call: <b>+91 98765 43210</b></p>
-        <p>WhatsApp Concierge: <b>+91 98765 43210</b></p>
+        <p>Direct Call: <b>+91 91822 37204</b></p>
+        <p>WhatsApp Concierge: <b>+91 91822 37204</b></p>
         <p>Salon Hours: 10:00 AM – 9:00 PM (IST)</p>
-        <p>Flagship Showroom: Jubilee Hills, Hyderabad</p>
-        <a href="https://wa.me/919876543210?text=Hello%20Shanmuka%20Fashions,%20I%20would%20like%20to%20book%20a%20video%20shopping%20consultation."
+        <p>Flagship Showroom: Narasaraopeta, AP 522601</p>
+        <a href="https://wa.me/919182237204?text=Hello%20Shanmuka%20Fashions,%20I%20would%20like%20to%20book%20a%20video%20shopping%20consultation."
           target="_blank" rel="noopener noreferrer"
           style="color: var(--antique-gold); font-weight: 600; text-decoration: underline;">Book WhatsApp Video Styling
           &rarr;</a>
@@ -4175,11 +4175,11 @@
           </div>
           <div class="form-field">
             <label>City *</label>
-            <input type="text" required placeholder="e.g. Hyderabad, Bengaluru" id="coCity">
+            <input type="text" required placeholder="e.g. Narasaraopeta, Vijayawada" id="coCity">
           </div>
           <div class="form-field">
             <label>PIN Code *</label>
-            <input type="text" required placeholder="e.g. 500001" id="coPin">
+            <input type="text" required placeholder="e.g. 522601" id="coPin">
           </div>
           <div class="form-field full-col">
             <label>Preferred Payment Mode</label>
@@ -4215,7 +4215,7 @@
         </div>
         <button type="submit" class="btn-primary"
           style="width: 100%; justify-content: center; margin-bottom: 12px;">Sign In with OTP</button>
-        <a href="https://wa.me/919876543210?text=Hello%20Shanmuka%20Fashions,%20I%20would%20like%20to%20track%20my%20saree%20order."
+        <a href="https://wa.me/919182237204?text=Hello%20Shanmuka%20Fashions,%20I%20would%20like%20to%20track%20my%20saree%20order."
           target="_blank" rel="noopener noreferrer"
           style="font-size: 12.5px; color: var(--midnight-navy); text-decoration: underline;">Need help with an existing
           order? Chat on WhatsApp</a>
@@ -4247,7 +4247,7 @@
   </div>
 
   <!-- ── Floating WhatsApp Concierge ── -->
-  <a href="https://wa.me/919542156929?text=Hello%20Shanmuka%20Fashions!%20I%20would%20like%20to%20know%20more%20about%20your%20saree%20collections."
+  <a href="https://wa.me/919182237204?text=Hello%20Shanmuka%20Fashions!%20I%20would%20like%20to%20know%20more%20about%20your%20saree%20collections."
     target="_blank" rel="noopener noreferrer" class="floating-wa-concierge" aria-label="WhatsApp Concierge">
     <svg viewBox="0 0 32 32">
       <path
@@ -4260,6 +4260,7 @@
   <div class="toast-notice" id="toastNotice"></div>
 
   <!-- Shanmuka Fashions Central Engine & Retail Admin Suite -->
+  <script src="scripts/sf_env.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="scripts/sf_barcode.js?v=20261111_v12"></script>
   <script src="scripts/sf_database.js?v=20261111_v12"></script>
@@ -4284,10 +4285,18 @@
     } catch (e) { }
 
     // ── Store Configuration ──
+    const SF_ENV = window.__SF_ENV__ || {};
+    function formatWhatsAppE164(num) {
+      const clean = String(num || '').replace(/[^0-9]/g, '');
+      if (clean.length === 10) return '91' + clean;
+      if (clean.length === 12 && clean.startsWith('91')) return clean;
+      return clean || '919182237204';
+    }
     const STORE = {
-      name: 'Shanmuka Fashions',
-      whatsapp: '919542156929',
-      displayPhone: '+91 95421 56929',
+      name: SF_ENV.STORE_NAME || 'Shanmuka Fashions',
+      whatsapp: formatWhatsAppE164(SF_ENV.STORE_WHATSAPP || '9182237204'),
+      displayPhone: SF_ENV.STORE_PHONE || '+91 91822 37204',
+      address: SF_ENV.STORE_ADDRESS || 'Narasaraopeta, Andhra Pradesh 522601',
       freeShippingThreshold: 5000
     };
 
@@ -4763,7 +4772,7 @@
 
           <div class="wedding-actions">
             <a href="#/catalogue?occasion=Bridal" class="btn-wedding-primary">Explore Bridal Trousseau &rarr;</a>
-            <a href="https://wa.me/919876543210?text=Hello%20Shanmuka%20Fashions!%20I%20would%20like%20to%20consult%20with%20your%20bridal%20stylist." target="_blank" rel="noopener noreferrer" class="btn-wedding-secondary">Consult Bridal Stylist</a>
+            <a href="https://wa.me/919182237204?text=Hello%20Shanmuka%20Fashions!%20I%20would%20like%20to%20consult%20with%20your%20bridal%20stylist." target="_blank" rel="noopener noreferrer" class="btn-wedding-secondary">Consult Bridal Stylist</a>
           </div>
         </div>
         <div class="wedding-media-block">
@@ -5167,7 +5176,7 @@
             <div style="font-size: 36px; margin-bottom: 10px; opacity: 0.85;">🥻</div>
             <h3 style="font-family: 'Playfair Display', Georgia, serif; font-size: 20px; color: #3B2B25; margin-bottom: 8px; font-weight: 500;">Curating the Atelier Collection</h3>
             <p style="color: #6B5E57; font-size: 14px; max-width: 480px; margin: 0 auto 18px auto; line-height: 1.6;">Our master weavers are handcrafting our latest collection. Connect with our styling concierge for bespoke bridal orders or custom weaves.</p>
-            <a href="https://wa.me/919542156929?text=Hello%20Shanmuka%20Fashions!%20I%20am%20inquiring%20about%20handloom%20saree%20availability." target="_blank" rel="noopener noreferrer" class="btn-primary" style="display: inline-block; padding: 10px 22px; font-size: 13px;">Connect via WhatsApp Concierge &rarr;</a>
+            <a href="https://wa.me/919182237204?text=Hello%20Shanmuka%20Fashions!%20I%20am%20inquiring%20about%20handloom%20saree%20availability." target="_blank" rel="noopener noreferrer" class="btn-primary" style="display: inline-block; padding: 10px 22px; font-size: 13px;">Connect via WhatsApp Concierge &rarr;</a>
           </div>
         `;
       }
@@ -5249,7 +5258,7 @@
             <p style="color: #6B5E57; font-size: 14.5px; line-height: 1.6; margin-bottom: 22px;">This specific saree may have been reserved by a patron or archived from the public catalogue. Explore our active weave collections or connect directly with our styling concierge.</p>
             <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
               <a href="#/catalogue" class="btn-primary" style="padding: 10px 24px; font-size: 13px;">Explore Saree Catalogue &rarr;</a>
-              <a href="https://wa.me/919542156929?text=Hello%20Shanmuka%20Fashions!%20I%20am%20inquiring%20about%20a%20specific%20saree%20availability." target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding: 10px 24px; font-size: 13px; border: 1px solid #3B2B25; color: #3B2B25;">WhatsApp Concierge</a>
+              <a href="https://wa.me/919182237204?text=Hello%20Shanmuka%20Fashions!%20I%20am%20inquiring%20about%20a%20specific%20saree%20availability." target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding: 10px 24px; font-size: 13px; border: 1px solid #3B2B25; color: #3B2B25;">WhatsApp Concierge</a>
             </div>
           </div>
         `;
@@ -5533,9 +5542,11 @@
     function renderContactView() {
       const app = $('appRoot');
       const cms = (typeof SFDatabase !== 'undefined') ? SFDatabase.getCMS() : {};
-      const phone = cms.phone_display || '+91 95421 56929';
-      const whatsapp = cms.whatsapp_number || '9542156929';
-      const address = cms.showroom_address || 'Road No. 36, Jubilee Hills, Hyderabad, Telangana 500033';
+      const phone = cms.phone_display || STORE.displayPhone || '+91 91822 37204';
+      const rawWa = cms.whatsapp_number || '9182237204';
+      const waE164 = formatWhatsAppE164(rawWa);
+      const waDisplay = waE164.slice(2);
+      const address = cms.showroom_address || STORE.address || 'Narasaraopeta, Andhra Pradesh 522601';
 
       app.innerHTML = `
     <div class="contact-page-wrap">
@@ -5560,13 +5571,13 @@
           </p>
           <p class="contact-card-info">
             Direct Call: <b>${phone}</b><br>
-            WhatsApp Concierge: <b>+91 ${whatsapp}</b><br>
+            WhatsApp Concierge: <b>+91 ${waDisplay}</b><br>
             Email: <b>concierge@shanmukafashions.com</b>
           </p>
           <p class="contact-card-info">
             Salon Timings: 10:00 AM – 9:00 PM (All 7 Days)
           </p>
-          <a href="https://wa.me/91${whatsapp}?text=Hello%20Shanmuka%20Fashions,%20I%20would%20like%20to%20book%20a%20video%20call%20styling%20session." target="_blank" rel="noopener noreferrer" class="btn-primary" style="width: 100%; text-align: center; justify-content: center;">Chat with Stylist on WhatsApp →</a>
+          <a href="https://wa.me/${waE164}?text=Hello%20Shanmuka%20Fashions,%20I%20would%20like%20to%20book%20a%20video%20call%20styling%20session." target="_blank" rel="noopener noreferrer" class="btn-primary" style="width: 100%; text-align: center; justify-content: center;">Chat with Stylist on WhatsApp →</a>
         </div>
 
         <div>

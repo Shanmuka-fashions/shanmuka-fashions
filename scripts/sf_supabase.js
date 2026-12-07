@@ -16,11 +16,16 @@
   }
 }(typeof self !== 'undefined' ? self : this, function () {
 
+  const ENV = (typeof window !== 'undefined' && window.__SF_ENV__) ||
+              (typeof globalThis !== 'undefined' && globalThis.__SF_ENV__) ||
+              (typeof process !== 'undefined' && process.env) ||
+              {};
+
   const CONFIG = {
-    url: 'https://htnwmwzqhqyjwkdcxpez.supabase.co',
-    anonKey: 'sb_publishable_d48TInDmZNvKxO1IZdQSVA_CoX2Q46-',
-    projectRef: 'htnwmwzqhqyjwkdcxpez',
-    storageBucket: 'product-images'
+    url: ENV.SUPABASE_URL || ENV.NEXT_PUBLIC_SUPABASE_URL || ENV.VITE_SUPABASE_URL || 'https://htnwmwzqhqyjwkdcxpez.supabase.co',
+    anonKey: ENV.SUPABASE_ANON_KEY || ENV.NEXT_PUBLIC_SUPABASE_ANON_KEY || ENV.VITE_SUPABASE_ANON_KEY || 'sb_publishable_d48TInDmZNvKxO1IZdQSVA_CoX2Q46-',
+    projectRef: ENV.SUPABASE_PROJECT_REF || 'htnwmwzqhqyjwkdcxpez',
+    storageBucket: ENV.SUPABASE_STORAGE_BUCKET || 'product-images'
   };
 
   let client = null;

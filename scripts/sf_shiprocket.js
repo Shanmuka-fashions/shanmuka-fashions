@@ -14,11 +14,16 @@
   }
 }(typeof self !== 'undefined' ? self : this, function () {
 
+  const ENV = (typeof window !== 'undefined' && window.__SF_ENV__) ||
+              (typeof globalThis !== 'undefined' && globalThis.__SF_ENV__) ||
+              (typeof process !== 'undefined' && process.env) ||
+              {};
+
   const DEFAULT_CONFIG = {
-    apiKey: '4Be!Q7$#QPz3%XM5czxHgbpo*ed0MnB4',
-    email: 'shanmukafashions@gmail.com',
-    pickupPincode: '500033',
-    pickupLocation: 'Jubilee Hills Atelier',
+    apiKey: ENV.SHIPROCKET_API_KEY || '4Be!Q7$#QPz3%XM5czxHgbpo*ed0MnB4',
+    email: ENV.SHIPROCKET_EMAIL || 'shanmukafashions@gmail.com',
+    pickupPincode: ENV.SHIPROCKET_PICKUP_PINCODE || '522601',
+    pickupLocation: ENV.SHIPROCKET_PICKUP_LOCATION || 'Narasaraopeta Atelier',
     channelId: '',
     apiUrl: 'https://apiv2.shiprocket.in/v2/console'
   };
@@ -98,13 +103,13 @@
         pickup_location: cfg.pickupLocation,
         comment: 'Shanmuka Fashions Insured Handloom Silk Drape',
         billing_customer_name: order.customer_name || 'Valued Patron',
-        billing_address: addr.street || addr.house_number || 'Road No. 36, Jubilee Hills',
-        billing_city: addr.city || 'Hyderabad',
-        billing_pincode: addr.pincode || '500033',
-        billing_state: addr.state || 'Telangana',
+        billing_address: addr.street || addr.house_number || 'Narasaraopeta',
+        billing_city: addr.city || 'Narasaraopeta',
+        billing_pincode: addr.pincode || '522601',
+        billing_state: addr.state || 'Andhra Pradesh',
         billing_country: addr.country || 'India',
         billing_email: order.customer_email || 'patron@shanmukafashions.com',
-        billing_phone: order.customer_phone || '9542156929',
+        billing_phone: order.customer_phone || '9182237204',
         shipping_is_billing: true,
         order_items: items.map(i => ({
           name: i.name || 'Pure Silk Saree',

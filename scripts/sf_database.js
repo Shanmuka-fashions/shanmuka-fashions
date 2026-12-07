@@ -11,43 +11,48 @@
   }
 }(typeof self !== 'undefined' ? self : this, function () {
 
+  const ENV = (typeof window !== 'undefined' && window.__SF_ENV__) ||
+              (typeof globalThis !== 'undefined' && globalThis.__SF_ENV__) ||
+              (typeof process !== 'undefined' && process.env) ||
+              {};
+
   const STORAGE_KEY = 'sf_central_retail_db_live_v2026';
 
   // Production Clean Master Schema (Zero Mock / Dummy Fallback Data)
   const CLEAN_SEED = {
     settings: {
-      store_name: 'Shanmuka Fashions',
+      store_name: ENV.STORE_NAME || 'Shanmuka Fashions',
       tagline: 'Sarees & More — Elegance Woven Through Generations',
-      owner_name: 'Bhanu Prakash Reddy',
-      phone: '+91 95421 56929',
-      whatsapp: '9542156929',
-      email: 'concierge@shanmukafashions.com',
-      showroom_address: 'Road No. 36, Jubilee Hills, Hyderabad, Telangana 500033',
+      owner_name: ENV.ADMIN_OWNER_NAME || 'Bhanu Prakash Reddy',
+      phone: ENV.STORE_PHONE || '+91 91822 37204',
+      whatsapp: ENV.STORE_WHATSAPP || '9182237204',
+      email: ENV.STORE_EMAIL || 'concierge@shanmukafashions.com',
+      showroom_address: ENV.STORE_ADDRESS || 'Narasaraopeta, Andhra Pradesh 522601',
       showroom_hours: 'Monday – Sunday: 10:00 AM – 9:00 PM (IST)',
       currency: 'INR',
       currency_symbol: '₹',
       gst_registered: true,
-      gstin: '36AAECS9843K1ZN',
+      gstin: ENV.STORE_GSTIN || '36AAECS9843K1ZN',
       default_gst_percent: 5,
       free_shipping_threshold: 15000,
       standard_shipping_charge: 350,
       invoice_prefix: 'SF-INV-2026-',
       pos_prefix: 'POS-2026-',
-      receipt_header: 'SHANMUKA FASHIONS\\nFlagship Saree Atelier, Jubilee Hills, Hyderabad\\nGSTIN: 36AAECS9843K1ZN • WhatsApp: +91 95421 56929',
+      receipt_header: 'SHANMUKA FASHIONS\\nFlagship Saree Atelier, Narasaraopeta, Andhra Pradesh 522601\\nGSTIN: 36AAECS9843K1ZN • WhatsApp: +91 91822 37204',
       receipt_footer: 'Silk Mark Certified Pure Handloom Sarees.\\nExchanges accepted within 7 days with price tag and original invoice.\\nThank you for choosing Shanmuka Fashions!',
       low_stock_threshold: 2,
       shiprocket_enabled: true,
-      shiprocket_api_key: '4Be!Q7$#QPz3%XM5czxHgbpo*ed0MnB4',
-      shiprocket_email: 'shanmukafashions@gmail.com',
-      shiprocket_pickup_pincode: '500033',
-      shiprocket_pickup_location: 'Jubilee Hills Atelier'
+      shiprocket_api_key: ENV.SHIPROCKET_API_KEY || '4Be!Q7$#QPz3%XM5czxHgbpo*ed0MnB4',
+      shiprocket_email: ENV.SHIPROCKET_EMAIL || 'shanmukafashions@gmail.com',
+      shiprocket_pickup_pincode: ENV.SHIPROCKET_PICKUP_PINCODE || '522601',
+      shiprocket_pickup_location: ENV.SHIPROCKET_PICKUP_LOCATION || 'Narasaraopeta Atelier'
     },
     auth: {
-      username: 'admin',
-      password_hash: 'Shanmuka@2026',
+      username: ENV.ADMIN_USERNAME || 'admin',
+      password_hash: ENV.ADMIN_PASSWORD || 'Shanmuka@2026',
       session_token: null,
       session_expiry: null,
-      owner_name: 'Bhanu Prakash Reddy'
+      owner_name: ENV.ADMIN_OWNER_NAME || 'Bhanu Prakash Reddy'
     },
     cms: {
       announcement_bar: 'COMPLIMENTARY EXPRESS SHIPPING ON ORDERS ABOVE ₹15,000 • SHANMUKA FASHIONS • WHATSAPP CONCIERGE',
@@ -59,9 +64,9 @@
       story_heading: 'Elegance Woven Through Generations',
       story_narrative_1: 'The Indian handloom saree is a living testament to thousands of years of textile artistry. At Shanmuka Fashions, we celebrate the generational wisdom of master artisan communities across Kanchipuram, Varanasi, Dharmavaram, and Chanderi.',
       story_narrative_2: 'Each drape represents painstaking devotion—from the spinning of pure mulberry silk yarns to the hand-setting of Jacquard punch cards and tested gold zari borders. We honor these timeless weaving traditions by curating authentic heirloom sarees for celebrations that last a lifetime.',
-      whatsapp_number: '9542156929',
-      phone_display: '+91 95421 56929',
-      showroom_address: 'Road No. 36, Jubilee Hills, Hyderabad, Telangana 500033',
+      whatsapp_number: ENV.STORE_WHATSAPP || '9182237204',
+      phone_display: ENV.STORE_PHONE || '+91 91822 37204',
+      showroom_address: ENV.STORE_ADDRESS || 'Narasaraopeta, Andhra Pradesh 522601',
       video_history: [
         {
           id: 'VID-ORIGINAL-01',
@@ -894,9 +899,9 @@
             phone: saleData.customer_phone || '',
             email: saleData.customer_email || '',
             street: saleData.customer_street || saleData.delivery_address?.street || 'In-Store',
-            city: saleData.customer_city || saleData.delivery_address?.city || 'Hyderabad',
-            state: saleData.customer_state || saleData.delivery_address?.state || 'Telangana',
-            pincode: saleData.customer_pincode || saleData.delivery_address?.pincode || '500033',
+            city: saleData.customer_city || saleData.delivery_address?.city || 'Narasaraopeta',
+            state: saleData.customer_state || saleData.delivery_address?.state || 'Andhra Pradesh',
+            pincode: saleData.customer_pincode || saleData.delivery_address?.pincode || '522601',
             total_orders: 1,
             total_spent: netTotal,
             notes: channel === 'POS' ? 'Physical Shop Customer' : 'Online Store Customer',
@@ -944,9 +949,9 @@
         order_status: channel === 'POS' ? 'DELIVERED' : 'NEW',
         delivery_address: saleData.delivery_address || {
           street: channel === 'POS' ? 'Showroom Handover' : '',
-          city: channel === 'POS' ? (saleData.customer_city || 'Hyderabad') : '',
-          state: channel === 'POS' ? 'Telangana' : '',
-          pincode: channel === 'POS' ? '500033' : ''
+          city: channel === 'POS' ? (saleData.customer_city || 'Narasaraopeta') : '',
+          state: channel === 'POS' ? 'Andhra Pradesh' : '',
+          pincode: channel === 'POS' ? '522601' : ''
         },
         courier: channel === 'POS' ? 'In-Store Handover' : (saleData.courier || 'Blue Dart Express'),
         tracking_number: channel === 'POS' ? orderNum : (saleData.tracking_number || ''),
@@ -1816,7 +1821,7 @@
       const validUsers = ['admin', 'bhanu', (this.state.auth.username || 'admin').toLowerCase()];
       const isUserMatch = validUsers.includes(u);
 
-      const validPasswords = ['Shanmuka@2026'];
+      const validPasswords = [ENV.ADMIN_PASSWORD || 'Shanmuka@2026'];
       if (this.state.auth.password_hash) validPasswords.push(this.state.auth.password_hash);
       const isPassMatch = validPasswords.includes(p);
 
@@ -1897,8 +1902,9 @@
     }
 
     changePassword(oldPass, newPass) {
-      const current = this.state.auth.password_hash || 'Shanmuka@2026';
-      if (oldPass !== current && oldPass !== 'Shanmuka@2026') {
+      const masterPass = ENV.ADMIN_PASSWORD || 'Shanmuka@2026';
+      const current = this.state.auth.password_hash || masterPass;
+      if (oldPass !== current && oldPass !== masterPass) {
         throw new Error('Current password does not match.');
       }
       if (!newPass || newPass.length < 8) {

@@ -5,5 +5,9 @@ scripts/*.pyc
 __pycache__/
 node_modules/
 .temp/
-
+.env
+.env.local
+.env.*.local
+.vercel
+scripts/sf_env.js
 

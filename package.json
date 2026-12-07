@@ -1,4 +1,9 @@
 {
+  "name": "shanmuka-fashions-site",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build_vercel_env.js"
+  },
   "devDependencies": {
     "supabase": "^3.1.0"
   }
