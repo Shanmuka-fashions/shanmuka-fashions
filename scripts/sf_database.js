@@ -2173,8 +2173,16 @@
                 hero_heading: cloudCMS.hero_heading || this.state.cms.hero_heading,
                 hero_tagline: cloudCMS.hero_tagline || this.state.cms.hero_tagline,
                 hero_narrative: cloudCMS.hero_narrative || this.state.cms.hero_narrative,
+                whatsapp_number: cloudCMS.whatsapp_number || this.state.cms.whatsapp_number,
+                phone_display: cloudCMS.phone_display || this.state.cms.phone_display,
+                showroom_address: cloudCMS.showroom_address || this.state.cms.showroom_address,
                 video_history: mergedHistory
               };
+              if (this.state.settings) {
+                if (cloudCMS.whatsapp_number) this.state.settings.whatsapp = cloudCMS.whatsapp_number;
+                if (cloudCMS.phone_display) this.state.settings.phone = cloudCMS.phone_display;
+                if (cloudCMS.showroom_address) this.state.settings.showroom_address = cloudCMS.showroom_address;
+              }
             }
           } catch (cmsErr) {
             console.warn('CMS cloud fetch notice:', cmsErr);
