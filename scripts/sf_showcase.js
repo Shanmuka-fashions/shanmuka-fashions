@@ -125,6 +125,7 @@
       slug: 'bridal',
       curtainColor: '#981527',
       curtainShade: '#4a0812',
+      archImg: 'assets/showcase/mood-arch-1.jpg',
       img: 'assets/showcase/bridal-muse.jpg'
     },
     {
@@ -134,6 +135,7 @@
       slug: 'kanchipuram',
       curtainColor: '#0e7473',
       curtainShade: '#063d42',
+      archImg: 'assets/showcase/mood-arch-2.jpg',
       img: 'assets/showcase/look-muse-1.png'
     },
     {
@@ -143,6 +145,7 @@
       slug: 'banarasi',
       curtainColor: '#6f167a',
       curtainShade: '#390840',
+      archImg: 'assets/showcase/mood-arch-3.jpg',
       img: 'assets/showcase/look-muse-3.png'
     },
     {
@@ -152,15 +155,17 @@
       slug: 'silk',
       curtainColor: '#cc6f12',
       curtainShade: '#693204',
+      archImg: 'assets/showcase/mood-arch-4.jpg',
       img: 'assets/showcase/mood-festive.jpg'
     },
     {
       id: 'dresses',
-      title: "Women's Couture",
-      caption: 'Kurtis, Anarkalis & Langa Voni',
+      title: "Zari Signatures",
+      caption: 'Anarkalis, Langa Voni & Silk',
       slug: 'anarkalis',
       curtainColor: '#196f3d',
       curtainShade: '#0b381d',
+      archImg: 'assets/showcase/mood-arch-5.jpg',
       img: 'assets/showcase/look-muse-2.png'
     },
     {
@@ -170,6 +175,7 @@
       slug: 'lehengas',
       curtainColor: '#b31a4b',
       curtainShade: '#540a21',
+      archImg: 'assets/showcase/mood-arch-6.jpg',
       img: 'assets/showcase/card-arakku.jpg'
     }
   ];
@@ -269,15 +275,16 @@
   ];
 
   const RACK_ITEMS = [
-    { id: 'rk-1', type: 'Silk Sarees', name: 'Koorai Madras Checks Silk', price: 16900, img: 'assets/showcase/rack-close.png', backImg: 'assets/showcase/rack-4.png', sizes: ['Free Size (6.3m + Blouse)'] },
-    { id: 'rk-2', type: 'Silk Sarees', name: 'Rani Gold Checkered Kanchipuram', price: 22400, img: 'assets/showcase/rack-1.png', backImg: 'assets/showcase/rack-close.png', sizes: ['Free Size (6.3m + Blouse)'] },
-    { id: 'rk-3', type: 'Silk Sarees', name: 'Royal Cobalt Korvai Temple Silk', price: 28400, img: 'assets/showcase/rack-2.png', backImg: 'assets/showcase/loom-finished.png', sizes: ['Free Size (6.3m + Blouse)'] },
-    { id: 'rk-4', type: 'Women\'s Dresses', name: 'Ivory Butta Boutique Ensemble', price: 14900, img: 'assets/showcase/rack-3.png', backImg: 'assets/showcase/card-organza.jpg', sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'] },
-    { id: 'rk-5', type: 'Silk Sarees', name: 'Rust & Indigo Checks Patola', price: 19400, img: 'assets/showcase/rack-4.png', backImg: 'assets/showcase/rack-close.png', sizes: ['Free Size (6.3m + Blouse)'] },
-    { id: 'rk-6', type: 'Lehengas & Voni', name: 'Magenta Temple Zari Drape', price: 24200, img: 'assets/showcase/rack-5.png', backImg: 'assets/showcase/look-muse-2.png', sizes: ['S', 'M', 'L', 'XL'] },
-    { id: 'rk-7', type: 'Silk Sarees', name: 'Antique Swarna Brocade Tissue', price: 36900, img: 'assets/showcase/rack-6.png', backImg: 'assets/showcase/loom-finished.png', sizes: ['Free Size (6.3m + Blouse)'] },
-    { id: 'rk-8', type: 'Blouses', name: 'Coral Rose Embroidered Blouse', price: 3900, img: 'assets/showcase/piece-blouse.png', backImg: 'assets/showcase/piece-saree.png', sizes: ['34', '36', '38', '40', '42'] },
-    { id: 'rk-9', type: 'Kurtis & Sets', name: 'Festive Silk Kurti & Dupatta', price: 6800, img: 'assets/showcase/rack-3.png', backImg: 'assets/showcase/card-marigold.jpg', sizes: ['S', 'M', 'L', 'XL'] }
+    { id: 'rk-1', type: 'Silk Sarees', name: 'Rani Gold Checkered Kanchipuram', price: 22400, img: 'assets/showcase/rack-1.png', backImg: 'assets/showcase/rack-close.png', sizes: ['Free Size (6.3m + Blouse)'] },
+    { id: 'rk-2', type: 'Silk Sarees', name: 'Royal Cobalt Korvai Temple Silk', price: 28400, img: 'assets/showcase/rack-2.png', backImg: 'assets/showcase/loom-finished.png', sizes: ['Free Size (6.3m + Blouse)'] },
+    { id: 'rk-3', type: 'Women\'s Dresses', name: 'Ivory Butta Boutique Silk', price: 14900, img: 'assets/showcase/rack-3.png', backImg: 'assets/showcase/card-organza.jpg', sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'] },
+    { id: 'rk-4', type: 'Silk Sarees', name: 'Koorai Madras Checks Silk', price: 16900, img: 'assets/showcase/rack-close.png', backImg: 'assets/showcase/rack-4.png', sizes: ['Free Size (6.3m + Blouse)'] },
+    { id: 'rk-5', type: 'Lehengas & Voni', name: 'Magenta Temple Zari Drape', price: 24200, img: 'assets/showcase/rack-5.png', backImg: 'assets/showcase/look-muse-2.png', sizes: ['S', 'M', 'L', 'XL'] },
+    { id: 'rk-6', type: 'Silk Sarees', name: 'Antique Swarna Brocade Tissue', price: 36900, img: 'assets/showcase/rack-6.png', backImg: 'assets/showcase/loom-finished.png', sizes: ['Free Size (6.3m + Blouse)'] },
+    { id: 'rk-7', type: 'Silk Sarees', name: 'Saffron Striped Handloom Drape', price: 19800, img: 'assets/showcase/rack-7.png', backImg: 'assets/showcase/card-marigold.jpg', sizes: ['Free Size (6.3m + Blouse)'] },
+    { id: 'rk-8', type: 'Kurtis & Sets', name: 'Emerald Indigo Checkered Silk', price: 15400, img: 'assets/showcase/rack-8.png', backImg: 'assets/showcase/look-muse-1.png', sizes: ['S', 'M', 'L', 'XL'] },
+    { id: 'rk-9', type: 'Women\'s Dresses', name: 'Gulabi Madras Checkered Edit', price: 14600, img: 'assets/showcase/rack-9.png', backImg: 'assets/showcase/look-muse-2.png', sizes: ['XS', 'S', 'M', 'L', 'XL'] },
+    { id: 'rk-10', type: 'Blouses', name: 'Coral Rose Embroidered Blouse', price: 3900, img: 'assets/showcase/piece-blouse.png', backImg: 'assets/showcase/piece-saree.png', sizes: ['34', '36', '38', '40', '42'] }
   ];
 
   const REELS_DATA = [
@@ -415,29 +422,28 @@
       ctx.fillRect(0, y, w, 1);
     }
 
-    // 3. Woven gold temple border along bottom with metallic specular highlights
-    const borderTop = h - 78;
-    const zariGrad = ctx.createLinearGradient(0, borderTop, 0, h);
-    zariGrad.addColorStop(0, 'rgba(184, 134, 47, 0.1)');
-    zariGrad.addColorStop(0.18, zariHex);
-    zariGrad.addColorStop(0.55, '#9d6c16');
-    zariGrad.addColorStop(1, '#3b2407');
-    ctx.fillStyle = zariGrad;
-    ctx.fillRect(0, borderTop, w, 78);
-
-    // Temple spires (korvai triangles) catching light
-    ctx.fillStyle = zariHex;
-    const spireW = 28;
-    for (let x = 0; x < w + spireW; x += spireW) {
-      ctx.beginPath();
-      ctx.moveTo(x, borderTop + 4);
-      ctx.lineTo(x + spireW / 2, borderTop - 16);
-      ctx.lineTo(x + spireW, borderTop + 4);
-      ctx.closePath();
-      ctx.fill();
+    // 3. Woven gold temple border along bottom with real zari border photo texture
+    const borderTop = h - 96;
+    if (!paintSilkField._zariTile && typeof Image !== 'undefined') {
+      paintSilkField._zariTile = new Image();
+      paintSilkField._zariTile.src = 'assets/showcase/hero-zari-tile.jpg';
+    }
+    if (paintSilkField._zariTile && paintSilkField._zariTile.complete && paintSilkField._zariTile.naturalWidth > 0) {
+      const tw = 620;
+      for (let bx = 0; bx < w; bx += tw) {
+        ctx.drawImage(paintSilkField._zariTile, bx, borderTop - 12, tw, 112);
+      }
+    } else {
+      const zariGrad = ctx.createLinearGradient(0, borderTop, 0, h);
+      zariGrad.addColorStop(0, 'rgba(184, 134, 47, 0.1)');
+      zariGrad.addColorStop(0.18, zariHex);
+      zariGrad.addColorStop(0.55, '#9d6c16');
+      zariGrad.addColorStop(1, '#3b2407');
+      ctx.fillStyle = zariGrad;
+      ctx.fillRect(0, borderTop, w, 96);
     }
 
-    // Scattered woven gold paisley & chakra motifs
+    // Scattered woven gold paisley motifs
     ctx.save();
     for (let i = 0; i < 12; i++) {
       const mx = ((i * 197 + 80) % Math.max(300, w - 80)) + Math.sin(t + i) * 5;
@@ -630,7 +636,7 @@
       { id: 'sc-1', name: 'Sandhanam Organza Silk', category: 'Organza', color: 'Ivory Cream', price: 15900, img: 'assets/showcase/card-organza.jpg', bg: palette[0] },
       { id: 'sc-2', name: 'Maalai Marigold Linen', category: 'Silk', color: 'Marigold Gold', price: 18900, img: 'assets/showcase/card-marigold.jpg', bg: palette[1] },
       { id: 'sc-3', name: 'Arakku Temple Silk', category: 'Kanchipuram', color: 'Crimson Maroon', price: 28400, img: 'assets/showcase/card-arakku.jpg', bg: palette[2] },
-      { id: 'sc-4', name: 'Kaavi Royal Kanjivaram', category: 'Kanchipuram', color: 'Peacock Blue', price: 34200, img: 'assets/showcase/look-muse-1.png', bg: palette[3] },
+      { id: 'sc-4', name: 'Kaavi Temple Kanjivaram', category: 'Kanchipuram', color: 'Peacock Blue', price: 44200, img: 'assets/showcase/card-kaavi.jpg', bg: palette[3] },
       { id: 'sc-5', name: 'Rani Peacock Anarkali Edit', category: 'Anarkalis & Gowns', color: 'Rose Crimson', price: 14800, img: 'assets/showcase/look-muse-2.png', bg: palette[4], isDress: true, sizes: ['S', 'M', 'L', 'XL'] },
       { id: 'sc-6', name: 'Neelambari Bridal Langa Voni', category: 'Lehengas & Langa Voni', color: 'Magenta Gold', price: 22400, img: 'assets/showcase/look-muse-3.png', bg: palette[5], isDress: true, sizes: ['S', 'M', 'L', 'XL'] },
       { id: 'sc-7', name: 'Varanasi Bridal Heirloom', category: 'Banarasi', color: 'Plum Purple', price: 29500, img: 'assets/showcase/bridal-muse.jpg', bg: palette[6] },
@@ -725,9 +731,9 @@
                 <div class="sf-arch-frame">
                   <div class="sf-arch-backdrop" style="background-image: url('${m.img}');"></div>
                   <img src="${m.img}" alt="${m.title}" class="sf-arch-portrait" loading="lazy">
-                  <div class="sf-arch-curtain-left" style="background: repeating-linear-gradient(90deg, ${m.curtainShade} 0px, ${m.curtainColor} 9px, ${m.curtainShade} 18px);"></div>
-                  <div class="sf-arch-curtain-right" style="background: repeating-linear-gradient(90deg, ${m.curtainShade} 0px, ${m.curtainColor} 9px, ${m.curtainShade} 18px);"></div>
-                  <div class="sf-arch-caption">
+                  <div class="sf-arch-curtain-left" style="background-image: url('${m.archImg}'); background-size: 200% 100%; background-position: left center;"></div>
+                  <div class="sf-arch-curtain-right" style="background-image: url('${m.archImg}'); background-size: 200% 100%; background-position: right center;"></div>
+                  <div class="sf-arch-caption" style="background: linear-gradient(180deg, transparent, rgba(20,14,12,0.86) 55%); bottom: 0; left: 0; right: 0; padding: 28px 14px 16px;">
                     <h4>${m.caption}</h4>
                     <a href="#/collection/${m.slug}" class="sf-pill-btn sf-pill-btn--ivory" style="padding: 4px 4px 4px 14px; font-size: 12px;">
                       Step inside <span class="sf-pill-circle">→</span>
@@ -1254,31 +1260,30 @@
     ctx.fillStyle = '#140f0c';
     ctx.fillRect(0, 0, w, h);
 
-    // Subtle dark silk sheen backdrop
-    const bg = ctx.createRadialGradient(w * 0.5, h * 0.5, 40, w * 0.5, h * 0.5, w * 0.65);
-    bg.addColorStop(0, 'rgba(142, 27, 44, 0.25)');
-    bg.addColorStop(1, 'rgba(20, 15, 12, 1)');
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, w, h);
+    // Draw rich endless red-gold saree theatre scene from extracted visual
+    if (!drawMuseCanvas._bgScene && typeof Image !== 'undefined') {
+      drawMuseCanvas._bgScene = new Image();
+      drawMuseCanvas._bgScene.src = 'assets/showcase/muse-scene.jpg';
+    }
+    if (drawMuseCanvas._bgScene && drawMuseCanvas._bgScene.complete && drawMuseCanvas._bgScene.naturalWidth > 0) {
+      ctx.save();
+      ctx.globalAlpha = 0.88;
+      ctx.drawImage(drawMuseCanvas._bgScene, 0, 0, w, h);
+      ctx.restore();
+    }
 
-    // Draw flowing red-gold saree ribbon curve across screen
-    ctx.save();
-    ctx.beginPath();
-    ctx.moveTo(-40, h * 0.78);
-    ctx.bezierCurveTo(w * 0.25, h * 0.22, w * 0.72, h * 0.72, w + 40, h * 0.16);
-    ctx.lineTo(w + 40, h * 0.44);
-    ctx.bezierCurveTo(w * 0.72, h * 0.94, w * 0.25, h * 0.48, -40, h * 0.98);
-    ctx.closePath();
-    const ribGrad = ctx.createLinearGradient(0, h * 0.2, w, h * 0.8);
-    ribGrad.addColorStop(0, '#620c18');
-    ribGrad.addColorStop(0.5, '#a0182b');
-    ribGrad.addColorStop(1, '#580a16');
-    ctx.fillStyle = ribGrad;
-    ctx.fill();
-    ctx.lineWidth = 8;
-    ctx.strokeStyle = '#d9ac50';
-    ctx.stroke();
-    ctx.restore();
+    // Subtle dark corner scrims so dynamic headings & price read cleanly
+    const tl = ctx.createRadialGradient(140, 120, 20, 140, 120, 380);
+    tl.addColorStop(0, 'rgba(20, 15, 12, 0.88)');
+    tl.addColorStop(1, 'rgba(20, 15, 12, 0)');
+    ctx.fillStyle = tl;
+    ctx.fillRect(0, 0, w * 0.5, h * 0.55);
+
+    const br = ctx.createRadialGradient(w - 180, h - 100, 40, w - 180, h - 100, 420);
+    br.addColorStop(0, 'rgba(20, 15, 12, 0.92)');
+    br.addColorStop(1, 'rgba(20, 15, 12, 0)');
+    ctx.fillStyle = br;
+    ctx.fillRect(w * 0.5, h * 0.5, w * 0.5, h * 0.5);
 
     // Render 5 visible photographic panels woven along the curve
     const n = MUSE_PANELS.length;
@@ -1407,69 +1412,59 @@
     ctx.fillStyle = '#0d0907';
     ctx.fillRect(0, 0, w, h);
 
-    // Temple corridor stone pillars fading into dark
-    ctx.fillStyle = '#1b1410';
-    for (let i = 1; i <= 4; i++) {
-      const xL = w * (0.08 * i);
-      const xR = w - w * (0.08 * i) - 44;
-      ctx.fillRect(xL, 40, 44, h - 60);
-      ctx.fillRect(xR, 40, 44, h - 60);
+    // Real carved temple stone corridor, marigold arch & brass lamps scene
+    if (!drawBridalCanvas._corridorImg && typeof Image !== 'undefined') {
+      drawBridalCanvas._corridorImg = new Image();
+      drawBridalCanvas._corridorImg.src = 'assets/showcase/bridal-corridor.jpg';
+    }
+    if (drawBridalCanvas._corridorImg && drawBridalCanvas._corridorImg.complete && drawBridalCanvas._corridorImg.naturalWidth > 0) {
+      ctx.drawImage(drawBridalCanvas._corridorImg, 0, 0, w, h);
     }
 
-    // Lit bridal portrait glow behind marigold arch (Pseudocode 16)
+    // Soft side dark scrims for typography contrast without obscuring arch/bride
+    const leftScrim = ctx.createLinearGradient(0, 0, w * 0.34, 0);
+    leftScrim.addColorStop(0, 'rgba(13, 9, 7, 0.9)');
+    leftScrim.addColorStop(1, 'rgba(13, 9, 7, 0)');
+    ctx.fillStyle = leftScrim;
+    ctx.fillRect(0, 0, w * 0.34, h);
+
+    const rightScrim = ctx.createLinearGradient(w * 0.66, 0, w, 0);
+    rightScrim.addColorStop(0, 'rgba(13, 9, 7, 0)');
+    rightScrim.addColorStop(1, 'rgba(13, 9, 7, 0.9)');
+    ctx.fillStyle = rightScrim;
+    ctx.fillRect(w * 0.66, 0, w * 0.34, h);
+
     const activeBride = BRIDAL_LAMPS[state.bridalActiveIdx] || BRIDAL_LAMPS[0];
     const isLit = state.bridalLit.has(state.bridalActiveIdx);
-    const glowStrength = isLit ? 0.92 : 0.35;
+    const glowStrength = isLit ? 0.95 : 0.4;
 
-    // Warm candlelight spread
-    const lampGlow = ctx.createRadialGradient(w * 0.5, h * 0.58, 24, w * 0.5, h * 0.56, Math.max(w, h) * 0.45);
-    lampGlow.addColorStop(0, `rgba(255, 198, 92, ${(glowStrength * 0.42).toFixed(2)})`);
-    lampGlow.addColorStop(0.55, `rgba(142, 42, 18, ${(glowStrength * 0.24).toFixed(2)})`);
-    lampGlow.addColorStop(1, 'rgba(13, 9, 7, 0)');
-    ctx.fillStyle = lampGlow;
-    ctx.fillRect(0, 0, w, h);
-
-    // Bride portrait centered under marigold arch
-    if (!activeBride._imgObj && typeof Image !== 'undefined') {
+    if (state.bridalActiveIdx !== 0 && !activeBride._imgObj && typeof Image !== 'undefined') {
       activeBride._imgObj = new Image();
       activeBride._imgObj.src = activeBride.img;
     }
-    if (activeBride._imgObj && activeBride._imgObj.complete && activeBride._imgObj.naturalWidth > 0) {
+    if (state.bridalActiveIdx !== 0 && activeBride._imgObj && activeBride._imgObj.complete && activeBride._imgObj.naturalWidth > 0) {
       ctx.save();
       ctx.beginPath();
-      ctx.arc(w * 0.5, h * 0.58, Math.min(w * 0.22, h * 0.4), Math.PI, 0, false);
-      ctx.lineTo(w * 0.5 + Math.min(w * 0.22, h * 0.4), h * 0.92);
-      ctx.lineTo(w * 0.5 - Math.min(w * 0.22, h * 0.4), h * 0.92);
+      ctx.arc(w * 0.5, h * 0.58, Math.min(w * 0.19, h * 0.37), Math.PI, 0, false);
+      ctx.lineTo(w * 0.5 + Math.min(w * 0.19, h * 0.37), h * 0.9);
+      ctx.lineTo(w * 0.5 - Math.min(w * 0.19, h * 0.37), h * 0.9);
       ctx.closePath();
       ctx.clip();
       ctx.globalAlpha = glowStrength;
-      const bw = Math.min(440, w * 0.44);
+      const bw = Math.min(410, w * 0.4);
       const bh = bw * 1.25;
-      ctx.drawImage(activeBride._imgObj, w * 0.5 - bw / 2, h * 0.22, bw, bh);
+      ctx.drawImage(activeBride._imgObj, w * 0.5 - bw / 2, h * 0.24, bw, bh);
       ctx.restore();
     }
-
-    // Marigold floral arch border
-    ctx.save();
-    const archR = Math.min(w * 0.21, h * 0.42);
-    for (let a = Math.PI; a <= Math.PI * 2; a += 0.09) {
-      const fx = w * 0.5 + Math.cos(a) * archR;
-      const fy = h * 0.56 + Math.sin(a) * archR;
-      ctx.fillStyle = (Math.round(a * 12) % 2 === 0) ? '#e87917' : '#f4b427';
-      ctx.beginPath();
-      ctx.arc(fx, fy, 11, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.restore();
 
     // Pointer hand flame glow lighting whatever it touches
     const px = state.pointerX * w;
     const py = state.pointerY * h;
-    const handFlame = ctx.createRadialGradient(px, py, 2, px, py, 140);
+    const handFlame = ctx.createRadialGradient(px, py, 2, px, py, 160);
     handFlame.addColorStop(0, 'rgba(255, 224, 130, 0.42)');
     handFlame.addColorStop(1, 'rgba(255, 130, 30, 0)');
     ctx.fillStyle = handFlame;
-    ctx.fillRect(px - 140, py - 140, 280, 280);
+    ctx.fillRect(px - 160, py - 160, 320, 320);
   }
 
   function drawLoomCanvas(canvas) {
@@ -1483,80 +1478,30 @@
     const ctx = canvas.getContext('2d');
     ctx.clearRect(0, 0, w, h);
 
-    // Ensure initial woven rows exist (per-row weave memory, Pseudocode 17)
-    if (!state.loomRows.length) {
-      for (let i = 0; i < 36; i++) {
-        state.loomRows.push({
-          border: LOOM_SILKS[state.loomBorderIdx],
-          body: LOOM_SILKS[state.loomBodyIdx],
-          pallu: state.loomPalluIdx !== null ? LOOM_SILKS[state.loomPalluIdx] : null
-        });
+    if (state.loomLifted) {
+      if (!drawLoomCanvas._finishedImg && typeof Image !== 'undefined') {
+        drawLoomCanvas._finishedImg = new Image();
+        drawLoomCanvas._finishedImg.src = 'assets/showcase/loom-finished.png';
+      }
+      if (drawLoomCanvas._finishedImg && drawLoomCanvas._finishedImg.complete && drawLoomCanvas._finishedImg.naturalWidth > 0) {
+        const fw = Math.min(w * 0.92, 540);
+        const fh = fw * (drawLoomCanvas._finishedImg.naturalHeight / Math.max(1, drawLoomCanvas._finishedImg.naturalWidth));
+        const floatY = Math.sin(state.tick * 1.8) * 6;
+        ctx.drawImage(drawLoomCanvas._finishedImg, (w - fw) / 2, (h - fh) / 2 + floatY, fw, fh);
+        return;
       }
     }
 
-    const loomL = w * 0.14;
-    const loomR = w * 0.86;
-    const loomW = loomR - loomL;
-    const beamY = h * 0.36;
-
-    // 1. Warp threads running back into the wooden loom frame
-    ctx.strokeStyle = '#6c4023';
-    ctx.lineWidth = 10;
-    ctx.strokeRect(loomL - 18, 22, loomW + 36, beamY - 22);
-
-    const activeBody = LOOM_SILKS[state.loomBodyIdx] || LOOM_SILKS[3];
-    const activeBorder = LOOM_SILKS[state.loomBorderIdx] || LOOM_SILKS[0];
-    for (let x = loomL + 10; x < loomR - 10; x += 9) {
-      ctx.strokeStyle = (x < loomL + loomW * 0.16 || x > loomR - loomW * 0.16) ? activeBorder.color : activeBody.color;
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.moveTo(x + (w / 2 - x) * 0.18, 32);
-      ctx.lineTo(x, beamY);
-      ctx.stroke();
+    if (!drawLoomCanvas._stageImg && typeof Image !== 'undefined') {
+      drawLoomCanvas._stageImg = new Image();
+      drawLoomCanvas._stageImg.src = 'assets/showcase/loom-stage.jpg';
     }
-
-    // 2. Wooden shuttle sliding across
-    const sx = loomL + Math.max(0.05, Math.min(0.95, state.loomShuttleX)) * loomW;
-    ctx.save();
-    ctx.fillStyle = '#8b4e24';
-    ctx.beginPath();
-    ctx.ellipse(sx, beamY - 12, 34, 9, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#e5be62';
-    ctx.fillRect(sx - 12, beamY - 15, 24, 6);
-    ctx.restore();
-
-    // 3. Front breast beam
-    ctx.fillStyle = '#5c3419';
-    ctx.fillRect(loomL - 26, beamY, loomW + 52, 16);
-
-    // 4. Woven saree cascading down over breast beam (each row remembers its woven silk!)
-    const liftY = state.loomLifted ? -28 : 0;
-    const rowH = Math.max(5, (h - beamY - 28) / state.loomRows.length);
-    state.loomRows.forEach((row, idx) => {
-      const y = beamY + 16 + idx * rowH + liftY;
-      const borderW = loomW * 0.16;
-      // Left Zari Border
-      ctx.fillStyle = row.border.color;
-      ctx.fillRect(loomL, y, borderW, rowH + 0.5);
-      ctx.fillStyle = row.border.accent;
-      ctx.fillRect(loomL + borderW - 6, y, 4, rowH + 0.5);
-      // Right Zari Border
-      ctx.fillStyle = row.border.color;
-      ctx.fillRect(loomR - borderW, y, borderW, rowH + 0.5);
-      ctx.fillStyle = row.border.accent;
-      ctx.fillRect(loomR - borderW + 2, y, 4, rowH + 0.5);
-      // Center Body (or Pallu if chosen for top rows)
-      const centerSilk = (idx < 10 && row.pallu) ? row.pallu : row.body;
-      ctx.fillStyle = centerSilk.color;
-      ctx.fillRect(loomL + borderW, y, loomW - borderW * 2, rowH + 0.5);
-      if (idx % 5 === 0) {
-        ctx.fillStyle = centerSilk.accent;
-        for (let bx = loomL + borderW + 30; bx < loomR - borderW - 20; bx += 48) {
-          ctx.fillRect(bx, y + 1, 5, 4);
-        }
-      }
-    });
+    if (drawLoomCanvas._stageImg && drawLoomCanvas._stageImg.complete && drawLoomCanvas._stageImg.naturalWidth > 0) {
+      const lw = Math.min(w, h * (drawLoomCanvas._stageImg.naturalWidth / Math.max(1, drawLoomCanvas._stageImg.naturalHeight)));
+      const lh = lw * (drawLoomCanvas._stageImg.naturalHeight / Math.max(1, drawLoomCanvas._stageImg.naturalWidth));
+      ctx.drawImage(drawLoomCanvas._stageImg, (w - lw) / 2, (h - lh) / 2, lw, lh);
+      return;
+    }
   }
 
   // ── INTERACTIVE HANDLERS EXPORTED ON SFSHOWCASE ──
