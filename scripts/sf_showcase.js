@@ -26,8 +26,8 @@
       warp: '#a30f5a',
       weft: '#4f1278',
       zari: '#e4b85b',
-      img: 'assets/hero-model-transparent.png',
-      fallbackImg: 'assets/collections/kanchipuram-silk.jpeg'
+      img: 'assets/showcase/hero-model.jpg',
+      fallbackImg: 'assets/showcase/look-muse-2.png'
     },
     {
       id: 'sh-hero-2',
@@ -38,8 +38,8 @@
       warp: '#981122',
       weft: '#4e0811',
       zari: '#e7bd63',
-      img: 'assets/collections/bridal-crimson.jpeg',
-      fallbackImg: 'assets/hero-model-transparent.png'
+      img: 'assets/showcase/bridal-muse.jpg',
+      fallbackImg: 'assets/showcase/hero-model.jpg'
     },
     {
       id: 'sh-hero-3',
@@ -50,37 +50,37 @@
       warp: '#d97816',
       weft: '#7c2b0a',
       zari: '#f2cd72',
-      img: 'assets/collections/festive-silk.jpeg',
-      fallbackImg: 'assets/hero-model-transparent.png'
+      img: 'assets/showcase/card-marigold.jpg',
+      fallbackImg: 'assets/showcase/hero-model.jpg'
     },
     {
       id: 'sh-hero-4',
-      name: 'Peacock Mayil Silk',
+      name: 'Turquoise Tide Kanjivaram',
       subtitle: 'Deep teal peacock shot silk with silver-core gold zari',
       category: 'Banarasi',
       price: 27400,
       warp: '#0e6d6c',
       weft: '#093447',
       zari: '#e5bc64',
-      img: 'assets/collections/banarasi-heritage.jpeg',
-      fallbackImg: 'assets/hero-model-transparent.png'
+      img: 'assets/showcase/look-muse-1.png',
+      fallbackImg: 'assets/showcase/hero-model.jpg'
     },
     {
       id: 'sh-hero-5',
-      name: 'Emerald Zari Kadwa',
-      subtitle: 'Forest emerald handloom silk bordered in temple spires',
+      name: 'Arakku Temple Silk',
+      subtitle: 'Forest wine handloom silk bordered in temple spires',
       category: 'Silk',
       price: 26200,
-      warp: '#17663d',
-      weft: '#0b381f',
+      warp: '#5c1425',
+      weft: '#2a0811',
       zari: '#e8c26b',
-      img: 'assets/collections/handloom-cotton.jpeg',
-      fallbackImg: 'assets/hero-model-transparent.png'
+      img: 'assets/showcase/card-arakku.jpg',
+      fallbackImg: 'assets/showcase/hero-model.jpg'
     },
     {
       id: 'sh-hero-6',
-      name: 'Rani Pink Anarkali Edit',
-      subtitle: 'Boutique kalidar silk-chanderi ensemble with gota zari',
+      name: 'Rani Pink Festive Edit',
+      subtitle: 'Boutique pink handloom ensemble with temple zari border',
       category: 'Anarkalis & Gowns',
       product_type: 'DRESS',
       sizes: ['S', 'M', 'L', 'XL'],
@@ -88,32 +88,32 @@
       warp: '#b6195d',
       weft: '#5e0a31',
       zari: '#f0c76e',
-      img: 'assets/collections/anarkali-gowns.jpg',
-      fallbackImg: 'assets/hero-model-transparent.png'
+      img: 'assets/showcase/look-muse-2.png',
+      fallbackImg: 'assets/showcase/hero-model.jpg'
     },
     {
       id: 'sh-hero-7',
-      name: 'Neelambari Royal Indigo',
-      subtitle: 'Sapphire midnight silk woven with celestial chakram',
+      name: 'Neelambari Plum Zari',
+      subtitle: 'Sapphire plum silk woven with celestial motifs',
       category: 'Designer',
       price: 31500,
-      warp: '#1b317d',
-      weft: '#0d1742',
+      warp: '#481b7d',
+      weft: '#1b0d42',
       zari: '#e6bd65',
-      img: 'assets/collections/designer-couture.jpeg',
-      fallbackImg: 'assets/hero-model-transparent.png'
+      img: 'assets/showcase/look-muse-3.png',
+      fallbackImg: 'assets/showcase/hero-model.jpg'
     },
     {
       id: 'sh-hero-8',
       name: 'Sandhanam Ivory Organza',
-      subtitle: 'Champagne cream tussar tissue with subtle brushed gold',
+      subtitle: 'Champagne cream silk tissue with subtle brushed gold',
       category: 'Organza',
       price: 19400,
       warp: '#c8a66e',
       weft: '#846535',
       zari: '#f7db94',
-      img: 'assets/collections/floral-organza.jpeg',
-      fallbackImg: 'assets/hero-model-transparent.png'
+      img: 'assets/showcase/card-organza.jpg',
+      fallbackImg: 'assets/showcase/hero-model.jpg'
     }
   ];
 
@@ -125,7 +125,7 @@
       slug: 'bridal',
       curtainColor: '#981527',
       curtainShade: '#4a0812',
-      img: 'assets/collections/bridal-crimson.jpeg'
+      img: 'assets/showcase/bridal-muse.jpg'
     },
     {
       id: 'kanchipuram',
@@ -134,7 +134,7 @@
       slug: 'kanchipuram',
       curtainColor: '#0e7473',
       curtainShade: '#063d42',
-      img: 'assets/collections/kanchipuram-silk.jpeg'
+      img: 'assets/showcase/look-muse-1.png'
     },
     {
       id: 'banarasi',
@@ -143,7 +143,7 @@
       slug: 'banarasi',
       curtainColor: '#6f167a',
       curtainShade: '#390840',
-      img: 'assets/collections/banarasi-heritage.jpeg'
+      img: 'assets/showcase/look-muse-3.png'
     },
     {
       id: 'festive',
@@ -152,7 +152,7 @@
       slug: 'silk',
       curtainColor: '#cc6f12',
       curtainShade: '#693204',
-      img: 'assets/collections/festive-silk.jpeg'
+      img: 'assets/showcase/mood-festive.jpg'
     },
     {
       id: 'dresses',
@@ -161,7 +161,7 @@
       slug: 'anarkalis',
       curtainColor: '#196f3d',
       curtainShade: '#0b381d',
-      img: 'assets/collections/anarkali-gowns.jpg'
+      img: 'assets/showcase/look-muse-2.png'
     },
     {
       id: 'bridal-elan',
@@ -170,7 +170,7 @@
       slug: 'lehengas',
       curtainColor: '#b31a4b',
       curtainShade: '#540a21',
-      img: 'assets/collections/lehengas-voni.jpg'
+      img: 'assets/showcase/card-arakku.jpg'
     }
   ];
 
@@ -178,151 +178,124 @@
     {
       id: 'look-1',
       name: 'Turquoise Tide Kanjivaram',
-      img: 'assets/collections/kanchipuram-silk.jpeg',
+      img: 'assets/showcase/look-muse-1.png',
       pieces: [
-        { name: 'Turquoise Kanchipuram Silk', price: 24600, img: 'assets/collections/kanchipuram-silk.jpeg', focus: [50, 58] },
-        { name: 'Coral Rose Embroidered Blouse', price: 3900, img: 'assets/collections/designer-couture.jpeg', focus: [50, 28] },
-        { name: 'Temple Pearl Choker', price: 8800, img: 'assets/collections/bridal-crimson.jpeg', focus: [50, 20] },
-        { name: 'Kemp Stone Jhumka Pair', price: 4900, img: 'assets/collections/festive-silk.jpeg', focus: [42, 16] },
-        { name: 'Antique Gold Bangles Set', price: 3400, img: 'assets/collections/banarasi-heritage.jpeg', focus: [62, 46] },
-        { name: 'Lakshmi Coin Ottiyanam', price: 10400, img: 'assets/collections/lehengas-voni.jpg', focus: [50, 44] }
+        { name: 'Turquoise Kanchipuram with Fish Pallu', price: 24600, img: 'assets/showcase/piece-saree.png', focus: [50, 58] },
+        { name: 'Coral Rose Silk Blouse', price: 3900, img: 'assets/showcase/piece-blouse.png', focus: [50, 28] },
+        { name: 'Coral and Pearl Choker', price: 8800, img: 'assets/showcase/piece-choker.png', focus: [50, 20] },
+        { name: 'Coral Jhumka Pair', price: 4900, img: 'assets/showcase/piece-jhumka.png', focus: [42, 16] },
+        { name: 'Gold & Turquoise Bangles', price: 3400, img: 'assets/showcase/piece-bangles.png', focus: [62, 46] },
+        { name: 'Conch Shell Ottiyanam', price: 10400, img: 'assets/showcase/piece-belt.png', focus: [50, 44] }
       ]
     },
     {
       id: 'look-2',
-      name: 'Vermillion Muhurtham Edit',
-      img: 'assets/collections/bridal-crimson.jpeg',
+      name: 'Rani Pink Peacock Edit',
+      img: 'assets/showcase/look-muse-2.png',
       pieces: [
-        { name: 'Bridal Kumkum Silk Saree', price: 38700, img: 'assets/collections/bridal-crimson.jpeg', focus: [50, 62] },
-        { name: 'Maggam Zardosi Blouse', price: 5400, img: 'assets/collections/designer-couture.jpeg', focus: [50, 30] },
-        { name: 'Manga Mala Haram', price: 11200, img: 'assets/collections/festive-silk.jpeg', focus: [50, 22] },
-        { name: 'Bridal Chandbali Drops', price: 4600, img: 'assets/collections/tussar-chanderi.jpeg', focus: [43, 15] },
-        { name: 'Kundan Bangle Stack', price: 4100, img: 'assets/collections/kanchipuram-silk.jpeg', focus: [60, 45] },
-        { name: 'Gilded Vanki & Waist Belt', price: 9600, img: 'assets/collections/lehengas-voni.jpg', focus: [50, 42] }
+        { name: 'Rani Pink Kanchipuram Silk', price: 28700, img: 'assets/showcase/piece-saree.png', focus: [50, 62] },
+        { name: 'Maggam Embroidered Blouse', price: 5400, img: 'assets/showcase/piece-blouse.png', focus: [50, 30] },
+        { name: 'Pearl Choker Necklace', price: 8800, img: 'assets/showcase/piece-choker.png', focus: [50, 22] },
+        { name: 'Kemp Jhumka Pair', price: 4600, img: 'assets/showcase/piece-jhumka.png', focus: [43, 15] },
+        { name: 'Antique Gold Bangles', price: 3800, img: 'assets/showcase/piece-bangles.png', focus: [60, 45] },
+        { name: 'Temple Waist Ottiyanam', price: 9600, img: 'assets/showcase/piece-belt.png', focus: [50, 42] }
       ]
     },
     {
       id: 'look-3',
-      name: 'Rosewood Kalidar Anarkali',
-      img: 'assets/collections/anarkali-gowns.jpg',
+      name: 'Royal Plum Horse Zari',
+      img: 'assets/showcase/look-muse-3.png',
       pieces: [
-        { name: 'Kalidar Anarkali Ensemble', price: 14800, img: 'assets/collections/anarkali-gowns.jpg', focus: [50, 56] },
-        { name: 'Chanderi Scalloped Dupatta', price: 3200, img: 'assets/collections/floral-organza.jpeg', focus: [48, 35] },
-        { name: 'Polki Jadau Choker', price: 7900, img: 'assets/collections/salwar-suits.jpg', focus: [50, 20] },
-        { name: 'Pearl Chaand Earrings', price: 3600, img: 'assets/collections/kurtis-sets.jpg', focus: [40, 14] },
-        { name: 'Hammered Brass Kadas', price: 2400, img: 'assets/collections/coord-sets.jpg', focus: [60, 48] },
-        { name: 'Embroidered Potli Clutch', price: 2900, img: 'assets/collections/dress-materials.jpg', focus: [64, 58] }
+        { name: 'Plum Banarasi Zari Saree', price: 26800, img: 'assets/showcase/piece-saree.png', focus: [50, 56] },
+        { name: 'Champagne Zari Blouse', price: 4200, img: 'assets/showcase/piece-blouse.png', focus: [48, 35] },
+        { name: 'Polki Jadau Choker', price: 7900, img: 'assets/showcase/piece-choker.png', focus: [50, 20] },
+        { name: 'Pearl Jhumka Pair', price: 3600, img: 'assets/showcase/piece-jhumka.png', focus: [40, 14] },
+        { name: 'Temple Bangle Stack', price: 3400, img: 'assets/showcase/piece-bangles.png', focus: [60, 48] },
+        { name: 'Kemp Coin Ottiyanam', price: 8900, img: 'assets/showcase/piece-belt.png', focus: [50, 44] }
       ]
     },
     {
       id: 'look-4',
-      name: 'Narasaraopeta Langa Voni',
-      img: 'assets/collections/lehengas-voni.jpg',
+      name: 'Bridal Muhurtham Crimson',
+      img: 'assets/showcase/bridal-muse.jpg',
       pieces: [
-        { name: 'Pattu Half-Saree & Lehenga', price: 22400, img: 'assets/collections/lehengas-voni.jpg', focus: [50, 55] },
-        { name: 'Zari Puffed Sleeve Blouse', price: 3800, img: 'assets/collections/festive-silk.jpeg', focus: [50, 28] },
-        { name: 'Guttapusalu Pearl Necklace', price: 9200, img: 'assets/collections/bridal-crimson.jpeg', focus: [50, 21] },
-        { name: 'Peacock Stone Jhumkas', price: 4200, img: 'assets/collections/kanchipuram-silk.jpeg', focus: [42, 16] },
-        { name: 'Lacquer Gold Bangles', price: 2800, img: 'assets/collections/banarasi-heritage.jpeg', focus: [62, 48] },
-        { name: 'Antique Temple Oddiyanam', price: 8600, img: 'assets/collections/designer-couture.jpeg', focus: [50, 44] }
+        { name: 'Vermillion Korvai Silk', price: 38400, img: 'assets/showcase/piece-saree.png', focus: [50, 55] },
+        { name: 'Zari Puffed Sleeve Blouse', price: 3800, img: 'assets/showcase/piece-blouse.png', focus: [50, 28] },
+        { name: 'Temple Pearl Choker', price: 9200, img: 'assets/showcase/piece-choker.png', focus: [50, 21] },
+        { name: 'Peacock Stone Jhumkas', price: 4200, img: 'assets/showcase/piece-jhumka.png', focus: [42, 16] },
+        { name: 'Lacquer Gold Bangles', price: 2800, img: 'assets/showcase/piece-bangles.png', focus: [62, 48] },
+        { name: 'Antique Temple Oddiyanam', price: 8600, img: 'assets/showcase/piece-belt.png', focus: [50, 44] }
       ]
     },
     {
       id: 'look-5',
-      name: 'Banarasi Twilight Drape',
-      img: 'assets/collections/banarasi-heritage.jpeg',
+      name: 'Maalai Marigold Edit',
+      img: 'assets/showcase/card-marigold.jpg',
       pieces: [
-        { name: 'Kadwa Banarasi Silk', price: 28500, img: 'assets/collections/banarasi-heritage.jpeg', focus: [50, 58] },
-        { name: 'Brocade Boat-Neck Blouse', price: 4100, img: 'assets/collections/tussar-chanderi.jpeg', focus: [50, 27] },
-        { name: 'Meenakari Gold Choker', price: 8400, img: 'assets/collections/festive-silk.jpeg', focus: [50, 20] },
-        { name: 'Filigree Pearl Drops', price: 3700, img: 'assets/collections/floral-organza.jpeg', focus: [42, 15] },
-        { name: 'Katan Gold Kadas', price: 3900, img: 'assets/collections/designer-couture.jpeg', focus: [62, 46] },
-        { name: 'Resham Clutch Bag', price: 3100, img: 'assets/collections/salwar-suits.jpg', focus: [65, 62] }
+        { name: 'Marigold Handloom Drape', price: 18500, img: 'assets/showcase/piece-saree.png', focus: [50, 58] },
+        { name: 'Brocade Silk Blouse', price: 4100, img: 'assets/showcase/piece-blouse.png', focus: [50, 27] },
+        { name: 'Meenakari Gold Choker', price: 8400, img: 'assets/showcase/piece-choker.png', focus: [50, 20] },
+        { name: 'Filigree Pearl Drops', price: 3700, img: 'assets/showcase/piece-jhumka.png', focus: [42, 15] },
+        { name: 'Katan Gold Bangles', price: 3900, img: 'assets/showcase/piece-bangles.png', focus: [62, 46] },
+        { name: 'Lakshmi Coin Ottiyanam', price: 8100, img: 'assets/showcase/piece-belt.png', focus: [50, 45] }
       ]
     },
     {
       id: 'look-6',
-      name: 'Jaipur Kurti & Palazzo Edit',
-      img: 'assets/collections/kurtis-sets.jpg',
-      pieces: [
-        { name: 'Chanderi Block Kurti Set', price: 4600, img: 'assets/collections/kurtis-sets.jpg', focus: [50, 52] },
-        { name: 'Handwoven Silk Dupatta', price: 2200, img: 'assets/collections/dress-materials.jpg', focus: [48, 36] },
-        { name: 'Silver Oxidised Hasli', price: 2900, img: 'assets/collections/handloom-cotton.jpeg', focus: [50, 21] },
-        { name: 'Afghani Mirror Jhumkas', price: 1800, img: 'assets/collections/coord-sets.jpg', focus: [42, 16] },
-        { name: 'Engraved Silver Kadas', price: 1600, img: 'assets/collections/salwar-suits.jpg', focus: [62, 46] },
-        { name: 'Embroidered Mojaris', price: 2400, img: 'assets/collections/anarkali-gowns.jpg', focus: [50, 86] }
-      ]
-    },
-    {
-      id: 'look-7',
       name: 'Sandhanam Organza Cocktail',
-      img: 'assets/collections/floral-organza.jpeg',
+      img: 'assets/showcase/card-organza.jpg',
       pieces: [
-        { name: 'Handpainted Floral Organza', price: 15900, img: 'assets/collections/floral-organza.jpeg', focus: [50, 56] },
-        { name: 'Raw Silk Pearl Halter', price: 3600, img: 'assets/collections/coord-sets.jpg', focus: [50, 26] },
-        { name: 'Baroque Pearl Collar', price: 6200, img: 'assets/collections/tussar-chanderi.jpeg', focus: [50, 19] },
-        { name: 'Dewdrop Studs', price: 2600, img: 'assets/collections/kurtis-sets.jpg', focus: [43, 15] },
-        { name: 'Sleek Gold Cuffs', price: 2900, img: 'assets/collections/designer-couture.jpeg', focus: [60, 47] },
-        { name: 'Shimmer Zari Belt', price: 3200, img: 'assets/collections/festive-silk.jpeg', focus: [50, 44] }
-      ]
-    },
-    {
-      id: 'look-8',
-      name: 'Ivory Zardosi Co-ord Set',
-      img: 'assets/collections/coord-sets.jpg',
-      pieces: [
-        { name: 'Tailored Silk Co-ord Set', price: 7800, img: 'assets/collections/coord-sets.jpg', focus: [50, 54] },
-        { name: 'Structured Zari Cape', price: 3400, img: 'assets/collections/designer-couture.jpeg', focus: [50, 32] },
-        { name: 'Sculpted Brass Neckpiece', price: 4200, img: 'assets/collections/tussar-chanderi.jpeg', focus: [50, 20] },
-        { name: 'Minimalist Gold Hoops', price: 2100, img: 'assets/collections/salwar-suits.jpg', focus: [42, 16] },
-        { name: 'Twin Gold Bangle Pair', price: 2500, img: 'assets/collections/festive-silk.jpeg', focus: [62, 46] },
-        { name: 'Satin Box Clutch', price: 3300, img: 'assets/collections/bridal-crimson.jpeg', focus: [64, 58] }
+        { name: 'Sandhanam Ivory Organza', price: 15900, img: 'assets/showcase/piece-saree.png', focus: [50, 52] },
+        { name: 'Raw Silk Embroidered Blouse', price: 3600, img: 'assets/showcase/piece-blouse.png', focus: [48, 36] },
+        { name: 'Coral Pearl Collar', price: 6900, img: 'assets/showcase/piece-choker.png', focus: [50, 21] },
+        { name: 'Temple Jhumkas', price: 3200, img: 'assets/showcase/piece-jhumka.png', focus: [42, 16] },
+        { name: 'Sleek Bangles Set', price: 2600, img: 'assets/showcase/piece-bangles.png', focus: [62, 46] },
+        { name: 'Gilded Zari Belt', price: 7200, img: 'assets/showcase/piece-belt.png', focus: [50, 44] }
       ]
     }
   ];
 
   const MUSE_PANELS = [
-    { id: 'ms-1', name: 'Wine Georgette Flight', fabric: 'Pure Georgette Silk', price: 34800, img: 'assets/collections/designer-couture.jpeg' },
-    { id: 'ms-2', name: 'Kanchipuram Temple Crimson', fabric: 'Pure Korvai Silk', price: 38900, img: 'assets/collections/bridal-crimson.jpeg' },
-    { id: 'ms-3', name: 'Banarasi Twilight Kadwa', fabric: 'Katan Mulberry Silk', price: 31200, img: 'assets/collections/banarasi-heritage.jpeg' },
-    { id: 'ms-4', name: 'Saffron Marigold Weave', fabric: 'Festive Kanchipuram', price: 24900, img: 'assets/collections/festive-silk.jpeg' },
-    { id: 'ms-5', name: 'Rosewood Anarkali Muse', fabric: 'Pure Silk Chanderi', price: 14800, img: 'assets/collections/anarkali-gowns.jpg' },
-    { id: 'ms-6', name: 'Mayil Peacock Blue', fabric: 'Shot Silk Handloom', price: 27400, img: 'assets/collections/kanchipuram-silk.jpeg' },
-    { id: 'ms-7', name: 'Langa Voni Heirloom', fabric: 'Kanchipuram Bridal', price: 22400, img: 'assets/collections/lehengas-voni.jpg' },
-    { id: 'ms-8', name: 'Pastel Organza Bloom', fabric: 'Handpainted Organza', price: 15900, img: 'assets/collections/floral-organza.jpeg' },
-    { id: 'ms-9', name: 'Tussar Temple Checks', fabric: 'Artisan Handloom', price: 18500, img: 'assets/collections/tussar-chanderi.jpeg' },
-    { id: 'ms-10', name: 'Royal Co-ord Silhouette', fabric: 'Boutique Crepe Silk', price: 7800, img: 'assets/collections/coord-sets.jpg' }
+    { id: 'ms-1', name: 'Wine Georgette Flight', fabric: 'Pure Georgette Silk', price: 34800, img: 'assets/showcase/muse-panel-2.jpg' },
+    { id: 'ms-2', name: 'Swarna Bridal Muhurtham', fabric: 'Pure Korvai Silk', price: 38900, img: 'assets/showcase/muse-panel-1.jpg' },
+    { id: 'ms-3', name: 'Crimson Dusk Kanjivaram', fabric: 'Katan Mulberry Silk', price: 31200, img: 'assets/showcase/muse-panel-3.jpg' },
+    { id: 'ms-4', name: 'Saffron Marigold Weave', fabric: 'Festive Kanchipuram', price: 24900, img: 'assets/showcase/card-marigold.jpg' },
+    { id: 'ms-5', name: 'Arakku Temple Silk', fabric: 'Pure Silk Brocade', price: 28400, img: 'assets/showcase/card-arakku.jpg' },
+    { id: 'ms-6', name: 'Turquoise Peacock Tide', fabric: 'Shot Silk Handloom', price: 27400, img: 'assets/showcase/look-muse-1.png' },
+    { id: 'ms-7', name: 'Bridal Kumkum Edit', fabric: 'Kanchipuram Bridal', price: 36400, img: 'assets/showcase/bridal-muse.jpg' },
+    { id: 'ms-8', name: 'Sandhanam Organza Bloom', fabric: 'Handwoven Organza', price: 15900, img: 'assets/showcase/card-organza.jpg' },
+    { id: 'ms-9', name: 'Rani Pink Celebrations', fabric: 'Artisan Handloom', price: 22500, img: 'assets/showcase/look-muse-2.png' },
+    { id: 'ms-10', name: 'Magenta Shot Heirloom', fabric: 'Pure Shot Silk', price: 29800, img: 'assets/showcase/hero-model.jpg' }
   ];
 
   const RACK_ITEMS = [
-    { id: 'rk-1', type: 'Silk Sarees', name: 'Koorai Madras Checks Silk', price: 16900, img: 'assets/collections/tussar-chanderi.jpeg', backImg: 'assets/kanchipuram-loom.jpg', color: '#8f3926', border: '#d9b055', sizes: ['Free Size (6.3m + Blouse)'] },
-    { id: 'rk-2', type: 'Silk Sarees', name: 'Royal Blue Korvai Kanchipuram', price: 28400, img: 'assets/collections/kanchipuram-silk.jpeg', backImg: 'assets/golden-silk-saree-clean.jpg', color: '#14338f', border: '#e3b859', sizes: ['Free Size (6.3m + Blouse)'] },
-    { id: 'rk-3', type: 'Silk Sarees', name: 'Ivory Butta Katan Silk', price: 21500, img: 'assets/collections/floral-organza.jpeg', backImg: 'assets/handloom-weaving.jpg', color: '#e9decb', border: '#b8862f', sizes: ['Free Size (6.3m + Blouse)'] },
-    { id: 'rk-4', type: 'Women\'s Dresses', name: 'Kalidar Festive Anarkali', price: 12900, img: 'assets/collections/anarkali-gowns.jpg', backImg: 'assets/collections/salwar-suits.jpg', color: '#9e1945', border: '#ecc46a', sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'] },
-    { id: 'rk-5', type: 'Lehengas & Voni', name: 'Guntur Zari Langa Voni', price: 22400, img: 'assets/collections/lehengas-voni.jpg', backImg: 'assets/collections/bridal-crimson.jpeg', color: '#a8134f', border: '#eab959', sizes: ['S', 'M', 'L', 'XL'] },
-    { id: 'rk-6', type: 'Kurtis & Sets', name: 'Jaipur Chanderi Kurti Set', price: 4200, img: 'assets/collections/kurtis-sets.jpg', backImg: 'assets/collections/dress-materials.jpg', color: '#2b6a58', border: '#d4ab58', sizes: ['S', 'M', 'L', 'XL', 'XXL'] },
-    { id: 'rk-7', type: 'Silk Sarees', name: 'Gold Tissue Bridal Kanjivaram', price: 36900, img: 'assets/golden-silk-saree.jpg', backImg: 'assets/collections/festive-silk.jpeg', color: '#b78926', border: '#f4d57c', sizes: ['Free Size (6.3m + Blouse)'] },
-    { id: 'rk-8', type: 'Women\'s Dresses', name: 'Pista Salwar Suit & Dupatta', price: 6800, img: 'assets/collections/salwar-suits.jpg', backImg: 'assets/collections/dress-materials.jpg', color: '#456f49', border: '#dfc06b', sizes: ['S', 'M', 'L', 'XL'] },
-    { id: 'rk-9', type: 'Blouses', name: 'Maggam Temple Bridal Blouse', price: 4900, img: 'assets/collections/designer-couture.jpeg', backImg: 'assets/collections/bridal-crimson.jpeg', color: '#8e1b2c', border: '#e5bc63', sizes: ['34', '36', '38', '40', '42'] },
-    { id: 'rk-10', type: 'Kurtis & Sets', name: 'Handloom Co-ord Tunic', price: 5400, img: 'assets/collections/coord-sets.jpg', backImg: 'assets/collections/kurtis-sets.jpg', color: '#7a2540', border: '#dfb35c', sizes: ['XS', 'S', 'M', 'L', 'XL'] }
+    { id: 'rk-1', type: 'Silk Sarees', name: 'Koorai Madras Checks Silk', price: 16900, img: 'assets/showcase/rack-close.png', backImg: 'assets/showcase/rack-4.png', sizes: ['Free Size (6.3m + Blouse)'] },
+    { id: 'rk-2', type: 'Silk Sarees', name: 'Rani Gold Checkered Kanchipuram', price: 22400, img: 'assets/showcase/rack-1.png', backImg: 'assets/showcase/rack-close.png', sizes: ['Free Size (6.3m + Blouse)'] },
+    { id: 'rk-3', type: 'Silk Sarees', name: 'Royal Cobalt Korvai Temple Silk', price: 28400, img: 'assets/showcase/rack-2.png', backImg: 'assets/showcase/loom-finished.png', sizes: ['Free Size (6.3m + Blouse)'] },
+    { id: 'rk-4', type: 'Women\'s Dresses', name: 'Ivory Butta Boutique Ensemble', price: 14900, img: 'assets/showcase/rack-3.png', backImg: 'assets/showcase/card-organza.jpg', sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'] },
+    { id: 'rk-5', type: 'Silk Sarees', name: 'Rust & Indigo Checks Patola', price: 19400, img: 'assets/showcase/rack-4.png', backImg: 'assets/showcase/rack-close.png', sizes: ['Free Size (6.3m + Blouse)'] },
+    { id: 'rk-6', type: 'Lehengas & Voni', name: 'Magenta Temple Zari Drape', price: 24200, img: 'assets/showcase/rack-5.png', backImg: 'assets/showcase/look-muse-2.png', sizes: ['S', 'M', 'L', 'XL'] },
+    { id: 'rk-7', type: 'Silk Sarees', name: 'Antique Swarna Brocade Tissue', price: 36900, img: 'assets/showcase/rack-6.png', backImg: 'assets/showcase/loom-finished.png', sizes: ['Free Size (6.3m + Blouse)'] },
+    { id: 'rk-8', type: 'Blouses', name: 'Coral Rose Embroidered Blouse', price: 3900, img: 'assets/showcase/piece-blouse.png', backImg: 'assets/showcase/piece-saree.png', sizes: ['34', '36', '38', '40', '42'] },
+    { id: 'rk-9', type: 'Kurtis & Sets', name: 'Festive Silk Kurti & Dupatta', price: 6800, img: 'assets/showcase/rack-3.png', backImg: 'assets/showcase/card-marigold.jpg', sizes: ['S', 'M', 'L', 'XL'] }
   ];
 
   const REELS_DATA = [
-    { id: 'rl-1', tag: 'GEORGETTE SILK', title: 'Galli Sindoor', loc: 'Narasaraopeta Lanes', duration: '0:38', price: 21500, img: 'assets/collections/bridal-crimson.jpeg', video: 'gemini_generated_video_e8550a2b.mp4' },
-    { id: 'rl-2', tag: 'TISSUE KANJIVARAM', title: 'Ponni Gold Drape', loc: 'Kanchipuram Loom', duration: '0:16', price: 32900, img: 'assets/collections/festive-silk.jpeg', video: 'gemini_generated_video_e8550a2b.mp4' },
-    { id: 'rl-3', tag: 'BOUTIQUE COUTURE', title: 'Marigold Mornings', loc: 'Showroom Edit', duration: '0:31', price: 14800, img: 'assets/collections/anarkali-gowns.jpg', video: 'gemini_generated_video_e8550a2b.mp4' },
-    { id: 'rl-4', tag: 'BANARASI KATAN', title: 'Kaali Zari Grace', loc: 'Varanasi Brocade', duration: '0:17', price: 28400, img: 'assets/collections/banarasi-heritage.jpeg', video: 'gemini_generated_video_e8550a2b.mp4' },
-    { id: 'rl-5', tag: 'LANGA VONI', title: 'Pachai Pattu Bride', loc: 'Muhurtham Edit', duration: '0:15', price: 24600, img: 'assets/collections/lehengas-voni.jpg', video: 'gemini_generated_video_e8550a2b.mp4' }
+    { id: 'rl-1', tag: 'GEORGETTE SILK', title: 'Galli Sindoor', loc: 'Narasaraopeta Lanes', duration: '0:38', price: 21500, img: 'assets/showcase/reel-1.jpg', video: 'gemini_generated_video_e8550a2b.mp4' },
+    { id: 'rl-2', tag: 'TISSUE KANJIVARAM', title: 'Ponni Gold Drape', loc: 'Kanchipuram Loom', duration: '0:16', price: 32900, img: 'assets/showcase/reel-2.jpg', video: 'gemini_generated_video_e8550a2b.mp4' },
+    { id: 'rl-3', tag: 'BOUTIQUE COUTURE', title: 'Marigold Mornings', loc: 'Showroom Edit', duration: '0:31', price: 14800, img: 'assets/showcase/reel-3.jpg', video: 'gemini_generated_video_e8550a2b.mp4' },
+    { id: 'rl-4', tag: 'BANARASI KATAN', title: 'Kaali Zari Grace', loc: 'Varanasi Brocade', duration: '0:17', price: 28400, img: 'assets/showcase/reel-4.jpg', video: 'gemini_generated_video_e8550a2b.mp4' },
+    { id: 'rl-5', tag: 'LANGA VONI', title: 'Pachai Pattu Bride', loc: 'Muhurtham Edit', duration: '0:15', price: 24600, img: 'assets/showcase/reel-5.jpg', video: 'gemini_generated_video_e8550a2b.mp4' }
   ];
 
   const BRIDAL_LAMPS = [
-    { id: 'br-1', name: 'Arakku Nischayam Silk', spec: 'Kanchipuram • Temple border', price: 38700, img: 'assets/collections/bridal-crimson.jpeg' },
-    { id: 'br-2', name: 'Sindooram Zari Katan', spec: 'Banarasi • Meenakari Gold', price: 42500, img: 'assets/collections/banarasi-heritage.jpeg' },
-    { id: 'br-3', name: 'Kumkum Pattu Langa Voni', spec: 'Half-Saree • Pure Silver Zari', price: 29400, img: 'assets/collections/lehengas-voni.jpg' },
-    { id: 'br-4', name: 'Swarna Muhurtham Tissue', spec: 'Gold Tissue • 3-Ply Zari', price: 44200, img: 'assets/collections/festive-silk.jpeg' },
-    { id: 'br-5', name: 'Mayil Peacock Reception', spec: 'Kanchipuram • Korvai Silk', price: 35800, img: 'assets/collections/kanchipuram-silk.jpeg' },
-    { id: 'br-6', name: 'Chanderi Bridal Anarkali', spec: 'Sangeet • Hand Gota-Patti', price: 26900, img: 'assets/collections/anarkali-gowns.jpg' },
-    { id: 'br-7', name: 'Maharani Designer Couture', spec: 'Atelier Edition • Hand Zardosi', price: 49900, img: 'assets/collections/designer-couture.jpeg' }
+    { id: 'br-1', name: 'Arakku Nischayam Silk', spec: 'Kanchipuram • Temple border', price: 38700, img: 'assets/showcase/bridal-muse.jpg' },
+    { id: 'br-2', name: 'Sindooram Zari Katan', spec: 'Banarasi • Meenakari Gold', price: 42500, img: 'assets/showcase/card-arakku.jpg' },
+    { id: 'br-3', name: 'Kumkum Pattu Langa Voni', spec: 'Half-Saree • Pure Silver Zari', price: 29400, img: 'assets/showcase/look-muse-2.png' },
+    { id: 'br-4', name: 'Swarna Muhurtham Tissue', spec: 'Gold Tissue • 3-Ply Zari', price: 44200, img: 'assets/showcase/card-marigold.jpg' },
+    { id: 'br-5', name: 'Mayil Peacock Reception', spec: 'Kanchipuram • Korvai Silk', price: 35800, img: 'assets/showcase/look-muse-1.png' },
+    { id: 'br-6', name: 'Neelambari Bridal Edit', spec: 'Varanasi • Hand Zari', price: 33900, img: 'assets/showcase/look-muse-3.png' },
+    { id: 'br-7', name: 'Sandhanam Cocktail Saree', spec: 'Atelier Edition • Hand Woven', price: 29900, img: 'assets/showcase/card-organza.jpg' }
   ];
 
   const LOOM_SILKS = [
@@ -644,7 +617,7 @@
         fabric: p.fabric || 'Pure Silk',
         color: p.color || 'Royal Crimson',
         price: Number(p.price) || 0,
-        img: p.img || 'assets/collections/kanchipuram-silk.jpeg',
+        img: p.img || 'assets/showcase/card-arakku.jpg',
         bg: '#8e1b2c',
         isDress: (p.product_type === 'DRESS') || /kurti|anarkali|lehenga|salwar|dress material|co-ord/i.test(p.category || '')
       }));
@@ -654,16 +627,14 @@
     // Curated showcase lookbook cards (never written into CLEAN_SEED, pure visual showcase items)
     const palette = ['#7b34a8', '#0d8a86', '#d8a61e', '#1a68b8', '#9c1c36', '#1e7145', '#b1441b', '#5d2b73'];
     const showcaseCards = [
-      { id: 'sc-1', name: 'Sandhanam Organza Silk', category: 'Organza', color: 'Ivory Cream', price: 15900, img: 'assets/collections/floral-organza.jpeg', bg: palette[0] },
-      { id: 'sc-2', name: 'Maalai Marigold Silk', category: 'Silk', color: 'Marigold Gold', price: 18900, img: 'assets/collections/festive-silk.jpeg', bg: palette[1] },
-      { id: 'sc-3', name: 'Arakku Temple Kanchipuram', category: 'Kanchipuram', color: 'Crimson Maroon', price: 28400, img: 'assets/collections/bridal-crimson.jpeg', bg: palette[2] },
-      { id: 'sc-4', name: 'Kaavi Royal Kanjivaram', category: 'Kanchipuram', color: 'Peacock Blue', price: 34200, img: 'assets/collections/kanchipuram-silk.jpeg', bg: palette[3] },
-      { id: 'sc-5', name: 'Rosewood Kalidar Anarkali', category: 'Anarkalis & Gowns', color: 'Rose Crimson', price: 14800, img: 'assets/collections/anarkali-gowns.jpg', bg: palette[4], isDress: true, sizes: ['S', 'M', 'L', 'XL'] },
-      { id: 'sc-6', name: 'Narasaraopeta Langa Voni', category: 'Lehengas & Langa Voni', color: 'Magenta Gold', price: 22400, img: 'assets/collections/lehengas-voni.jpg', bg: palette[5], isDress: true, sizes: ['S', 'M', 'L', 'XL'] },
-      { id: 'sc-7', name: 'Varanasi Kadwa Banarasi', category: 'Banarasi', color: 'Plum Purple', price: 29500, img: 'assets/collections/banarasi-heritage.jpeg', bg: palette[6] },
-      { id: 'sc-8', name: 'Jaipur Block Kurti Set', category: 'Kurtis & Sets', color: 'Emerald Mint', price: 4600, img: 'assets/collections/kurtis-sets.jpg', bg: palette[7], isDress: true, sizes: ['XS', 'S', 'M', 'L', 'XL'] },
-      { id: 'sc-9', name: 'Pista Salwar Suit Set', category: 'Salwar Suits', color: 'Emerald Mint', price: 6800, img: 'assets/collections/salwar-suits.jpg', bg: palette[1], isDress: true, sizes: ['S', 'M', 'L', 'XL'] },
-      { id: 'sc-10', name: 'Ivory Zardosi Co-ord Set', category: 'Co-ord Sets', color: 'Ivory Cream', price: 7800, img: 'assets/collections/coord-sets.jpg', bg: palette[0], isDress: true, sizes: ['XS', 'S', 'M', 'L'] }
+      { id: 'sc-1', name: 'Sandhanam Organza Silk', category: 'Organza', color: 'Ivory Cream', price: 15900, img: 'assets/showcase/card-organza.jpg', bg: palette[0] },
+      { id: 'sc-2', name: 'Maalai Marigold Linen', category: 'Silk', color: 'Marigold Gold', price: 18900, img: 'assets/showcase/card-marigold.jpg', bg: palette[1] },
+      { id: 'sc-3', name: 'Arakku Temple Silk', category: 'Kanchipuram', color: 'Crimson Maroon', price: 28400, img: 'assets/showcase/card-arakku.jpg', bg: palette[2] },
+      { id: 'sc-4', name: 'Kaavi Royal Kanjivaram', category: 'Kanchipuram', color: 'Peacock Blue', price: 34200, img: 'assets/showcase/look-muse-1.png', bg: palette[3] },
+      { id: 'sc-5', name: 'Rani Peacock Anarkali Edit', category: 'Anarkalis & Gowns', color: 'Rose Crimson', price: 14800, img: 'assets/showcase/look-muse-2.png', bg: palette[4], isDress: true, sizes: ['S', 'M', 'L', 'XL'] },
+      { id: 'sc-6', name: 'Neelambari Bridal Langa Voni', category: 'Lehengas & Langa Voni', color: 'Magenta Gold', price: 22400, img: 'assets/showcase/look-muse-3.png', bg: palette[5], isDress: true, sizes: ['S', 'M', 'L', 'XL'] },
+      { id: 'sc-7', name: 'Varanasi Bridal Heirloom', category: 'Banarasi', color: 'Plum Purple', price: 29500, img: 'assets/showcase/bridal-muse.jpg', bg: palette[6] },
+      { id: 'sc-8', name: 'Festive Radiance Silk Set', category: 'Kurtis & Sets', color: 'Emerald Mint', price: 4600, img: 'assets/showcase/mood-festive.jpg', bg: palette[7], isDress: true, sizes: ['XS', 'S', 'M', 'L', 'XL'] }
     ];
 
     return [...dbCards, ...showcaseCards];
@@ -1392,64 +1363,34 @@
 
     items.forEach((item, idx) => {
       const hookX = count === 1 ? w / 2 : padX + idx * stepX;
-      // Spring sway response when pointer moves near hanger
       const dist = state.rackHoverX >= 0 ? (hookX - state.rackHoverX) : 9999;
       const influence = Math.abs(dist) < 150 ? Math.sin(dist * 0.03) * 0.24 : 0;
       const sway = Math.sin(state.tick * 1.4 + idx * 0.7) * 0.025 + influence;
 
       item._hitX = hookX;
       ctx.save();
-      ctx.translate(hookX, railY + 4);
+      ctx.translate(hookX, railY + 2);
       ctx.rotate(sway);
 
-      // Hook & wooden hanger
-      ctx.strokeStyle = '#6c665f';
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.arc(0, 4, 8, Math.PI, 0);
-      ctx.stroke();
-
-      ctx.strokeStyle = '#7b4c24';
-      ctx.lineWidth = 6;
-      ctx.beginPath();
-      ctx.moveTo(-48, 34);
-      ctx.lineTo(0, 14);
-      ctx.lineTo(48, 34);
-      ctx.stroke();
-
-      // Draped folded cloth sheet
-      const gw = 98;
-      const gh = Math.min(290, h - 105);
-      const grad = ctx.createLinearGradient(-gw / 2, 34, gw / 2, 34);
-      grad.addColorStop(0, item.color);
-      grad.addColorStop(0.5, item.color);
-      grad.addColorStop(1, '#18100d');
-      ctx.fillStyle = grad;
-      ctx.shadowColor = 'rgba(0,0,0,0.22)';
-      ctx.shadowBlur = 16;
-      ctx.shadowOffsetY = 12;
-      ctx.fillRect(-gw / 2, 34, gw, gh);
-      ctx.shadowBlur = 0;
-
-      // Woven fabric image preview clipped cleanly onto cloth
+      // Draw actual transparent cutout of garment hanging on wooden hanger
       if (!item._imgObj && typeof Image !== 'undefined') {
         item._imgObj = new Image();
         item._imgObj.src = item.img;
       }
+      const gh = Math.min(340, h - 55);
+      const gw = item._imgObj && item._imgObj.naturalWidth
+        ? Math.min(185, gh * (item._imgObj.naturalWidth / Math.max(1, item._imgObj.naturalHeight)))
+        : 120;
       if (item._imgObj && item._imgObj.complete && item._imgObj.naturalWidth > 0) {
-        ctx.save();
-        ctx.globalAlpha = 0.85;
-        ctx.drawImage(item._imgObj, -gw / 2, 34, gw, gh);
-        ctx.restore();
+        ctx.shadowColor = 'rgba(0,0,0,0.22)';
+        ctx.shadowBlur = 18;
+        ctx.shadowOffsetY = 12;
+        ctx.drawImage(item._imgObj, -gw / 2, 0, gw, gh);
+        ctx.shadowBlur = 0;
+      } else {
+        ctx.fillStyle = '#8e1b2c';
+        ctx.fillRect(-45, 22, 90, gh - 40);
       }
-
-      // Vertical pleats & bottom gold border
-      ctx.fillStyle = 'rgba(0,0,0,0.16)';
-      for (let px = -gw / 2 + 16; px < gw / 2; px += 22) {
-        ctx.fillRect(px, 34, 4, gh);
-      }
-      ctx.fillStyle = item.border;
-      ctx.fillRect(-gw / 2, 34 + gh - 26, gw, 26);
 
       ctx.restore();
     });
@@ -1996,7 +1937,7 @@
       id: `loom-${b.id}-${bd.id}-${pl.id}`,
       name: `Custom Loom Saree (${b.name} + ${bd.name} + ${pl.name})`,
       price,
-      img: 'assets/kanchipuram-loom.jpg',
+      img: 'assets/showcase/loom-finished.png',
       category: 'Bespoke Loom'
     });
   }

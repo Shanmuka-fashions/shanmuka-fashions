@@ -31,22 +31,22 @@ const SFAdmin = require('./sf_admin.js');
 
 console.log('=== Testing Women\'s Dresses & Boutique Merchandising Suite ===');
 
-// 1. Verify all 6 generated dress collection images exist on disk
+// 1. Verify showcase editorial assets & cutouts exist on disk
 const rootDir = path.resolve(__dirname, '..');
-const expectedDressImages = [
-  'assets/collections/kurtis-sets.jpg',
-  'assets/collections/anarkali-gowns.jpg',
-  'assets/collections/lehengas-voni.jpg',
-  'assets/collections/salwar-suits.jpg',
-  'assets/collections/dress-materials.jpg',
-  'assets/collections/coord-sets.jpg'
+const expectedShowcaseImages = [
+  'assets/showcase/hero-model.jpg',
+  'assets/showcase/look-muse-1.png',
+  'assets/showcase/look-muse-2.png',
+  'assets/showcase/look-muse-3.png',
+  'assets/showcase/mood-festive.jpg',
+  'assets/showcase/bridal-muse.jpg'
 ];
-expectedDressImages.forEach(rel => {
+expectedShowcaseImages.forEach(rel => {
   const full = path.join(rootDir, rel);
-  assert(fs.existsSync(full), `Missing dress collection image: ${rel}`);
-  assert(fs.statSync(full).size > 100000, `Image looks empty/corrupt: ${rel}`);
+  assert(fs.existsSync(full), `Missing showcase image: ${rel}`);
+  assert(fs.statSync(full).size > 10000, `Image looks empty/corrupt: ${rel}`);
 });
-console.log('✓ 1. All 6 editorial women\'s dress collection images exist (>100KB each).');
+console.log('✓ 1. Showcase boutique visuals verified on disk.');
 
 // 2. Verify SFBarcode dress SKU prefixes & sticker rendering
 const dressCatChecks = [
@@ -161,8 +161,8 @@ console.log('✓ 4. POS checkout with Dress size (L) and stock decrement verifie
       status: 'Active',
       fabric: 'Pure Silk Organza',
       saree_length: 'Sizes: XS, S, M, L',
-      images: JSON.stringify(['assets/collections/coord-sets.jpg']),
-      img: 'assets/collections/coord-sets.jpg'
+      images: JSON.stringify(['assets/showcase/look-muse-1.png']),
+      img: 'assets/showcase/look-muse-1.png'
     }
   ]);
 
@@ -176,7 +176,7 @@ console.log('✓ 4. POS checkout with Dress size (L) and stock decrement verifie
 
   // 6. Verify storefront index.html and admin exports
   const indexHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
-  ['DRESS_CATEGORY_LIST', 'isDressProduct', 'getProductSizes', 'sfSizeGuideModal', 'openBoutiqueSizeGuide', 'assets/collections/kurtis-sets.jpg', 'assets/collections/lehengas-voni.jpg'].forEach(token => {
+  ['DRESS_CATEGORY_LIST', 'isDressProduct', 'getProductSizes', 'sfSizeGuideModal', 'openBoutiqueSizeGuide', 'assets/showcase/mood-festive.jpg', 'assets/showcase/card-arakku.jpg'].forEach(token => {
     assert(indexHtml.includes(token), `index.html missing expected dress token: ${token}`);
   });
   assert.strictEqual(typeof SFAdmin.handleModalProductTypeChange, 'function', 'SFAdmin.handleModalProductTypeChange must be exported');

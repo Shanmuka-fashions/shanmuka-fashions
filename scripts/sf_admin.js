@@ -924,7 +924,7 @@
       return `
         <div class="pos-item-card ${isOut ? 'out-of-stock' : ''}" onclick="SFAdmin.handlePOSCardClick(${p.id})">
           <div style="position: relative;">
-            <img src="${p.img || (p.images && p.images[0]) || 'assets/kanchipuram-loom.jpg'}" alt="${p.name}" class="pos-item-img" loading="lazy">
+            <img src="${p.img || (p.images && p.images[0]) || 'assets/showcase/bridal-muse.jpg'}" alt="${p.name}" class="pos-item-img" loading="lazy">
             <span class="pos-item-stock-tag ${stockBadgeClass}" style="position: absolute; top: 6px; right: 6px; padding: 2px 6px; font-size: 10px; font-weight: 700; border-radius: 3px; z-index: 2;">
               ${stockText}
             </span>
@@ -1079,7 +1079,7 @@
 
           <div class="pos-check-grid" style="display: grid; grid-template-columns: 190px 1fr; gap: 18px; padding: 16px 0;">
             <div class="pos-check-media">
-              <img src="${p.img || (p.images && p.images[0]) || 'assets/kanchipuram-loom.jpg'}" alt="${p.name}" style="width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 4px; border: 1px solid #E5D7C5;">
+              <img src="${p.img || (p.images && p.images[0]) || 'assets/showcase/bridal-muse.jpg'}" alt="${p.name}" style="width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 4px; border: 1px solid #E5D7C5;">
               <div style="margin-top: 10px; text-align: center;">
                 <span class="pos-item-stock ${stockBadgeClass}" style="display: inline-block; padding: 5px 12px; font-size: 12px; font-weight: 700; border-radius: 4px;">
                   ${stockText}
@@ -1754,7 +1754,7 @@
       return `
         <div class="sf-image-preview-card ${isCover ? 'is-cover' : ''}" data-idx="${idx}">
           <div class="sf-image-thumb-wrap">
-            <img src="${url}" alt="Saree Image ${idx + 1}" onerror="this.src='assets/kanchipuram-loom.jpg'">
+            <img src="${url}" alt="Saree Image ${idx + 1}" onerror="this.src='assets/showcase/bridal-muse.jpg'">
             ${isCover ? '<span class="sf-image-cover-badge">★ Cover</span>' : ''}
           </div>
           <div class="sf-image-card-actions">
@@ -1888,7 +1888,7 @@
     return new Promise((resolve) => {
       const reader = new FileReader();
       reader.onload = (e) => resolve(e.target.result);
-      reader.onerror = () => resolve('assets/kanchipuram-loom.jpg');
+      reader.onerror = () => resolve('assets/showcase/bridal-muse.jpg');
       reader.readAsDataURL(file);
     });
   }
@@ -2169,17 +2169,17 @@
     const resolvedSizes = isDress ? (checkedSizes.length > 0 ? checkedSizes : defaultDressSizes) : [];
 
     const fallbackDressImg = {
-      'Kurtis & Sets': 'assets/collections/kurtis-sets.jpg',
-      'Anarkalis & Gowns': 'assets/collections/anarkali-gowns.jpg',
-      'Lehengas & Langa Voni': 'assets/collections/lehengas-voni.jpg',
-      'Salwar Suits': 'assets/collections/salwar-suits.jpg',
-      'Dress Materials': 'assets/collections/dress-materials.jpg',
-      'Co-ord Sets': 'assets/collections/coord-sets.jpg'
-    }[category] || 'assets/collections/kurtis-sets.jpg';
+      'Kurtis & Sets': 'assets/showcase/mood-festive.jpg',
+      'Anarkalis & Gowns': 'assets/showcase/look-muse-2.png',
+      'Lehengas & Langa Voni': 'assets/showcase/look-muse-3.png',
+      'Salwar Suits': 'assets/showcase/card-marigold.jpg',
+      'Dress Materials': 'assets/showcase/card-organza.jpg',
+      'Co-ord Sets': 'assets/showcase/look-muse-1.png'
+    }[category] || 'assets/showcase/mood-festive.jpg';
 
     const primaryImg = modalProductImages.length > 0
       ? modalProductImages[0]
-      : (isDress ? fallbackDressImg : 'assets/kanchipuram-loom.jpg');
+      : (isDress ? fallbackDressImg : 'assets/showcase/bridal-muse.jpg');
     const allImages = modalProductImages.length > 0 ? modalProductImages : [primaryImg];
 
     const data = {
@@ -3521,7 +3521,7 @@
                           ${(o.items || []).map(it => `
                             <div style="display: flex; align-items: center; justify-content: space-between; font-size: 13px;">
                               <div style="display: flex; align-items: center; gap: 10px;">
-                                <img src="${it.img || it.image || 'assets/kanchipuram-loom.jpg'}" style="width: 36px; height: 36px; object-fit: cover; border-radius: 4px; border: 1px solid #D8C3A5;">
+                                <img src="${it.img || it.image || 'assets/showcase/bridal-muse.jpg'}" style="width: 36px; height: 36px; object-fit: cover; border-radius: 4px; border: 1px solid #D8C3A5;">
                                 <div>
                                   <b>${it.name || it.product_name || 'Handloom Silk Saree'}</b>
                                   <span style="font-size: 11px; color: #7A695E; margin-left: 6px;">[${it.sku || 'SKU'}] &times; ${it.qty || 1}</span>

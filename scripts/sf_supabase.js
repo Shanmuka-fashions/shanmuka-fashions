@@ -437,7 +437,7 @@
           badge: prodData.badge || 'New Arrival',
           status: (prodData.status || 'published').toLowerCase(),
           is_featured: !!prodData.is_featured,
-          img: prodData.img || (prodData.images && prodData.images[0]) || 'assets/kanchipuram-loom.jpg',
+          img: prodData.img || (prodData.images && prodData.images[0]) || 'assets/showcase/bridal-muse.jpg',
           images: Array.isArray(prodData.images) ? prodData.images : [prodData.img],
           video: prodData.video || '',
           description: prodData.desc || prodData.description || '',

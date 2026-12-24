@@ -732,6 +732,8 @@ body:not(.sf-is-home) #appRoot {
   object-fit: contain;
   object-position: bottom center;
   filter: drop-shadow(0 24px 44px rgba(0, 0, 0, 0.45));
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
   transition: opacity 0.35s ease, transform 0.55s var(--sf-ease-cloth);
 }
 

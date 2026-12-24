@@ -487,13 +487,13 @@
             : (prodType === 'DRESS' ? (category === 'Dress Materials' ? ['Free Size (Unstitched)'] : ['S', 'M', 'L', 'XL']) : []));
 
         const defaultImg = prodType === 'DRESS'
-          ? (category.toLowerCase().includes('kurti') ? 'assets/collections/kurtis-sets.jpg'
-            : category.toLowerCase().includes('anarkali') ? 'assets/collections/anarkali-gowns.jpg'
-            : category.toLowerCase().includes('lehenga') ? 'assets/collections/lehengas-voni.jpg'
-            : category.toLowerCase().includes('salwar') ? 'assets/collections/salwar-suits.jpg'
-            : category.toLowerCase().includes('material') ? 'assets/collections/dress-materials.jpg'
-            : 'assets/collections/coord-sets.jpg')
-          : 'assets/kanchipuram-loom.jpg';
+          ? (category.toLowerCase().includes('kurti') ? 'assets/showcase/mood-festive.jpg'
+            : category.toLowerCase().includes('anarkali') ? 'assets/showcase/look-muse-2.png'
+            : category.toLowerCase().includes('lehenga') ? 'assets/showcase/look-muse-3.png'
+            : category.toLowerCase().includes('salwar') ? 'assets/showcase/card-marigold.jpg'
+            : category.toLowerCase().includes('material') ? 'assets/showcase/card-organza.jpg'
+            : 'assets/showcase/look-muse-1.png')
+          : 'assets/showcase/bridal-muse.jpg';
 
         const newProd = {
           id: newId,

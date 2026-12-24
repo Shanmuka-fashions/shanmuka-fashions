@@ -183,7 +183,7 @@ async function runTests() {
     price: 18500,
     old: 22000,
     stock_qty: 5,
-    img: 'assets/kanchipuram-loom.jpg'
+    img: 'assets/showcase/bridal-muse.jpg'
   });
 
   // Create an active order

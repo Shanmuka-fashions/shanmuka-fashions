@@ -45,7 +45,7 @@
       container.innerHTML = `
         <div class="sf-auth-split-wrapper">
           <!-- Left Editorial Visual Pane -->
-          <div class="sf-auth-visual-pane" style="background-image: url('assets/hero-model.jpg');">
+          <div class="sf-auth-visual-pane" style="background-image: url('assets/showcase/hero-model.jpg');">
             <div class="sf-auth-visual-overlay"></div>
             <div class="sf-auth-visual-content">
               <span class="sf-auth-visual-badge">✨ Heritage Atelier Patron</span>
@@ -163,7 +163,7 @@
       container.innerHTML = `
         <div class="sf-auth-split-wrapper">
           <!-- Left Editorial Visual Pane -->
-          <div class="sf-auth-visual-pane" style="background-image: url('assets/golden-silk-saree-clean.jpg');">
+          <div class="sf-auth-visual-pane" style="background-image: url('assets/showcase/bridal-muse.jpg');">
             <div class="sf-auth-visual-overlay"></div>
             <div class="sf-auth-visual-content">
               <span class="sf-auth-visual-badge">✨ Bespoke Saree Salon</span>
@@ -445,7 +445,7 @@
 
       container.innerHTML = `
         <div class="sf-auth-split-wrapper">
-          <div class="sf-auth-visual-pane" style="background-image: url('assets/hero-model.jpg');">
+          <div class="sf-auth-visual-pane" style="background-image: url('assets/showcase/hero-model.jpg');">
             <div class="sf-auth-visual-overlay"></div>
             <div class="sf-auth-visual-content">
               <span class="sf-auth-visual-badge">Security &amp; Privacy</span>
@@ -609,7 +609,7 @@
       container.innerHTML = `
         <div class="sf-auth-split-wrapper" style="background: #F5EBDD;">
           <!-- Left Visual Pane -->
-          <div class="sf-auth-visual-pane" style="background-image: url('assets/kanchipuram-loom.jpg');">
+          <div class="sf-auth-visual-pane" style="background-image: url('assets/showcase/loom-stage.jpg');">
             <div class="sf-auth-visual-overlay"></div>
             <div class="sf-auth-visual-content">
               <span class="sf-auth-visual-badge">✨ Bespoke Atelier Onboarding</span>
@@ -1188,7 +1188,7 @@
                         ${(o.items || []).map(it => `
                           <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13.5px;">
                             <div style="display: flex; align-items: center; gap: 12px;">
-                              <img src="${it.img || it.image || 'assets/kanchipuram-loom.jpg'}" alt="${it.name || 'Saree'}" style="width: 48px; height: 48px; object-fit: cover; border-radius: 4px; border: 1px solid #D8C3A5;">
+                              <img src="${it.img || it.image || 'assets/showcase/bridal-muse.jpg'}" alt="${it.name || 'Saree'}" style="width: 48px; height: 48px; object-fit: cover; border-radius: 4px; border: 1px solid #D8C3A5;">
                               <div>
                                 <div style="font-weight: 600; color: #3B2B25;">${it.name || it.product_name || 'Handloom Silk Saree'}</div>
                                 <div style="color: #76675D; font-size: 11.5px;">
@@ -1370,7 +1370,7 @@
                     <tr>
                       <td>
                         <div style="display: flex; align-items: center; gap: 12px;">
-                          <img src="${it.img || it.image || 'assets/kanchipuram-loom.jpg'}" style="width: 44px; height: 44px; object-fit: cover; border-radius: 4px; border: 1px solid #D8C3A5;">
+                          <img src="${it.img || it.image || 'assets/showcase/bridal-muse.jpg'}" style="width: 44px; height: 44px; object-fit: cover; border-radius: 4px; border: 1px solid #D8C3A5;">
                           <div>
                             <div style="font-weight: 600; color: #3B2B25;">${it.name || it.product_name || 'Handloom Silk'}</div>
                             <div style="font-size: 11px; color: #76675D;">${it.fabric || 'Pure Handloom Silk'}</div>

@@ -68,3 +68,4 @@ assert(showcaseCss.includes('--sf-kumkum: #8e1b2c'), 'sf_showcase.css must defin
 assert(showcaseCss.includes('--sf-old-gold: #b8862f'), 'sf_showcase.css must define old gold palette token');
 console.log('✓ 4. Stylesheet tokens, opening curtain, floating nav, jelly ribbon & unified cart bridge verified.');
 console.log('\nALL SHANMUKA CLOTH SHOWCASE CHECKS PASSED ✅');
+
