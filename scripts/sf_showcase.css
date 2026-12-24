@@ -1,0 +1,1790 @@
+/* ==========================================================================
+   SHANMUKA FASHIONS — CLOTH-PHYSICS EDITORIAL STOREFRONT THEME
+   Design Tokens: Warm Black #15110d, Stone #6f685f, Old Gold #b8862f,
+                  Light Gold #e2b65c, Kumkum Crimson #8e1b2c
+   ========================================================================== */
+
+:root {
+  --sf-ink: #15110d;
+  --sf-stone: #6f685f;
+  --sf-old-gold: #b8862f;
+  --sf-light-gold: #e2b65c;
+  --sf-kumkum: #8e1b2c;
+  --sf-kumkum-deep: #5e0e1b;
+  --sf-ivory: #faf6ef;
+  --sf-white: #ffffff;
+  --sf-border: rgba(184, 134, 47, 0.25);
+  --sf-ease-cloth: cubic-bezier(0.22, 1, 0.36, 1);
+  --sf-ribbon-h: 36px;
+}
+
+/* Override page font tokens to match Inter heavy editorial typography */
+body.sf-cloth-theme {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--sf-ink);
+  background: var(--sf-white);
+  overflow-x: hidden;
+  padding-bottom: var(--sf-ribbon-h);
+}
+
+/* Hide legacy announcement bar & static footer on home while preserving secondary pages */
+body.sf-is-home .announcement-bar,
+body.sf-is-home .top-announcement {
+  display: none !important;
+}
+
+body.sf-is-home .site-footer,
+body.sf-is-home .footer {
+  display: none !important;
+}
+
+body.sf-is-home .floating-wa-concierge {
+  bottom: 50px !important;
+  z-index: 4100;
+}
+
+/* ── Gold-to-Red Shine Headline Accent ── */
+.sf-shine-word {
+  background: linear-gradient(110deg, var(--sf-kumkum) 0%, #c4412b 40%, var(--sf-old-gold) 72%, var(--sf-light-gold) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: inline-block;
+}
+
+.sf-shine-word--light {
+  background: linear-gradient(110deg, #fff5dc 0%, var(--sf-light-gold) 45%, #d67e6a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: inline-block;
+}
+
+/* ── Editorial Section Headings & Eyebrow ── */
+.sf-sec-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sf-stone);
+  margin-bottom: 10px;
+}
+
+.sf-sec-eyebrow::before {
+  content: '';
+  width: 22px;
+  height: 1.5px;
+  background: var(--sf-old-gold);
+  display: inline-block;
+}
+
+.sf-sec-heading {
+  font-family: 'Inter', sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+  font-size: clamp(2.1rem, 4.4vw, 4.1rem);
+  margin: 0;
+  color: var(--sf-ink);
+}
+
+.sf-dark-room .sf-sec-heading {
+  color: #ffffff;
+}
+
+.sf-dark-room .sf-sec-eyebrow {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* ── Pill Buttons with Animated Circle End-cap ── */
+.sf-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 6px 6px 20px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.3s var(--sf-ease-cloth), background 0.25s ease, box-shadow 0.25s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.sf-pill-btn--kumkum {
+  background: var(--sf-kumkum);
+  color: #ffffff;
+  box-shadow: 0 10px 28px rgba(142, 27, 44, 0.28);
+}
+
+.sf-pill-btn--kumkum:hover {
+  background: #771423;
+  transform: translateY(-2px);
+}
+
+.sf-pill-btn--ivory {
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--sf-ink);
+  border-color: rgba(21, 17, 13, 0.12);
+  box-shadow: 0 8px 24px rgba(21, 17, 13, 0.1);
+}
+
+.sf-pill-btn--ivory:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+}
+
+.sf-pill-btn--cream {
+  background: #f5efe6;
+  color: var(--sf-ink);
+  border-color: rgba(184, 134, 47, 0.25);
+}
+
+.sf-pill-btn--cream:hover {
+  background: #ece3d4;
+}
+
+.sf-pill-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  line-height: 1;
+  transition: transform 0.35s var(--sf-ease-cloth);
+}
+
+.sf-pill-btn--kumkum .sf-pill-circle {
+  background: #ffffff;
+  color: var(--sf-kumkum);
+}
+
+.sf-pill-btn--ivory .sf-pill-circle,
+.sf-pill-btn--cream .sf-pill-circle {
+  background: var(--sf-kumkum);
+  color: #ffffff;
+}
+
+.sf-pill-btn:hover .sf-pill-circle {
+  transform: translateX(2px) rotate(45deg);
+}
+
+.sf-icon-round-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(21, 17, 13, 0.16);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--sf-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.25s var(--sf-ease-cloth), background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.sf-icon-round-btn:hover:not(:disabled) {
+  transform: scale(1.07);
+  border-color: var(--sf-old-gold);
+}
+
+.sf-icon-round-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.sf-icon-round-btn--dark {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(226, 182, 92, 0.35);
+  color: #ffffff;
+}
+
+.sf-icon-round-btn--dark:hover:not(:disabled) {
+  background: rgba(226, 182, 92, 0.22);
+}
+
+/* ==========================================================================
+   OPENING STITCHED LOGO & SILK PRELOADER CURTAIN
+   ========================================================================== */
+.sf-opening-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: opacity 0.65s var(--sf-ease-cloth), visibility 0.65s ease;
+}
+
+.sf-opening-stage.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.sf-opening-silk-curtain {
+  position: absolute;
+  inset: 0;
+  transform: translateY(-105%);
+  transition: transform 0.9s var(--sf-ease-cloth);
+  pointer-events: none;
+}
+
+.sf-opening-stage.is-curtain-in .sf-opening-silk-curtain {
+  transform: translateY(0%);
+}
+
+.sf-opening-stage.is-curtain-out .sf-opening-silk-curtain {
+  transform: translateY(105%);
+}
+
+.sf-opening-crest-wrap {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.75s var(--sf-ease-cloth), opacity 0.45s ease;
+}
+
+.sf-opening-stage.is-flying .sf-opening-crest-wrap {
+  transform: translateY(-38vh) scale(0.32);
+  opacity: 0;
+}
+
+.sf-opening-crest-svg {
+  width: min(340px, 78vw);
+  height: auto;
+  overflow: visible;
+}
+
+.sf-crest-outline {
+  fill: none;
+  stroke: var(--sf-kumkum);
+  stroke-width: 2.5;
+  stroke-dasharray: 900;
+  stroke-dashoffset: 900;
+  animation: sfStitchOutline 0.95s var(--sf-ease-cloth) forwards;
+}
+
+.sf-crest-fill {
+  fill: var(--sf-kumkum);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.84);
+  animation: sfSnapCloth 0.45s var(--sf-ease-cloth) 0.55s forwards;
+}
+
+.sf-crest-gold-trim {
+  fill: none;
+  stroke: var(--sf-light-gold);
+  stroke-width: 2;
+  opacity: 0;
+  animation: sfFadeSimple 0.4s ease 0.65s forwards;
+}
+
+.sf-crest-letter {
+  fill: #f6e7c6;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 800;
+  font-size: 38px;
+  letter-spacing: 3px;
+  opacity: 0;
+  animation: sfDropLetter 0.45s var(--sf-ease-cloth) forwards;
+}
+
+.sf-opening-estd {
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  color: var(--sf-ink);
+  opacity: 0;
+  transform: translateY(10px);
+  animation: sfRiseIn 0.5s var(--sf-ease-cloth) 1.05s forwards;
+}
+
+.sf-opening-lotus-seal {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--sf-light-gold);
+  background: rgba(21, 17, 13, 0.92);
+  color: var(--sf-light-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  opacity: 0;
+  transform: scale(2.2);
+  animation: sfStampSeal 0.35s var(--sf-ease-cloth) 1.25s forwards;
+}
+
+.sf-opening-skip {
+  position: fixed;
+  top: 22px;
+  right: 22px;
+  z-index: 9510;
+  background: rgba(21, 17, 13, 0.08);
+  border: 1px solid rgba(21, 17, 13, 0.16);
+  color: var(--sf-ink);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sf-opening-stage.is-curtain-in .sf-opening-skip {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(226, 182, 92, 0.4);
+  color: #ffffff;
+}
+
+@keyframes sfStitchOutline {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes sfSnapCloth {
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes sfFadeSimple {
+  to { opacity: 1; }
+}
+@keyframes sfDropLetter {
+  from { opacity: 0; transform: translateY(-16px) scaleY(1.25); }
+  to { opacity: 1; transform: translateY(0) scaleY(1); }
+}
+@keyframes sfRiseIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes sfStampSeal {
+  0% { opacity: 0; transform: scale(2.2); }
+  70% { opacity: 1; transform: scale(0.92); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* ==========================================================================
+   FLOATING PILL NAVIGATION BAR (CLOTH FLOATING BAR)
+   ========================================================================== */
+header.main-header {
+  position: fixed !important;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%) translateY(0);
+  width: min(1320px, calc(100vw - 24px));
+  z-index: 4200 !important;
+  background: rgba(21, 17, 13, 0.92) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(226, 182, 92, 0.34) !important;
+  border-radius: 999px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.28);
+  padding: 6px 10px 6px 12px;
+  transition: transform 0.38s var(--sf-ease-cloth), opacity 0.3s ease;
+}
+
+header.main-header.is-nav-hidden {
+  transform: translateX(-50%) translateY(-120px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sf-nav-scroll-thread {
+  position: absolute;
+  top: 0;
+  left: 24px;
+  right: 24px;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(226, 182, 92, 0.14);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sf-nav-scroll-thread-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--sf-kumkum), var(--sf-light-gold));
+  transition: width 0.1s linear;
+}
+
+.sf-floating-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+}
+
+.sf-crest-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: linear-gradient(135deg, var(--sf-kumkum), var(--sf-kumkum-deep));
+  border: 1px solid var(--sf-light-gold);
+  border-radius: 999px;
+  color: #f6e7c6 !important;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.sf-crest-pill img {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(226, 182, 92, 0.6);
+}
+
+.sf-crest-pill-text {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 800;
+  font-size: 13.5px;
+  letter-spacing: 0.08em;
+  color: #f6e7c6;
+  white-space: nowrap;
+}
+
+.sf-nav-links-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.sf-nav-links-track::-webkit-scrollbar {
+  display: none;
+}
+
+.sf-nav-gold-pill {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 0;
+  width: 64px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--sf-light-gold), var(--sf-old-gold));
+  transition: transform 0.35s var(--sf-ease-cloth), width 0.35s var(--sf-ease-cloth), opacity 0.2s ease;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.sf-fnav-link {
+  position: relative;
+  z-index: 1;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.84);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  transition: color 0.22s ease;
+}
+
+.sf-fnav-link:hover,
+.sf-fnav-link.is-active {
+  color: var(--sf-ink);
+  font-weight: 700;
+}
+
+.sf-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.sf-nav-icon-btn {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.sf-nav-icon-btn:hover {
+  background: rgba(226, 182, 92, 0.18);
+  border-color: rgba(226, 182, 92, 0.5);
+}
+
+.sf-nav-icon-btn .badge-count {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--sf-kumkum);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(226, 182, 92, 0.7);
+}
+
+.sf-visit-store-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 5px 5px 14px;
+  border-radius: 999px;
+  background: var(--sf-kumkum);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid rgba(226, 182, 92, 0.45);
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.sf-visit-store-pill:hover {
+  background: #771423;
+}
+
+.sf-visit-store-pill span.dot-arrow {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--sf-kumkum);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+/* Offset for secondary views so floating nav never overlaps breadcrumb */
+body:not(.sf-is-home) #appRoot {
+  padding-top: 86px;
+}
+
+/* Search drawer popup inside floating bar */
+.sf-quick-search-pop {
+  position: fixed;
+  top: 76px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(560px, calc(100vw - 24px));
+  background: rgba(21, 17, 13, 0.96);
+  border: 1px solid rgba(226, 182, 92, 0.4);
+  border-radius: 18px;
+  padding: 12px 16px;
+  z-index: 4250;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+  display: none;
+}
+
+.sf-quick-search-pop.active {
+  display: block;
+}
+
+.sf-quick-search-pop input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(226, 182, 92, 0.35);
+  border-radius: 999px;
+  color: #ffffff;
+  padding: 10px 16px;
+  font-size: 14px;
+  outline: none;
+}
+
+/* ==========================================================================
+   HOME SECTIONS (10 FULL-SCREEN SCENES, NO SNAPPING, NO EMPTY BANDS)
+   ========================================================================== */
+.sf-stage-sec {
+  position: relative;
+  width: 100%;
+  min-height: calc(100vh - var(--sf-ribbon-h));
+  height: calc(100vh - var(--sf-ribbon-h));
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.sf-stage-sec--light {
+  background: #ffffff;
+  color: var(--sf-ink);
+}
+
+.sf-stage-sec--dark {
+  background: var(--sf-ink);
+  color: #ffffff;
+}
+
+/* ── SECTION 1: HERO EIGHT HANGING SILKS ── */
+.sf-hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+}
+
+.sf-hero-overlay {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 96px 40px 28px;
+  display: grid;
+  grid-template-columns: 1fr minmax(260px, 34%) 1fr;
+  grid-template-rows: 1fr auto;
+  align-items: end;
+  gap: 18px;
+  pointer-events: none;
+}
+
+.sf-hero-overlay * {
+  pointer-events: auto;
+}
+
+.sf-hero-headline-stitch {
+  position: absolute;
+  inset: 14% 40px auto;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr minmax(260px, 34%) 1fr;
+  align-items: center;
+  pointer-events: none;
+}
+
+.sf-stitch-word-block {
+  font-family: 'Inter', sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+  font-size: clamp(2.8rem, 6.2vw, 6.1rem);
+  background: repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.08) 0px,
+      rgba(255, 255, 255, 0.08) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(170deg, #fff6d9 0%, #e7be62 48%, #a67822 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.35));
+}
+
+.sf-stitch-word-block--right {
+  grid-column: 3;
+  text-align: left;
+  padding-left: 16px;
+}
+
+.sf-hero-model-stage {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  height: min(86vh, 760px);
+  width: min(460px, 44vw);
+  z-index: 3;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.sf-hero-model-img {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 24px 44px rgba(0, 0, 0, 0.45));
+  transition: opacity 0.35s ease, transform 0.55s var(--sf-ease-cloth);
+}
+
+.sf-hero-left-meta {
+  grid-column: 1;
+  grid-row: 2;
+  max-width: 380px;
+}
+
+.sf-hero-subcopy {
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.92);
+  margin: 0 0 18px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+.sf-hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sf-hero-right-meta {
+  grid-column: 3;
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.sf-swatch-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.sf-silk-swatch {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s var(--sf-ease-cloth), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sf-silk-swatch::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 3px;
+  background: var(--sf-light-gold);
+}
+
+.sf-silk-swatch.is-active {
+  transform: scale(1.16);
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px var(--sf-light-gold);
+}
+
+.sf-hero-silk-title {
+  font-size: clamp(1.35rem, 2.2vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  margin: 0 0 4px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.sf-hero-silk-sub {
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.88);
+  margin-bottom: 14px;
+}
+
+/* ── SECTION 2: SIX MOODS TEMPLE ARCHES ── */
+.sf-moods-sec {
+  padding: 82px 36px 26px;
+  background: #ffffff;
+}
+
+.sf-moods-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.sf-moods-arches-row {
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  min-height: 0;
+}
+
+.sf-mood-arch {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: flex 0.6s var(--sf-ease-cloth);
+}
+
+.sf-mood-arch.is-open {
+  flex: 2.35;
+}
+
+.sf-arch-frame {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 360px;
+  border: 5px solid #d4af64;
+  border-radius: 50% 50% 10px 10px / 28% 28% 8px 8px;
+  overflow: hidden;
+  background: #1c1411;
+  box-shadow: inset 0 0 0 2px #8a641b, 0 18px 40px rgba(21, 17, 13, 0.14);
+}
+
+.sf-arch-backdrop {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: blur(2px) brightness(0.76);
+  transform: scale(1.06);
+  transition: transform 0.35s ease-out;
+}
+
+.sf-arch-portrait {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  transition: transform 0.35s ease-out;
+}
+
+.sf-arch-curtain-left,
+.sf-arch-curtain-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  z-index: 3;
+  transition: transform 0.65s var(--sf-ease-cloth), background-size 0.65s var(--sf-ease-cloth);
+  box-shadow: 0 0 24px rgba(0, 0, 0, 0.45);
+}
+
+.sf-arch-curtain-left {
+  left: 0;
+  transform-origin: left center;
+}
+
+.sf-arch-curtain-right {
+  right: 0;
+  transform-origin: right center;
+}
+
+/* Pleated silk curtain that gathers into tighter folds rather than squishing */
+.sf-mood-arch.is-open .sf-arch-curtain-left {
+  transform: scaleX(0.28);
+}
+
+.sf-mood-arch.is-open .sf-arch-curtain-right {
+  transform: scaleX(0.28);
+}
+
+.sf-arch-caption {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 18px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.35s ease 0.15s, transform 0.35s var(--sf-ease-cloth) 0.15s;
+}
+
+.sf-mood-arch.is-open .sf-arch-caption {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sf-arch-caption h4 {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 10px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+}
+
+.sf-mood-label {
+  margin-top: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--sf-ink);
+  transition: color 0.25s ease, font-size 0.25s ease;
+}
+
+.sf-mood-arch.is-open .sf-mood-label {
+  color: var(--sf-kumkum);
+  font-weight: 800;
+  font-size: 15px;
+}
+
+/* ── SECTION 3: TRY THE LOOK ── */
+.sf-look-sec {
+  padding: 82px 36px 26px;
+  background: #ffffff;
+}
+
+.sf-look-layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 28px;
+  align-items: center;
+  min-height: 0;
+}
+
+.sf-look-lineup-stage {
+  position: relative;
+  height: 100%;
+  min-height: 440px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 92%, rgba(21, 17, 13, 0.08) 0%, transparent 65%);
+}
+
+.sf-look-muse-card {
+  position: absolute;
+  bottom: 48px;
+  width: 240px;
+  height: 400px;
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.55s var(--sf-ease-cloth), opacity 0.45s ease, filter 0.45s ease, z-index 0s;
+  transform-origin: bottom center;
+  box-shadow: 0 22px 44px rgba(21, 17, 13, 0.16);
+  background: #f8f5ef;
+}
+
+.sf-look-muse-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.55s var(--sf-ease-cloth);
+}
+
+.sf-look-nav-bar {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(255, 255, 255, 0.94);
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(21, 17, 13, 0.1);
+}
+
+.sf-look-pieces-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.sf-look-piece {
+  position: relative;
+  padding: 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: opacity 0.25s ease, transform 0.3s var(--sf-ease-cloth), background 0.2s ease;
+}
+
+.sf-look-piece:hover,
+.sf-look-piece.is-focused {
+  background: rgba(245, 239, 230, 0.72);
+  transform: translateY(-2px);
+}
+
+.sf-look-pieces-grid.has-focus .sf-look-piece:not(.is-focused) {
+  opacity: 0.32;
+}
+
+.sf-look-piece-thumb {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 8px;
+  background: #f6f1e9;
+}
+
+.sf-look-piece-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sf-look-piece-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.sf-piece-plus-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(21, 17, 13, 0.18);
+  background: #ffffff;
+  color: var(--sf-ink);
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.sf-piece-plus-btn:hover {
+  background: var(--sf-kumkum);
+  color: #ffffff;
+  border-color: var(--sf-kumkum);
+}
+
+.sf-look-bundle-footer {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(21, 17, 13, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* ── SECTION 4: ONE ENDLESS SAREE (THE MUSE) ── */
+.sf-muse-sec {
+  background: #140f0c;
+  position: relative;
+}
+
+.sf-muse-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  cursor: grab;
+}
+
+.sf-muse-canvas:active {
+  cursor: grabbing;
+}
+
+.sf-muse-overlay {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  padding: 90px 40px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.sf-muse-overlay * {
+  pointer-events: auto;
+}
+
+.sf-muse-bottom-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+}
+
+/* ── SECTION 5: FIND YOUR FOREVER DRAPE (ARC WHEEL) ── */
+.sf-forever-sec {
+  padding: 82px 36px 24px;
+  background: #ffffff;
+}
+
+.sf-forever-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.sf-forever-filters {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.sf-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sf-arc-pill {
+  padding: 7px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(21, 17, 13, 0.12);
+  background: #faf7f2;
+  color: var(--sf-ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.sf-arc-pill.is-active {
+  background: var(--sf-kumkum);
+  color: #ffffff;
+  border-color: var(--sf-kumkum);
+}
+
+.sf-arc-select {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(21, 17, 13, 0.16);
+  background: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--sf-ink);
+  cursor: pointer;
+}
+
+.sf-arc-wheel-stage {
+  position: relative;
+  flex: 1;
+  min-height: 410px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  user-select: none;
+  cursor: grab;
+}
+
+.sf-arc-card {
+  position: absolute;
+  width: 245px;
+  height: 330px;
+  border-radius: 18px;
+  overflow: visible;
+  transition: transform 0.45s var(--sf-ease-cloth), opacity 0.35s ease;
+  cursor: pointer;
+}
+
+.sf-arc-card-bg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 20px 44px rgba(21, 17, 13, 0.18);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.sf-arc-halo {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  width: 190px;
+  height: 190px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  border: 2px dashed rgba(255, 255, 255, 0.45);
+  box-shadow: inset 0 0 0 12px rgba(255, 255, 255, 0.1);
+  pointer-events: none;
+  transition: transform 0.9s linear;
+}
+
+.sf-arc-card:hover .sf-arc-halo,
+.sf-arc-card.is-center .sf-arc-halo {
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.sf-arc-card-portrait {
+  position: absolute;
+  left: 50%;
+  bottom: 72px;
+  transform: translateX(-50%);
+  width: 92%;
+  height: 92%;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 14px 14px 0 0;
+  z-index: 2;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.25));
+}
+
+.sf-arc-card-zari-bar {
+  position: relative;
+  z-index: 3;
+  background: linear-gradient(180deg, rgba(142, 27, 44, 0.96) 0%, #4b0d17 100%);
+  border-top: 3px solid var(--sf-light-gold);
+  padding: 12px 14px;
+  border-radius: 0 0 18px 18px;
+  color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── SECTION 6: THE RACK (SWINGING CLOTHES RAIL) ── */
+.sf-rack-sec {
+  padding: 82px 36px 24px;
+  background: linear-gradient(180deg, #fcfaf6 0%, #f1ebe2 75%, #e6ded3 100%);
+}
+
+.sf-rack-rail-stage {
+  position: relative;
+  flex: 1;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sf-rack-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: pointer;
+}
+
+.sf-rack-inspection {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  z-index: 15;
+  display: none;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 32px;
+  padding: 28px 60px;
+}
+
+.sf-rack-inspection.active {
+  display: grid;
+}
+
+.sf-rack-size-btn {
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(21, 17, 13, 0.18);
+  background: #ffffff;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.sf-rack-size-btn.is-selected {
+  background: var(--sf-kumkum);
+  color: #ffffff;
+  border-color: var(--sf-kumkum);
+}
+
+/* ── SECTION 7: SILK IN MOTION (REELS) ── */
+.sf-reels-sec {
+  padding: 82px 36px 24px;
+  background: #ffffff;
+}
+
+.sf-reels-strip {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  overflow: hidden;
+  padding: 16px 0;
+}
+
+.sf-reel-card {
+  position: relative;
+  width: 215px;
+  height: 365px;
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: pointer;
+  flex-shrink: 0;
+  background: #1a120f;
+  box-shadow: 0 22px 44px rgba(21, 17, 13, 0.22);
+  transition: transform 0.55s var(--sf-ease-cloth), opacity 0.4s ease;
+}
+
+.sf-reel-card.is-center {
+  width: 255px;
+  height: 415px;
+  z-index: 4;
+}
+
+.sf-reel-card video,
+.sf-reel-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sf-reel-overlay-meta {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 18px 14px 14px;
+  background: linear-gradient(180deg, transparent 0%, rgba(16, 10, 8, 0.9) 100%);
+  color: #ffffff;
+}
+
+.sf-reel-play-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--sf-kumkum);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.sf-reel-card.is-center .sf-reel-play-badge {
+  display: flex;
+}
+
+/* Fullscreen Story Modal */
+.sf-reel-story-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  background: rgba(12, 8, 7, 0.94);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.sf-reel-story-modal.active {
+  display: flex;
+}
+
+.sf-reel-story-frame {
+  position: relative;
+  width: min(410px, 94vw);
+  height: min(740px, 88vh);
+  border-radius: 22px;
+  overflow: hidden;
+  background: #140f0c;
+  border: 1px solid rgba(226, 182, 92, 0.35);
+}
+
+/* ── SECTION 8: THE BRIDAL COLLECTION (LAMPS & FLAME) ── */
+.sf-bridal-sec {
+  background: #0d0907;
+  position: relative;
+}
+
+.sf-bridal-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.sf-bridal-overlay {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  padding: 90px 40px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.sf-bridal-top-grid {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.sf-bridal-lamps-bar {
+  pointer-events: auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: clamp(14px, 3vw, 44px);
+  padding-bottom: 12px;
+}
+
+.sf-lamp-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 11px;
+  font-weight: 600;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.sf-lamp-btn:hover,
+.sf-lamp-btn.is-lit {
+  color: var(--sf-light-gold);
+  transform: translateY(-4px);
+}
+
+.sf-lamp-wick-glow {
+  width: 16px;
+  height: 22px;
+  border-radius: 50% 50% 30% 30%;
+  background: rgba(255, 255, 255, 0.14);
+  transition: all 0.35s ease;
+}
+
+.sf-lamp-btn.is-lit .sf-lamp-wick-glow {
+  background: radial-gradient(circle, #ffffff 0%, #ffd56b 45%, #ff7b1c 100%);
+  box-shadow: 0 0 22px 6px rgba(255, 168, 46, 0.75);
+}
+
+.sf-lamp-dots {
+  display: inline-flex;
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.sf-lamp-dot {
+  width: 8px;
+  height: 11px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.sf-lamp-dot.is-lit {
+  background: #ffbe4d;
+  box-shadow: 0 0 8px #ffae34;
+}
+
+/* ── SECTION 9: THE LOOM (WEAVE YOUR OWN) ── */
+.sf-loom-sec {
+  padding: 82px 36px 24px;
+  background: #ffffff;
+}
+
+.sf-loom-layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 0.9fr 1.25fr;
+  gap: 28px;
+  align-items: center;
+  min-height: 0;
+}
+
+.sf-loom-swatch-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.sf-loom-chip {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid rgba(21, 17, 13, 0.18);
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.sf-loom-chip.is-used {
+  border-color: var(--sf-kumkum);
+  transform: scale(1.1);
+}
+
+.sf-loom-canvas {
+  width: 100%;
+  height: 100%;
+  min-height: 410px;
+  display: block;
+}
+
+/* ── SECTION 10: THE LAST SILK FOOTER ── */
+.sf-cloth-footer-sec {
+  background: var(--sf-kumkum-deep);
+  position: relative;
+}
+
+.sf-footer-silk-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.sf-footer-overlay {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 82px 40px 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.sf-footer-giant-crest {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 900;
+  text-align: center;
+  font-size: clamp(3.2rem, 11vw, 9.6rem);
+  letter-spacing: 0.04em;
+  line-height: 0.92;
+  background: repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.09) 0px,
+      rgba(255, 255, 255, 0.09) 2px,
+      transparent 2px,
+      transparent 5px
+    ),
+    linear-gradient(170deg, #fff3cc 0%, #e4b659 52%, #b07f20 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
+}
+
+.sf-footer-cols-grid {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(4, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.sf-footer-newsletter {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(226, 182, 92, 0.45);
+  border-radius: 999px;
+  padding: 4px 4px 4px 16px;
+  max-width: 340px;
+}
+
+.sf-footer-newsletter input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  font-size: 13px;
+  outline: none;
+}
+
+.sf-footer-newsletter input::placeholder {
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.sf-footer-col-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--sf-light-gold);
+  margin-bottom: 10px;
+}
+
+.sf-footer-col a {
+  display: block;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 13.5px;
+  margin-bottom: 7px;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.sf-footer-col a:hover {
+  color: var(--sf-light-gold);
+  transform: translateX(3px);
+}
+
+/* ── BOTTOM JELLY SILK TICKER RIBBON ── */
+.sf-jelly-ribbon {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--sf-ribbon-h);
+  z-index: 4300;
+  background: linear-gradient(90deg, #5d0d1a 0%, var(--sf-kumkum) 50%, #5d0d1a 100%);
+  border-top: 1px solid rgba(226, 182, 92, 0.48);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  color: #faf0da;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+}
+
+.sf-jelly-track {
+  display: flex;
+  white-space: nowrap;
+  gap: 28px;
+  animation: sfRibbonSlide 36s linear infinite;
+  will-change: transform;
+}
+
+.sf-jelly-ribbon:hover .sf-jelly-track {
+  animation-play-state: paused;
+}
+
+@keyframes sfRibbonSlide {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ── RESPONSIVE MOBILE ONE-SCREEN LAYOUTS ── */
+@media (max-width: 960px) {
+  .sf-nav-links-track {
+    display: none;
+  }
+
+  .sf-visit-store-pill {
+    display: none;
+  }
+
+  .sf-stage-sec {
+    height: auto;
+    min-height: calc(100svh - var(--sf-ribbon-h));
+  }
+
+  .sf-hero-overlay {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr auto;
+    padding: 84px 18px 20px;
+  }
+
+  .sf-hero-headline-stitch {
+    position: relative;
+    inset: auto;
+    grid-template-columns: 1fr;
+    padding: 0 18px;
+    margin-top: 82px;
+  }
+
+  .sf-stitch-word-block--right {
+    grid-column: 1;
+    padding-left: 0;
+  }
+
+  .sf-hero-model-stage {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    height: 44svh;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .sf-hero-left-meta,
+  .sf-hero-right-meta {
+    grid-column: 1;
+    grid-row: auto;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .sf-moods-sec,
+  .sf-look-sec,
+  .sf-forever-sec,
+  .sf-rack-sec,
+  .sf-reels-sec,
+  .sf-loom-sec,
+  .sf-footer-overlay,
+  .sf-muse-overlay,
+  .sf-bridal-overlay {
+    padding: 78px 18px 22px;
+  }
+
+  .sf-moods-arches-row {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+
+  .sf-mood-arch {
+    min-width: 74vw;
+    scroll-snap-align: center;
+  }
+
+  .sf-look-layout,
+  .sf-loom-layout,
+  .sf-footer-cols-grid,
+  .sf-rack-inspection {
+    grid-template-columns: 1fr;
+  }
+
+  .sf-look-pieces-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-opening-stage {
+    display: none !important;
+  }
+  .sf-jelly-track {
+    animation: none;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

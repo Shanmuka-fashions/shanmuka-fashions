@@ -17,10 +17,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="scripts/sf_admin.css?v=20261207_v3">
   <link rel="stylesheet" href="scripts/sf_customer_auth.css?v=20261207_v3">
+  <link rel="stylesheet" href="scripts/sf_showcase.css?v=20261224_v1">
 
   <style>
     :root {
@@ -3942,234 +3943,120 @@
   </style>
 </head>
 
-<body>
+<body class="sf-cloth-theme">
 
-  <!-- ── Minimal Luxury Announcement Bar ── -->
+  <!-- ── Opening Stitched Crest & Falling Silk Curtain ── -->
+  <div class="sf-opening-stage" id="sfOpeningStage" aria-label="Shanmuka Fashions Entrance">
+    <div class="sf-opening-silk-curtain">
+      <canvas id="sfOpeningSilkCanvas" style="width:100%;height:100%;display:block;"></canvas>
+    </div>
+    <div class="sf-opening-crest-wrap">
+      <div style="position: relative;">
+        <svg class="sf-opening-crest-svg" viewBox="0 0 340 130" aria-hidden="true">
+          <path class="sf-crest-outline" d="M24,25 Q170,4 316,25 Q332,65 316,105 Q170,126 24,105 Q8,65 24,25 Z" />
+          <path class="sf-crest-fill" d="M24,25 Q170,4 316,25 Q332,65 316,105 Q170,126 24,105 Q8,65 24,25 Z" />
+          <path class="sf-crest-gold-trim" d="M31,31 Q170,12 309,31 Q323,65 309,99 Q170,118 31,99 Q17,65 31,31 Z" />
+          <text x="170" y="77" text-anchor="middle" class="sf-crest-letter" style="animation-delay: 0.72s;">SHANMUKA</text>
+        </svg>
+        <div class="sf-opening-lotus-seal" title="Shanmuka Heritage">🪷</div>
+      </div>
+      <div class="sf-opening-estd">NARASARAOPETA &bull; HANDLOOM &amp; COUTURE</div>
+    </div>
+    <button type="button" class="sf-opening-skip" onclick="if(window.SFShowcase) SFShowcase.skipOpening();">Skip ✕</button>
+  </div>
+
+  <!-- ── Minimal Luxury Announcement Bar (Secondary Pages Only) ── -->
   <div class="announcement-bar">
     <span class="announcement-text">COMPLIMENTARY EXPRESS SHIPPING ON ORDERS ABOVE ₹15,000 &bull; <b>SHANMUKA
         FASHIONS</b> &bull; WHATSAPP CONCIERGE</span>
   </div>
 
-  <!-- ── Luxury Header ── -->
-  <header class="site-header">
-    <div class="header-inner">
-      <!-- Brand Logo -->
-      <a href="#/" class="header-brand" aria-label="Shanmuka Fashions Home">
-        <img src="logo.png" alt="Shanmuka Fashions Emblem" class="brand-emblem" width="60" height="60">
-        <div class="brand-name-block">
-          <strong>Shanmuka</strong>
-          <small>F A S H I O N S</small>
-        </div>
+  <!-- ── Floating Rounded Pill Header (Cloth-Physics Chrome) ── -->
+  <header class="site-header main-header" id="sfFloatingHeader">
+    <div class="sf-nav-scroll-thread"><div class="sf-nav-scroll-thread-fill" id="sfNavScrollFill"></div></div>
+    <div class="sf-floating-inner">
+      <a href="#/" class="sf-crest-pill" aria-label="Shanmuka Fashions Home">
+        <img src="logo.png" alt="Shanmuka Fashions Emblem" width="24" height="24">
+        <span class="sf-crest-pill-text">SHANMUKA</span>
       </a>
 
-      <!-- Primary Navigation with Mega Dropdowns -->
-      <nav>
-        <ul class="nav-menu">
-          <li class="nav-item">
-            <a href="#/" class="nav-link" id="navHome">Home</a>
-          </li>
-
-          <!-- Sarees Mega Menu -->
-          <li class="nav-item">
-            <a href="#/catalogue" class="nav-link" id="navSarees">
-              Sarees <span class="caret">▼</span>
-            </a>
-            <div class="mega-menu">
-              <div class="mega-col">
-                <h4>Shop By Weave</h4>
-                <ul>
-                  <li><a href="#/catalogue?category=Kanchipuram">Kanchipuram Silk</a></li>
-                  <li><a href="#/catalogue?category=Banarasi">Banarasi Brocade</a></li>
-                  <li><a href="#/catalogue?category=Organza">Ethereal Organza</a></li>
-                  <li><a href="#/catalogue?category=Silk">Festive Pure Silk</a></li>
-                  <li><a href="#/catalogue?category=Cotton">Handloom Cotton</a></li>
-                  <li><a href="#/catalogue">View All Sarees →</a></li>
-                </ul>
-              </div>
-              <div class="mega-col">
-                <h4>Shop By Occasion</h4>
-                <ul>
-                  <li><a href="#/catalogue?occasion=Bridal">Bridal & Wedding</a></li>
-                  <li><a href="#/catalogue?occasion=Festive">Festive Celebrations</a></li>
-                  <li><a href="#/catalogue?occasion=Party">Party & Cocktail</a></li>
-                  <li><a href="#/catalogue?occasion=Everyday">Everyday Grace</a></li>
-                  <li><a href="#/catalogue?occasion=Reception">Reception Glamour</a></li>
-                </ul>
-              </div>
-              <div class="mega-col">
-                <h4>Curated Edits</h4>
-                <ul>
-                  <li><a href="#/catalogue?filter=bestseller">Royal Bestsellers</a></li>
-                  <li><a href="#/catalogue?filter=new">Fresh 2026 Drops</a></li>
-                  <li><a href="#/catalogue?fabric=Silk">Pure Mulberry Silk</a></li>
-                  <li><a href="#/catalogue?pattern=Temple">Temple Border Classics</a></li>
-                  <li><a href="#/catalogue?color=Burgundy">Signature Wine & Gold</a></li>
-                </ul>
-              </div>
-              <div class="mega-card">
-                <img src="assets/hero-model.jpg" alt="Bridal Saree Campaign">
-                <div class="mega-card-body">
-                  <h5>Bridal Edit 2026</h5>
-                  <p>Curated heirlooms for the Indian bride.</p>
-                  <a href="#/catalogue?occasion=Bridal">Explore Edition →</a>
-                </div>
-              </div>
-            </div>
-          </li>
-
-          <!-- Women's Dresses Mega Menu -->
-          <li class="nav-item">
-            <a href="#/catalogue?type=DRESS" class="nav-link" id="navDresses">
-              Dresses <span class="caret">▼</span>
-            </a>
-            <div class="mega-menu">
-              <div class="mega-col">
-                <h4>Shop By Dress Style</h4>
-                <ul>
-                  <li><a href="#/catalogue?category=Kurtis%20%26%20Sets">Kurtis & Kurti Sets</a></li>
-                  <li><a href="#/catalogue?category=Anarkalis%20%26%20Gowns">Anarkalis & Gowns</a></li>
-                  <li><a href="#/catalogue?category=Lehengas%20%26%20Langa%20Voni">Lehengas & Langa Voni</a></li>
-                  <li><a href="#/catalogue?category=Salwar%20Suits">Salwar Suits & Dupattas</a></li>
-                  <li><a href="#/catalogue?category=Dress%20Materials">Unstitched Dress Materials</a></li>
-                  <li><a href="#/catalogue?category=Co-ord%20Sets">Indo-Western Co-ord Sets</a></li>
-                  <li><a href="#/catalogue?type=DRESS">View All Dresses →</a></li>
-                </ul>
-              </div>
-              <div class="mega-col">
-                <h4>Shop By Size & Fit</h4>
-                <ul>
-                  <li><a href="#/catalogue?type=DRESS&size=S">Small (S / 36)</a></li>
-                  <li><a href="#/catalogue?type=DRESS&size=M">Medium (M / 38)</a></li>
-                  <li><a href="#/catalogue?type=DRESS&size=L">Large (L / 40)</a></li>
-                  <li><a href="#/catalogue?type=DRESS&size=XL">Extra Large (XL / 42)</a></li>
-                  <li><a href="#/catalogue?type=DRESS&size=XXL">Plus Size (XXL / 44)</a></li>
-                  <li><a href="#/catalogue?type=DRESS&size=Free%20Size">Free Size & Unstitched</a></li>
-                </ul>
-              </div>
-              <div class="mega-col">
-                <h4>Occasion Styling</h4>
-                <ul>
-                  <li><a href="#/catalogue?type=DRESS&occasion=Bridal">Bridal Lehengas & Voni</a></li>
-                  <li><a href="#/catalogue?type=DRESS&occasion=Festive">Festive Anarkalis & Suits</a></li>
-                  <li><a href="#/catalogue?type=DRESS&occasion=Party">Reception Gowns & Co-ords</a></li>
-                  <li><a href="#/catalogue?type=DRESS&occasion=Everyday">Daily & Office Kurtis</a></li>
-                </ul>
-              </div>
-              <div class="mega-card">
-                <img src="assets/collections/anarkali-gowns.jpg" alt="Women's Boutique Dresses" style="object-fit: cover; object-position: center 15%;">
-                <div class="mega-card-body">
-                  <h5>Boutique Dress Edit 2026</h5>
-                  <p>Kurtis, Anarkalis, Lehengas & tailored festive sets.</p>
-                  <a href="#/catalogue?type=DRESS">Explore Dresses →</a>
-                </div>
-              </div>
-            </div>
-          </li>
-
-          <!-- Collections Dropdown -->
-          <li class="nav-item">
-            <a href="#/catalogue" class="nav-link" id="navCollections">
-              Collections <span class="caret">▼</span>
-            </a>
-            <div class="mega-menu" style="min-width: 640px;">
-              <div class="mega-col">
-                <h4>Heritage Sarees</h4>
-                <ul>
-                  <li><a href="#/collection/kanchipuram">Kanchipuram Sarees</a></li>
-                  <li><a href="#/collection/banarasi">Banarasi Heritage</a></li>
-                  <li><a href="#/collection/organza">Organza Sarees</a></li>
-                  <li><a href="#/collection/silk">Festive Silk Sarees</a></li>
-                  <li><a href="#/collection/cotton">Handloom Cotton</a></li>
-                  <li><a href="#/collection/bridal">Bridal Sarees</a></li>
-                </ul>
-              </div>
-              <div class="mega-col">
-                <h4>Women's Dresses</h4>
-                <ul>
-                  <li><a href="#/collection/kurtis">Kurtis & Kurti Sets</a></li>
-                  <li><a href="#/collection/anarkalis">Anarkalis & Gowns</a></li>
-                  <li><a href="#/collection/lehengas">Lehengas & Langa Voni</a></li>
-                  <li><a href="#/collection/salwar">Salwar Suits</a></li>
-                  <li><a href="#/collection/materials">Dress Materials</a></li>
-                  <li><a href="#/collection/coords">Boutique Co-ord Sets</a></li>
-                </ul>
-              </div>
-              <div class="mega-card">
-                <img src="assets/collections/lehengas-voni.jpg" alt="Festive Langa Voni & Lehengas" style="object-fit: cover; object-position: center 20%;">
-                <div class="mega-card-body">
-                  <h5>Bridal & Festive Atelier</h5>
-                  <p>Handloom sarees, Langa Voni & embroidered couture.</p>
-                  <a href="#/collection/lehengas">View Collection →</a>
-                </div>
-              </div>
-            </div>
-          </li>
-
-          <li class="nav-item">
-            <a href="#/catalogue?filter=new" class="nav-link">New Arrivals</a>
-          </li>
-          <li class="nav-item">
-            <a href="#/catalogue?filter=bestseller" class="nav-link">Best Sellers</a>
-          </li>
-          <li class="nav-item">
-            <a href="#/story" class="nav-link">Our Story</a>
-          </li>
-          <li class="nav-item">
-            <a href="#/contact" class="nav-link">Contact</a>
-          </li>
-        </ul>
+      <nav class="sf-nav-links-track" id="sfNavLinksTrack" aria-label="Primary sections">
+        <div class="sf-nav-gold-pill" id="sfNavGoldPill"></div>
+        <button type="button" class="sf-fnav-link is-active" id="navHome" data-sec="sec-hero" onclick="if(window.SFShowcase) SFShowcase.jumpToSection('sec-hero'); else window.location.hash='#/';">Home</button>
+        <button type="button" class="sf-fnav-link" data-sec="sec-moods" onclick="SFShowcase.jumpToSection('sec-moods')">Moods</button>
+        <button type="button" class="sf-fnav-link" data-sec="sec-try-look" onclick="SFShowcase.jumpToSection('sec-try-look')">Try the Look</button>
+        <button type="button" class="sf-fnav-link" data-sec="sec-muse" onclick="SFShowcase.jumpToSection('sec-muse')">The Muse</button>
+        <a href="#/catalogue" class="sf-fnav-link" id="navSarees" data-sec="sec-forever">All Drapes</a>
+        <a href="#/catalogue?type=DRESS" class="sf-fnav-link" id="navDresses">Dresses</a>
+        <button type="button" class="sf-fnav-link" data-sec="sec-rack" onclick="SFShowcase.jumpToSection('sec-rack')">The Rack</button>
+        <button type="button" class="sf-fnav-link" data-sec="sec-reels" onclick="SFShowcase.jumpToSection('sec-reels')">Reels</button>
+        <button type="button" class="sf-fnav-link" data-sec="sec-bridal" onclick="SFShowcase.jumpToSection('sec-bridal')">Bridal</button>
+        <button type="button" class="sf-fnav-link" data-sec="sec-loom" onclick="SFShowcase.jumpToSection('sec-loom')">The Loom</button>
       </nav>
 
-      <!-- Header Utility Actions -->
-      <div class="header-actions">
-        <!-- Search Input -->
-        <div class="search-expandable">
-          <svg class="search-icon-inside" viewBox="0 0 24 24">
-            <path
-              d="M10 2a8 8 0 0 1 6.32 12.9l5.39 5.38a1 1 0 0 1-1.42 1.42l-5.38-5.39A8 8 0 1 1 10 2zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12z" />
+      <div class="sf-nav-actions">
+        <button type="button" class="sf-nav-icon-btn" id="sfSearchToggleBtn" aria-label="Search sarees and dresses" onclick="document.getElementById('sfQuickSearchPop').classList.toggle('active'); document.getElementById('globalSearchInput').focus();">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M10 2a8 8 0 0 1 6.32 12.9l5.39 5.38a1 1 0 0 1-1.42 1.42l-5.38-5.39A8 8 0 1 1 10 2zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12z" />
           </svg>
-          <input type="text" id="globalSearchInput" class="search-input-field" placeholder="Search sarees, kurtis, dresses..."
-            aria-label="Search sarees and dresses">
-        </div>
+        </button>
 
-        <!-- Account Button & Dropdown Menu -->
         <div class="sf-header-account-wrap" id="headerAccountWrap">
-          <button class="action-btn" id="accountBtn" aria-label="Account" onclick="toggleAccountDropdown(event)">
-            <svg viewBox="0 0 24 24">
-              <path
-                d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+          <button class="sf-nav-icon-btn" id="accountBtn" aria-label="Account" onclick="toggleAccountDropdown(event)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
             </svg>
           </button>
           <div class="sf-account-dropdown-menu" id="headerAccountDropdown"></div>
         </div>
 
-        <!-- Wishlist Button -->
-        <button class="action-btn" id="wishlistBtn" aria-label="Wishlist">
-          <svg viewBox="0 0 24 24">
-            <path
-              d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+        <button class="sf-nav-icon-btn" id="wishlistBtn" aria-label="Wishlist">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
           </svg>
           <span class="badge-count" id="wishlistCount">0</span>
         </button>
 
-        <!-- Cart Button -->
-        <button class="action-btn" id="cartBtn" aria-label="Shopping Bag">
-          <svg viewBox="0 0 24 24">
-            <path
-              d="M19 6h-2c0-2.76-2.24-5-5-5S7 3.24 7 6H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-7-3c1.66 0 3 1.34 3 3H9c0-1.66 1.34-3 3-3zm7 17H5V8h14v12zm-7-8c-1.66 0-3-1.34-3-3H7c0 2.76 2.24 5 5 5s5-2.24 5-5h-2c0 1.66-1.34 3-3 3z" />
+        <button class="sf-nav-icon-btn" id="cartBtn" aria-label="Shopping Bag">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 6h-2c0-2.76-2.24-5-5-5S7 3.24 7 6H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-7-3c1.66 0 3 1.34 3 3H9c0-1.66 1.34-3 3-3zm7 17H5V8h14v12z" />
           </svg>
           <span class="badge-count" id="cartCount">0</span>
         </button>
 
-        <!-- Mobile Hamburger Button -->
-        <button class="action-btn menu-toggle" id="menuToggleBtn" aria-label="Open Mobile Menu">
-          <svg viewBox="0 0 24 24">
+        <a href="#/contact" class="sf-visit-store-pill">
+          Visit the Store <span class="dot-arrow">→</span>
+        </a>
+
+        <button class="sf-nav-icon-btn menu-toggle" id="menuToggleBtn" aria-label="Open Mobile Menu" style="display:inline-flex;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
             <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" />
           </svg>
         </button>
       </div>
     </div>
   </header>
+
+  <!-- Quick Search Popover -->
+  <div class="sf-quick-search-pop" id="sfQuickSearchPop">
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <input type="text" id="globalSearchInput" placeholder="Search sarees, kurtis, anarkalis, lehengas..." aria-label="Search sarees and dresses">
+      <button type="button" onclick="document.getElementById('sfQuickSearchPop').classList.remove('active');" style="background:none;border:none;color:#fff;font-size:16px;cursor:pointer;">✕</button>
+    </div>
+  </div>
+
+  <!-- Fullscreen Reel Story Modal -->
+  <div class="sf-reel-story-modal" id="sfReelStoryModal">
+    <div class="sf-reel-story-frame" id="sfReelStoryBody"></div>
+  </div>
+
+  <!-- Bottom Jelly Crimson Ticker Ribbon -->
+  <div class="sf-jelly-ribbon" id="sfJellyRibbon" aria-label="Collection Highlights">
+    <div class="sf-jelly-track">
+      <span>SHANMUKA FASHIONS &nbsp;✦&nbsp; TRY THE LOOK &nbsp;Eight handcrafted drapes &amp; couture sets styled head to toe &nbsp;✦&nbsp; ALL DRAPES &nbsp;Sarees, Kurtis, Anarkalis &amp; Langa Voni in one arc &nbsp;✦&nbsp; PURE ZARI &nbsp;Silver-core zari woven into every temple border &nbsp;✦&nbsp; THE RACK &nbsp;Swing through curated silks &amp; boutique silhouettes &nbsp;✦&nbsp; BRIDAL ARCHIVE &nbsp;Heirloom bridal drapes in Narasaraopeta &nbsp;✦&nbsp; THE LOOM &nbsp;Three silks, one custom weave &nbsp;✦&nbsp;</span>
+      <span>SHANMUKA FASHIONS &nbsp;✦&nbsp; TRY THE LOOK &nbsp;Eight handcrafted drapes &amp; couture sets styled head to toe &nbsp;✦&nbsp; ALL DRAPES &nbsp;Sarees, Kurtis, Anarkalis &amp; Langa Voni in one arc &nbsp;✦&nbsp; PURE ZARI &nbsp;Silver-core zari woven into every temple border &nbsp;✦&nbsp; THE RACK &nbsp;Swing through curated silks &amp; boutique silhouettes &nbsp;✦&nbsp; BRIDAL ARCHIVE &nbsp;Heirloom bridal drapes in Narasaraopeta &nbsp;✦&nbsp; THE LOOM &nbsp;Three silks, one custom weave &nbsp;✦&nbsp;</span>
+    </div>
+  </div>
 
   <!-- ── Mobile Navigation Slide Drawer ── -->
   <div class="mobile-nav-drawer" id="mobileNavDrawer">
@@ -4488,6 +4375,7 @@
   <script src="scripts/sf_customer_auth.js?v=20261207_v4"></script>
   <script src="scripts/sf_customer_views.js?v=20261207_v4"></script>
   <script src="scripts/sf_admin.js?v=20261207_v4"></script>
+  <script src="scripts/sf_showcase.js?v=20261224_v1"></script>
 
   <script>
     // ── PROACTIVE PURGE OF LEGACY MOCK DATA FROM BROWSER STORAGE ──
@@ -4691,6 +4579,7 @@
       cart: {},
       cartSizes: {},
       wishlist: [],
+      showcaseCatalog: {},
       activeFilters: {
         apparelType: 'ALL', // 'ALL' | 'SAREE' | 'DRESS'
         categories: [],
@@ -4721,6 +4610,8 @@
         if (cs) state.cartSizes = JSON.parse(cs);
         const w = localStorage.getItem('sf_wishlist_tw');
         if (w) state.wishlist = JSON.parse(w);
+        const sc = localStorage.getItem('sf_showcase_catalog_tw');
+        if (sc) state.showcaseCatalog = JSON.parse(sc);
       } catch (e) { }
     }
 
@@ -4729,7 +4620,62 @@
         localStorage.setItem('sf_cart_tw', JSON.stringify(state.cart));
         localStorage.setItem('sf_cart_sizes_tw', JSON.stringify(state.cartSizes || {}));
         localStorage.setItem('sf_wishlist_tw', JSON.stringify(state.wishlist));
+        localStorage.setItem('sf_showcase_catalog_tw', JSON.stringify(state.showcaseCatalog || {}));
       } catch (e) { }
+    }
+
+    function resolveCatalogItem(id) {
+      const sid = String(id);
+      const fromMem = products.find(x => String(x.id) === sid);
+      if (fromMem) return fromMem;
+      if (typeof SFDatabase !== 'undefined') {
+        const dbP = SFDatabase.getProduct(sid);
+        if (dbP) return dbP;
+      }
+      if (state.showcaseCatalog && state.showcaseCatalog[sid]) {
+        return state.showcaseCatalog[sid];
+      }
+      return null;
+    }
+
+    function addShowcaseItemToBag(item) {
+      if (!item) return;
+      const key = item.dbId ? String(item.dbId) : String(item.id || ('sc-' + Date.now()));
+      if (!item.dbId) {
+        state.showcaseCatalog[key] = {
+          id: key,
+          name: item.name,
+          category: item.category || 'Boutique Silk',
+          price: Number(item.price) || 0,
+          img: item.img || 'assets/kanchipuram-loom.jpg',
+          product_type: item.isDress || item.product_type === 'DRESS' ? 'DRESS' : 'SAREE',
+          sizes: item.sizes || [],
+          stock_qty: 99,
+          isShowcaseItem: true
+        };
+      }
+      addToCart(key, 1, item.size || '');
+    }
+
+    function toggleShowcaseWishlist(item) {
+      if (!item) return;
+      const key = item.dbId ? String(item.dbId) : String(item.id);
+      if (!item.dbId) {
+        state.showcaseCatalog[key] = {
+          id: key,
+          name: item.name,
+          category: item.category || 'Boutique Silk',
+          price: Number(item.price) || 0,
+          img: item.img || 'assets/kanchipuram-loom.jpg',
+          isShowcaseItem: true
+        };
+      }
+      toggleWishlist(key);
+    }
+
+    if (typeof window !== 'undefined') {
+      window.addShowcaseItemToBag = addShowcaseItemToBag;
+      window.toggleShowcaseWishlist = toggleShowcaseWishlist;
     }
 
     // ── Toast Notification ──
@@ -4751,10 +4697,20 @@
       const siteFooter = document.querySelector('.site-footer');
       const annBar = document.querySelector('.announcement-bar');
       const waFab = document.querySelector('.whatsapp-fab');
+      const jellyRibbon = $('sfJellyRibbon');
       if (siteHeader) siteHeader.style.display = isAdm ? 'none' : '';
       if (siteFooter) siteFooter.style.display = isAdm ? 'none' : '';
       if (annBar) annBar.style.display = isAdm ? 'none' : '';
       if (waFab) waFab.style.display = isAdm ? 'none' : '';
+      if (jellyRibbon) jellyRibbon.style.display = isAdm ? 'none' : '';
+
+      const isHomeRoute = !hash || hash === '#/' || hash === '#' || hash.startsWith('#sec-');
+      if (document.body && document.body.classList) {
+        document.body.classList.toggle('sf-is-home', isHomeRoute);
+      }
+      if (!isHomeRoute && typeof SFShowcase !== 'undefined' && typeof SFShowcase.unmountHome === 'function') {
+        SFShowcase.unmountHome();
+      }
 
       // Manage body layout classes for stuck footer on auth and account views
       const isAuthView = hash.startsWith('#/login') ||
@@ -4870,301 +4826,20 @@
       }
     }
 
-    // ── VIEW 1: Luxury Editorial Boutique Home Page ──
+    // ── VIEW 1: Cloth-Physics Editorial Boutique Home Page ──
     function renderHomeView() {
       const app = $('appRoot');
-      const cms = (typeof SFDatabase !== 'undefined') ? SFDatabase.getCMS() : {};
-      const heroEyebrow = cms.hero_eyebrow || 'Autumn / Festive 2026 • The Royal Atelier';
-      const heroHeading = cms.hero_heading || 'Heritage Weaves for the Modern Woman';
-      const heroTagline = cms.hero_tagline || 'Sarees & More — Elegance Woven Through Generations';
-      const heroNarrative = cms.hero_narrative || 'Discover the splendor of pure handloom silks, authentic Kanchipuram temple weaves, and heritage Banarasi brocades handcrafted across centuries of artisan heritage.';
-      const heroVideo = cms.hero_video || 'gemini_generated_video_e8550a2b.mp4';
-
-      const annEl = document.querySelector('.announcement-inner');
-      if (annEl && cms.announcement_bar) {
-        annEl.textContent = cms.announcement_bar;
+      if (document.body && document.body.classList) {
+        document.body.classList.add('sf-cloth-theme', 'sf-is-home');
       }
 
-      // First 4 sarees for New Arrivals
-      const featuredNew = products.slice(0, 4);
-
-      app.innerHTML = `
-    <!-- 1. Authentic Luxury Campaign Hero Banner with Cinematic Video -->
-    <section class="hero-campaign-section" aria-label="Haute Couture Campaign">
-      <!-- Background Cinematic Video (21:9 Aspect Ratio) -->
-      <video
-        class="hero-video-bg"
-        autoplay
-        muted
-        loop
-        playsinline
-        preload="metadata"
-        poster="assets/hero-model.jpg"
-        aria-hidden="true"
-      >
-        <source src="${heroVideo}" type="video/mp4">
-      </video>
-
-      <!-- Gradient Overlay on Left Side only for Text Contrast -->
-      <div class="hero-video-overlay" aria-hidden="true"></div>
-
-      <div class="hero-campaign-container">
-        <div class="hero-text-block">
-          <div class="hero-eyebrow-badge">${heroEyebrow}</div>
-          <h1 class="hero-main-heading">${heroHeading}</h1>
-          <div class="hero-tagline-text">${heroTagline}</div>
-          <p class="hero-narrative">${heroNarrative}</p>
-          <div class="hero-button-group">
-            <a href="#/catalogue" class="btn-hero-primary">Explore Collections &rarr;</a>
-            <a href="#/catalogue?occasion=Bridal" class="btn-hero-secondary">Bridal Trousseau</a>
-          </div>
-          <div class="hero-trust-micro">Silk Mark Certified &bull; Direct Artisan Weavers &bull; Worldwide Insured Delivery</div>
-        </div>
-      </div>
-      <div class="hero-model-tag">Kanchipuram Silk &bull; Certified Gold Zari &bull; Royal Atelier</div>
-    </section>
-
-    <!-- 2. Typographic Atelier Commitments Strip -->
-    <section class="commitments-bar">
-      <div class="commitments-grid">
-        <div class="commitment-item">
-          <span class="commitment-num">01</span>
-          <h4 class="commitment-title">Silk Mark &amp; Quality Assured</h4>
-          <p class="commitment-desc">100% authentic handloom sarees &amp; boutique-grade women's ethnic ensembles.</p>
-        </div>
-        <div class="commitment-item">
-          <span class="commitment-num">02</span>
-          <h4 class="commitment-title">Tailored Fit (XS–XXL &amp; Free Size)</h4>
-          <p class="commitment-desc">Perfect boutique silhouettes across Kurtis, Anarkalis, Lehengas &amp; unstitched sets.</p>
-        </div>
-        <div class="commitment-item">
-          <span class="commitment-num">03</span>
-          <h4 class="commitment-title">Insured Express Dispatch</h4>
-          <p class="commitment-desc">Same-day Narasaraopeta salon dispatch; complimentary shipping above ₹15,000.</p>
-        </div>
-        <div class="commitment-item">
-          <span class="commitment-num">04</span>
-          <h4 class="commitment-title">Live Video Styling Concierge</h4>
-          <p class="commitment-desc">One-on-one WhatsApp video trial for sarees, bridal Langa Voni &amp; party dresses.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Curated Collections (Sarees + Women's Dresses) -->
-    <section class="curated-collections-section">
-      <div class="editorial-header">
-        <span class="eyebrow">Signature Sarees</span>
-        <h2>Shop Saree Collections</h2>
-        <p>Handpicked handloom drapes for weddings, festivals, and timeless family celebrations.</p>
-      </div>
-
-      <!-- Tier 1: Marquee Feature Duo -->
-      <div class="editorial-collections-tier1">
-        <div class="editorial-card-featured" onclick="window.location.hash='#/collection/kanchipuram'">
-          <img src="assets/collections/kanchipuram-silk.jpeg" alt="Kanchipuram Silks" loading="lazy" onerror="this.src='WhatsApp Image 2026-11-11 at 13.35.24.jpeg'">
-          <div class="editorial-card-overlay">
-            <span class="cat-label">01 / Marquee Silk</span>
-            <h3>Kanchipuram Silks</h3>
-            <p>The Queen of Silks. Handwoven mulberry silk with sacred korvai temple borders and tested gold zari.</p>
-            <span class="card-link">Explore Collection &rarr;</span>
-          </div>
-        </div>
-        <div class="editorial-card-featured" onclick="window.location.hash='#/collection/banarasi'">
-          <img src="assets/collections/banarasi-heritage.jpeg" alt="Banarasi Heritage" loading="lazy" onerror="this.src='WhatsApp Image 2026-11-11 at 13.35.23 (1).jpeg'">
-          <div class="editorial-card-overlay">
-            <span class="cat-label">02 / Heritage Brocade</span>
-            <h3>Banarasi Heritage</h3>
-            <p>Varanasi Kadwa Weaves. Pure katan silks adorned with opulent gold and silver meenakari jaal.</p>
-            <span class="card-link">Explore Collection &rarr;</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tier 2: Signature 6-Card Grid (All Handloom Categories) -->
-      <div class="editorial-collections-tier2">
-        <div class="editorial-card-quad" onclick="window.location.hash='#/collection/organza'">
-          <img src="assets/collections/floral-organza.jpeg" alt="Floral Organza" loading="lazy" onerror="this.src='WhatsApp Image 2026-11-11 at 13.35.25.jpeg'">
-          <div class="editorial-card-overlay">
-            <span class="cat-label">03 / Sheer Grace</span>
-            <h3>Floral Organza</h3>
-            <span class="card-link">View Sarees &rarr;</span>
-          </div>
-        </div>
-        <div class="editorial-card-quad" onclick="window.location.hash='#/collection/silk'">
-          <img src="assets/collections/festive-silk.jpeg" alt="Festive Pure Silk" loading="lazy" onerror="this.src='WhatsApp Image 2026-11-11 at 13.35.25 (2).jpeg'">
-          <div class="editorial-card-overlay">
-            <span class="cat-label">04 / Celebration Drapes</span>
-            <h3>Festive Pure Silk</h3>
-            <span class="card-link">View Sarees &rarr;</span>
-          </div>
-        </div>
-        <div class="editorial-card-quad" onclick="window.location.hash='#/collection/cotton'">
-          <img src="assets/collections/handloom-cotton.jpeg" alt="Handloom Cotton & Linen" loading="lazy" onerror="this.src='WhatsApp Image 2026-11-11 at 13.35.24 (2).jpeg'">
-          <div class="editorial-card-overlay">
-            <span class="cat-label">05 / Artisan Combed</span>
-            <h3>Handloom Cotton & Linen</h3>
-            <span class="card-link">View Sarees &rarr;</span>
-          </div>
-        </div>
-        <div class="editorial-card-quad" onclick="window.location.hash='#/collection/designer'">
-          <img src="assets/collections/designer-couture.jpeg" alt="Designer Sarees" loading="lazy" onerror="this.src='WhatsApp Image 2026-11-11 at 13.35.24 (1).jpeg'">
-          <div class="editorial-card-overlay">
-            <span class="cat-label">06 / Haute Couture</span>
-            <h3>Designer Sarees</h3>
-            <span class="card-link">View Sarees &rarr;</span>
-          </div>
-        </div>
-        <div class="editorial-card-quad" onclick="window.location.hash='#/collection/bridal'">
-          <img src="assets/collections/bridal-crimson.jpeg" alt="Royal Bridal Trousseau" loading="lazy" onerror="this.src='WhatsApp Image 2026-11-11 at 13.35.23.jpeg'">
-          <div class="editorial-card-overlay">
-            <span class="cat-label">07 / Royal Bridal</span>
-            <h3>Bridal Trousseau</h3>
-            <span class="card-link">View Sarees &rarr;</span>
-          </div>
-        </div>
-        <div class="editorial-card-quad" onclick="window.location.hash='#/collection/tussar'">
-          <img src="assets/collections/tussar-chanderi.jpeg" alt="Tussar & Chanderi" loading="lazy" onerror="this.src='WhatsApp Image 2026-11-11 at 13.35.25 (1).jpeg'">
-          <div class="editorial-card-overlay">
-            <span class="cat-label">08 / Earthy Elegance</span>
-            <h3>Tussar & Chanderi</h3>
-            <span class="card-link">View Sarees &rarr;</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Women's Dresses & Boutique Wear Section -->
-      <div class="editorial-header" style="margin-top: 64px;">
-        <span class="eyebrow">Women's Ethnic &amp; Boutique Couture</span>
-        <h2>Shop Women's Dresses &amp; Ensembles</h2>
-        <p>From breezy everyday Kurtis and tailored Co-ord sets to floor-length Anarkalis, Salwar Suits &amp; bridal Langa Voni.</p>
-      </div>
-
-      <div class="editorial-collections-tier2">
-        <div class="editorial-card-quad" onclick="window.location.hash='#/collection/kurtis'">
-          <img src="assets/collections/kurtis-sets.jpg" alt="Kurtis & Kurti Sets" loading="lazy" style="object-fit: cover; object-position: center 15%;">
-          <div class="editorial-card-overlay">
-            <span class="cat-label">09 / Everyday &amp; Festive</span>
-            <h3>Kurtis &amp; Kurti Sets</h3>
-            <span class="card-link">Explore Dresses &rarr;</span>
-          </div>
-        </div>
-        <div class="editorial-card-quad" onclick="window.location.hash='#/collection/anarkalis'">
-          <img src="assets/collections/anarkali-gowns.jpg" alt="Anarkalis & Gowns" loading="lazy" style="object-fit: cover; object-position: center 15%;">
-          <div class="editorial-card-overlay">
-            <span class="cat-label">10 / Royal Flare</span>
-            <h3>Anarkalis &amp; Gowns</h3>
-            <span class="card-link">Explore Dresses &rarr;</span>
-          </div>
-        </div>
-        <div class="editorial-card-quad" onclick="window.location.hash='#/collection/lehengas'">
-          <img src="assets/collections/lehengas-voni.jpg" alt="Lehengas & Langa Voni" loading="lazy" style="object-fit: cover; object-position: center 15%;">
-          <div class="editorial-card-overlay">
-            <span class="cat-label">11 / Bridal &amp; Half-Saree</span>
-            <h3>Lehengas &amp; Langa Voni</h3>
-            <span class="card-link">Explore Dresses &rarr;</span>
-          </div>
-        </div>
-        <div class="editorial-card-quad" onclick="window.location.hash='#/collection/salwar'">
-          <img src="assets/collections/salwar-suits.jpg" alt="Salwar Suits & Dupattas" loading="lazy" style="object-fit: cover; object-position: center 15%;">
-          <div class="editorial-card-overlay">
-            <span class="cat-label">12 / Graceful Suits</span>
-            <h3>Salwar Suits</h3>
-            <span class="card-link">Explore Dresses &rarr;</span>
-          </div>
-        </div>
-        <div class="editorial-card-quad" onclick="window.location.hash='#/collection/materials'">
-          <img src="assets/collections/dress-materials.jpg" alt="Unstitched Dress Materials" loading="lazy" style="object-fit: cover; object-position: center 35%;">
-          <div class="editorial-card-overlay">
-            <span class="cat-label">13 / Custom Stitch</span>
-            <h3>Dress Materials</h3>
-            <span class="card-link">Explore Sets &rarr;</span>
-          </div>
-        </div>
-        <div class="editorial-card-quad" onclick="window.location.hash='#/collection/coords'">
-          <img src="assets/collections/coord-sets.jpg" alt="Indo-Western Co-ord Sets" loading="lazy" style="object-fit: cover; object-position: center 15%;">
-          <div class="editorial-card-overlay">
-            <span class="cat-label">14 / Modern Boutique</span>
-            <h3>Co-ord Sets</h3>
-            <span class="card-link">Explore Dresses &rarr;</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. The Royal Bridal & Trousseau Collection Campaign -->
-    <section class="wedding-banner-section">
-      <div class="wedding-banner-container">
-        <div class="wedding-text-block">
-          <span class="wedding-eyebrow">The Royal Bridal &amp; Family Trousseau</span>
-          <h2 class="wedding-heading">Bridal Sarees, Lehengas &amp; Trousseau Dresses</h2>
-          <div class="wedding-subheading">Complete Wedding Wardrobes for the Bride &amp; Family</div>
-          <p class="wedding-description">From Muhurtham Kanchipuram silks and crimson Bridal Langa Voni to Sangeet Anarkali gowns and Haldi Kurti sets — our senior stylists help you match outfits across every wedding ceremony.</p>
-          
-          <div class="wedding-occasions-row">
-            <a href="#/catalogue?occasion=Bridal" class="wedding-occasion-tag">Muhurtham Silks &rarr;</a>
-            <a href="#/catalogue?occasion=Party" class="wedding-occasion-tag">Sangeet & Cocktail &rarr;</a>
-            <a href="#/catalogue?occasion=Reception" class="wedding-occasion-tag">Reception Glamour &rarr;</a>
-            <a href="#/catalogue?occasion=Festive" class="wedding-occasion-tag">Festive Pooja &rarr;</a>
-          </div>
-
-          <div class="wedding-actions">
-            <a href="#/catalogue?occasion=Bridal" class="btn-wedding-primary">Explore Bridal Trousseau &rarr;</a>
-            <a href="https://wa.me/919182237204?text=Hello%20Shanmuka%20Fashions!%20I%20would%20like%20to%20consult%20with%20your%20bridal%20stylist." target="_blank" rel="noopener noreferrer" class="btn-wedding-secondary">Consult Bridal Stylist</a>
-          </div>
-        </div>
-        <div class="wedding-media-block">
-          <img src="assets/collections/bridal-crimson.jpeg" alt="Shanmuka Fashions Royal Bridal Saree" class="wedding-media-img" style="object-fit: cover; object-position: center 20%;" onerror="this.src='WhatsApp Image 2026-11-11 at 13.35.23.jpeg'">
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. New Arrivals / Masterpiece Weaves -->
-    <section class="section-wrapper">
-      <div class="editorial-header">
-        <span class="eyebrow">Autumn / Festive 2026</span>
-        <h2>New Arrivals: Sarees &amp; Boutique Dresses</h2>
-        <p>Handpicked Kanchipuram silks, Banarasi brocades, embroidered Anarkalis, festive Kurti sets, and bridal ensembles.</p>
-      </div>
-      <div class="product-grid" id="homeNewArrivalsGrid">
-        ${renderProductCardsHTML(featuredNew)}
-      </div>
-      <div style="text-align: center; margin-top: 40px;">
-        <a href="#/catalogue" class="btn-primary">View Full Catalogue &rarr;</a>
-      </div>
-    </section>
-
-    <!-- 6. Brand Story / Heritage Section -->
-    <section class="story-section">
-      <div class="story-container">
-        <div class="story-image-frame">
-          <img src="assets/kanchipuram-loom.jpg" alt="Artisan Weaving Tradition" loading="lazy">
-        </div>
-        <div class="story-content">
-          <span class="eyebrow" style="color: var(--antique-gold); letter-spacing: 3px; font-size: 11px; text-transform: uppercase; font-weight: 600; display: block; margin-bottom: 8px;">Heritage & Craftsmanship</span>
-          <h2>Elegance Woven Into Every Thread</h2>
-          <p>Founded on a profound reverence for Indian textile heritage, Shanmuka Fashions collaborates directly with multi-generational master weaver families across Kanchipuram, Varanasi, Dharmavaram, and Chanderi.</p>
-          <p>Every saree in our atelier undergoes meticulous authentication: verified Silk Mark purity, tested gold and silver zari, and ethical artisan compensation that preserves our nation's living handloom treasures.</p>
-          <div style="margin-top: 24px;">
-            <a href="#/story" class="btn-primary">Discover Our Weaver Story &rarr;</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  `;
-
-      attachProductCardEvents();
-
-      // Ensure hero video playback and respect prefers-reduced-motion
-      const heroVid = document.querySelector('.hero-video-bg');
-      if (heroVid) {
-        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          heroVid.pause();
-        } else {
-          heroVid.play().catch(() => {
-            // Handled silently by muted autoplay
-          });
-        }
+      if (typeof SFShowcase !== 'undefined' && typeof SFShowcase.renderHomeSectionsHTML === 'function') {
+        app.innerHTML = SFShowcase.renderHomeSectionsHTML(products);
+        if (typeof SFShowcase.mountHome === 'function') SFShowcase.mountHome();
+        return;
       }
+
+      app.innerHTML = `<div style="padding:120px 24px;text-align:center;"><h1>Shanmuka Fashions</h1><a href="#/catalogue" class="btn-primary">Explore Sarees &amp; Dresses</a></div>`;
     }
 
     // ── VIEW 2: Sarees & Women's Dresses Catalogue Page ──
@@ -6104,13 +5779,10 @@
 
     // ── Shopping Cart Functionality ──
     function addToCart(id, qty = 1, selectedSize = '') {
-      let p = products.find(x => x.id === id || String(x.id) === String(id));
-      if (typeof SFDatabase !== 'undefined') {
-        const dbP = SFDatabase.getProduct(String(id));
-        if (dbP) p = dbP;
-      }
+      const key = String(id);
+      const p = resolveCatalogItem(key);
       const currentStock = p ? (p.stock_qty !== undefined ? p.stock_qty : (p.stock !== undefined ? p.stock : 999)) : 999;
-      const inCart = state.cart[id] || 0;
+      const inCart = state.cart[key] || 0;
       if (currentStock <= 0) {
         toast(`Sorry, "${p ? p.name : 'This item'}" is currently out of stock.`);
         return;
@@ -6119,18 +5791,18 @@
         toast(`Only ${currentStock} piece(s) available in central stock.`);
         return;
       }
-      state.cart[id] = inCart + qty;
+      state.cart[key] = inCart + qty;
       const isDress = isDressProduct(p);
       if (selectedSize) {
-        state.cartSizes[id] = selectedSize;
-      } else if (isDress && !state.cartSizes[id]) {
+        state.cartSizes[key] = selectedSize;
+      } else if (isDress && !state.cartSizes[key]) {
         const defSizes = getProductSizes(p);
-        if (defSizes.length) state.cartSizes[id] = defSizes[0];
+        if (defSizes.length) state.cartSizes[key] = defSizes[0];
       }
       saveState();
       updateCartUI();
       openCartDrawer();
-      const szNote = state.cartSizes[id] ? ` (Size: ${state.cartSizes[id]})` : '';
+      const szNote = state.cartSizes[key] ? ` (Size: ${state.cartSizes[key]})` : '';
       toast(`Added "${p ? p.name : 'Item'}"${szNote} to your shopping bag`);
     }
 
@@ -6147,7 +5819,7 @@
       <div style="text-align: center; padding: 40px 10px;">
         <p style="font-family: 'Playfair Display', serif; font-size: 18px; color: var(--deep-wine); margin-bottom: 8px;">Your Shopping Bag is Empty</p>
         <p style="font-size: 13px; color: var(--muted); margin-bottom: 16px;">Explore our handcrafted collections and save your favorite drapes.</p>
-        <button onclick="closeCartDrawer(); window.location.hash='#/catalogue';" class="btn-primary">Browse Sarees →</button>
+        <button onclick="closeCartDrawer(); window.location.hash='#/catalogue';" class="btn-primary">Browse Sarees &amp; Dresses →</button>
       </div>
     `;
         $('cartSubtotalAmount').textContent = '₹0';
@@ -6157,28 +5829,27 @@
       }
 
       listEl.innerHTML = Object.entries(state.cart).map(([idStr, qty]) => {
-        const id = parseInt(idStr, 10);
-        const p = products.find(x => x.id === id);
+        const p = resolveCatalogItem(idStr);
         if (!p) return '';
         const lineTotal = p.price * qty;
         total += lineTotal;
-
-        const selSize = (state.cartSizes && state.cartSizes[id]) ? state.cartSizes[id] : '';
+        const safeKey = idStr.replace(/'/g, "\\'");
+        const selSize = (state.cartSizes && state.cartSizes[idStr]) ? state.cartSizes[idStr] : '';
         return `
       <div class="drawer-item">
-        <img src="${p.img}" alt="${p.name}">
+        <img src="${p.img}" alt="${p.name}" onerror="this.src='assets/kanchipuram-loom.jpg'">
         <div class="drawer-item-info">
           <strong>${p.name}</strong>
           <small>${p.category}${selSize ? ` • Size: ${selSize}` : ''} • ${money(p.price)}</small>
           <div class="drawer-qty-control">
-            <button onclick="changeCartQty(${id}, -1)">−</button>
+            <button onclick="changeCartQty('${safeKey}', -1)">−</button>
             <span style="font-size: 12px; font-weight: 700;">${qty}</span>
-            <button onclick="changeCartQty(${id}, 1)">+</button>
+            <button onclick="changeCartQty('${safeKey}', 1)">+</button>
           </div>
         </div>
         <div style="text-align: right;">
           <b style="font-size: 14px; color: var(--deep-wine);">${money(lineTotal)}</b>
-          <button onclick="removeCartItem(${id})" style="display: block; font-size: 11px; color: var(--muted); margin-top: 6px; text-decoration: underline;">Remove</button>
+          <button onclick="removeCartItem('${safeKey}')" style="display: block; font-size: 11px; color: var(--muted); margin-top: 6px; text-decoration: underline;">Remove</button>
         </div>
       </div>
     `;
@@ -6199,14 +5870,15 @@
     }
 
     function changeCartQty(id, delta) {
-      state.cart[id] = (state.cart[id] || 0) + delta;
-      if (state.cart[id] <= 0) delete state.cart[id];
+      const key = String(id);
+      state.cart[key] = (state.cart[key] || 0) + delta;
+      if (state.cart[key] <= 0) delete state.cart[key];
       saveState();
       updateCartUI();
     }
 
     function removeCartItem(id) {
-      delete state.cart[id];
+      delete state.cart[String(id)];
       saveState();
       updateCartUI();
     }
@@ -6229,12 +5901,11 @@
       let text = `Hello ${STORE.name}!\nI would like to place an order for the following curated pieces:\n\n`;
       let total = 0;
       entries.forEach(([idStr, qty]) => {
-        const id = parseInt(idStr, 10);
-        const p = products.find(x => x.id === id);
+        const p = resolveCatalogItem(idStr);
         if (p) {
           const line = p.price * qty;
           total += line;
-          const sz = (state.cartSizes && state.cartSizes[id]) ? `, Size: ${state.cartSizes[id]}` : '';
+          const sz = (state.cartSizes && state.cartSizes[idStr]) ? `, Size: ${state.cartSizes[idStr]}` : '';
           text += `• ${p.name} (${p.category}${sz}) x ${qty} — ${money(line)}\n`;
         }
       });
@@ -6258,22 +5929,22 @@
 
     // ── Wishlist Management ──
     function toggleWishlist(id) {
-      const idx = state.wishlist.indexOf(id);
-      const p = products.find(x => x.id === id);
+      const key = String(id);
+      const idx = state.wishlist.findIndex(x => String(x) === key);
+      const p = resolveCatalogItem(key);
       if (idx > -1) {
         state.wishlist.splice(idx, 1);
-        toast(`Removed "${p ? p.name : 'Saree'}" from Wishlist`);
+        toast(`Removed "${p ? p.name : 'Piece'}" from Wishlist`);
       } else {
-        state.wishlist.push(id);
-        toast(`Saved "${p ? p.name : 'Saree'}" to your Wishlist`);
+        state.wishlist.push(typeof id === 'number' ? id : key);
+        toast(`Saved "${p ? p.name : 'Piece'}" to your Wishlist`);
       }
       saveState();
       updateWishlistUI();
 
       // Refresh current view button states
-      document.querySelectorAll(`[data-wishlist-id="${id}"]`).forEach(btn => {
-        btn.classList.toggle('active', state.wishlist.includes(id));
-        // icon styled via svg
+      document.querySelectorAll(`[data-wishlist-id="${key}"]`).forEach(btn => {
+        btn.classList.toggle('active', state.wishlist.some(x => String(x) === key));
       });
     }
 
@@ -6289,28 +5960,30 @@
         listEl.innerHTML = `
       <div style="text-align: center; padding: 40px 10px;">
         <p style="font-family: 'Playfair Display', serif; font-size: 18px; color: var(--deep-wine); margin-bottom: 8px;">Your Wishlist is Empty</p>
-        <p style="font-size: 13px; color: var(--muted); margin-bottom: 16px;">Save the sarees you love to review them anytime.</p>
-        <button onclick="closeWishlistDrawer(); window.location.hash='#/catalogue';" class="btn-primary">Browse Sarees →</button>
+        <p style="font-size: 13px; color: var(--muted); margin-bottom: 16px;">Save the sarees &amp; dresses you love to review them anytime.</p>
+        <button onclick="closeWishlistDrawer(); window.location.hash='#/catalogue';" class="btn-primary">Browse Collection →</button>
       </div>
     `;
         return;
       }
 
       listEl.innerHTML = state.wishlist.map(id => {
-        const p = products.find(x => x.id === id);
+        const key = String(id);
+        const p = resolveCatalogItem(key);
         if (!p) return '';
-        const selSize = (state.cartSizes && state.cartSizes[id]) ? state.cartSizes[id] : '';
+        const safeKey = key.replace(/'/g, "\\'");
+        const selSize = (state.cartSizes && state.cartSizes[key]) ? state.cartSizes[key] : '';
         return `
       <div class="drawer-item">
-        <img src="${p.img}" alt="${p.name}">
+        <img src="${p.img}" alt="${p.name}" onerror="this.src='assets/kanchipuram-loom.jpg'">
         <div class="drawer-item-info">
           <strong>${p.name}</strong>
           <small>${p.category}${selSize ? ` • Size: ${selSize}` : ''} • ${money(p.price)}</small>
           <div style="margin-top: 8px;">
-            <button onclick="addToCart(${p.id}, 1); toggleWishlist(${p.id});" style="font-size: 11.5px; color: var(--burgundy); font-weight: 700; text-decoration: underline;">Move to Bag →</button>
+            <button onclick="addToCart('${safeKey}', 1); toggleWishlist('${safeKey}');" style="font-size: 11.5px; color: var(--burgundy); font-weight: 700; text-decoration: underline;">Move to Bag →</button>
           </div>
         </div>
-        <button onclick="toggleWishlist(${p.id})" style="font-size: 18px; color: #D32F2F;" title="Remove from wishlist">✕</button>
+        <button onclick="toggleWishlist('${safeKey}')" style="font-size: 18px; color: #D32F2F;" title="Remove from wishlist">✕</button>
       </div>
     `;
       }).join('');
@@ -6369,8 +6042,7 @@
       }
       let total = 0;
       entries.forEach(([idStr, qty]) => {
-        const id = parseInt(idStr, 10);
-        const p = products.find(x => x.id === id);
+        const p = resolveCatalogItem(idStr);
         if (p) total += p.price * qty;
       });
       $('coOrderTotal').textContent = money(total);
@@ -6416,13 +6088,16 @@
 
       let total = 0;
       const items = [];
+      const dbItemsForStock = [];
       Object.entries(state.cart).forEach(([idStr, qty]) => {
-        const id = parseInt(idStr, 10);
-        const p = products.find(x => x.id === id || String(x.id) === idStr);
+        const p = resolveCatalogItem(idStr);
         if (p) {
           total += p.price * qty;
-          const sz = (state.cartSizes && state.cartSizes[id]) ? state.cartSizes[id] : '';
-          items.push({ id: p.id, name: p.name, price: p.price, qty: qty, size: sz, img: p.img });
+          const sz = (state.cartSizes && state.cartSizes[idStr]) ? state.cartSizes[idStr] : '';
+          items.push({ id: p.id, name: p.name, price: p.price, qty: qty, size: sz, img: p.img, isShowcaseItem: !!p.isShowcaseItem });
+          if (!p.isShowcaseItem) {
+            dbItemsForStock.push({ id: p.id, qty: qty, size: sz, price: p.price });
+          }
         }
       });
 
@@ -6432,8 +6107,8 @@
         loggedInCustId = SFCustomerAuth.getCurrentCustomer().id;
       }
 
-      // Central Omnichannel Inventory Ledger sync
-      if (typeof SFDatabase !== 'undefined') {
+      // Central Omnichannel Inventory Ledger sync (only for tracked DB products)
+      if (typeof SFDatabase !== 'undefined' && dbItemsForStock.length > 0) {
         const saleResult = SFDatabase.processSaleTransaction({
           channel: 'ONLINE',
           customer_id: loggedInCustId,
@@ -6443,7 +6118,7 @@
           delivery_address: { street: address, city: city, pincode: pincode },
           payment_method: payment === 'cod' ? 'COD' : (payment === 'card' ? 'CARD' : 'UPI'),
           payment_status: payment === 'cod' ? 'Pending' : 'Completed',
-          items: items.map(it => ({
+          items: dbItemsForStock.map(it => ({
             product_id: String(it.id),
             qty: it.qty,
             size: it.size || '',
@@ -6709,6 +6384,9 @@
     updateWishlistUI();
     updateHeaderAuthUI();
     navigate();
+    if (typeof SFShowcase !== 'undefined' && typeof SFShowcase.runOpeningSequence === 'function') {
+      SFShowcase.runOpeningSequence();
+    }
 
     // Asynchronously sync with Supabase Cloud Central Database
     if (typeof syncStorefrontWithDatabase === 'function') {

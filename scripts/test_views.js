@@ -9,6 +9,7 @@ const dbScript = fs.readFileSync('scripts/sf_database.js', 'utf8');
 const adminScript = fs.readFileSync('scripts/sf_admin.js', 'utf8');
 const custAuthScript = fs.readFileSync('scripts/sf_customer_auth.js', 'utf8');
 const custViewsScript = fs.readFileSync('scripts/sf_customer_views.js', 'utf8');
+const showcaseScript = fs.readFileSync('scripts/sf_showcase.js', 'utf8');
 
 // Find the inline script in index.html (the one without src)
 const inlineMatches = html.match(/<script(?![^>]*src=)[\s\S]*?>([\s\S]*?)<\/script>/i);
@@ -122,6 +123,9 @@ try {
 
   vm.runInContext(custViewsScript, sandbox);
   console.log('SFCustomerViews loaded in sandbox:', typeof sandbox.SFCustomerViews);
+
+  vm.runInContext(showcaseScript, sandbox);
+  console.log('SFShowcase loaded in sandbox:', typeof sandbox.SFShowcase);
 
   // 4. Run Storefront App
   vm.runInContext(scriptContent, sandbox);
